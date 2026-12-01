@@ -185,6 +185,7 @@
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span> 
     </footer>
 
+    <script src="pages/js/site-ayarlar.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -212,9 +213,12 @@
             const snap = await getDoc(doc(db, "ayarlar", "profil"));
             if (snap.exists()) {
                 const p = snap.data();
+                const aktifDil = localStorage.getItem("emirhan_dil") || "tr";
                 if (p.ad) document.querySelector(".kart h1").textContent = p.ad;
-                if (p.slogan) document.querySelector(".kart .slogan").textContent = p.slogan;
-                if (p.biyo) document.querySelectorAll(".kart p")[1].textContent = p.biyo;
+                if (aktifDil === "tr") {
+                    if (p.slogan) document.querySelector(".kart .slogan").textContent = p.slogan;
+                    if (p.biyo) document.querySelectorAll(".kart p")[1].textContent = p.biyo;
+                }
                 
                 const linkler = document.querySelectorAll(".sosyal a");
                 if (p.github && linkler[0]) linkler[0].href = p.github;
@@ -227,7 +231,6 @@
         canliProfilGetir();
 
         const istatistikRef = doc(db, "ayarlar", "istatistik");
-        const ziyaretEl = document.getElementById("ziyaretSayisiEl");
         const likeEl = document.getElementById("likeSayisiEl");
         const dislikeEl = document.getElementById("dislikeSayisiEl");
         const likeBtn = document.getElementById("likeBtn");
@@ -244,7 +247,7 @@
             if (!snap.exists()) {
                 await setDoc(istatistikRef, { ziyaret: 1, like: 0, dislike: 0 });
                 sessionStorage.setItem("emirhan_ziyaret_sayildi", "1");
-                ziyaretEl.textContent = "1";
+                document.getElementById("ziyaretSayisiEl").textContent = "1";
                 likeEl.textContent = "0";
                 dislikeEl.textContent = "0";
                 return;
@@ -259,7 +262,7 @@
                 guncelZiyaret += 1;
             }
 
-            ziyaretEl.textContent = guncelZiyaret.toLocaleString("tr-TR");
+            document.getElementById("ziyaretSayisiEl").textContent = guncelZiyaret.toLocaleString("tr-TR");
             likeEl.textContent = (veri.like || 0).toLocaleString("tr-TR");
             dislikeEl.textContent = (veri.dislike || 0).toLocaleString("tr-TR");
             oyGorunumunuGuncelle();
