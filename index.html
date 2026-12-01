@@ -121,6 +121,19 @@
             0%, 49% { opacity: 1; }
             50%, 100% { opacity: 0; }
         }
+        /* HAFİF SİBER PARÇACIK / AĞ CANVAS KATMANI */
+        #siberAgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        header, main, footer {
+            position: relative;
+            z-index: 1;
+        }
         @media (max-width: 600px) {
             .istatistik-hap {
                 display: flex;
@@ -179,13 +192,13 @@
             <div class="cv-buton-kutu">
                 <a href="cv.html" class="cv-btn"><i class="fas fa-file-pdf"></i> Otomatik CV Görüntüle / İndir</a>
             </div>
+    </style>
+</head>
+<body>
+    <canvas id="siberAgCanvas" aria-hidden="true"></canvas>
 
-            <div class="istatistik-hap">
-                <div class="ziyaret-sol">
-                    <span class="goz-ikon-kutu"><i class="fas fa-eye"></i></span>
-                    <span>Bu siteyi <span id="ziyaretSayisiEl" class="ziyaret-sayi">...</span> kişi ziyaret etti</span>
-                </div>
-                <div class="oy-butonlar">
+    <header>
+        <nav>
                     <button type="button" id="likeBtn" class="oy-btn" title="Beğen">👍 <span id="likeSayisiEl">0</span></button>
                     <button type="button" id="dislikeBtn" class="oy-btn" title="Beğenme">👎 <span id="dislikeSayisiEl">0</span></button>
                 </div>
@@ -334,6 +347,99 @@
         dislikeBtn.addEventListener("click", () => oyVer("dislike"));
 
         istatistikleriBaslat();
+
+        // Hafif Siber Parçacık ve Ağ Animasyonu
+        (function siberAgBaslat() {
+            const canvas = document.getElementById("siberAgCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+
+            let genislik = 0;
+            let yukseklik = 0;
+            let parcaciklar = [];
+            const fare = { x: null, y: null, menzil: 135 };
+
+            function boyutlandir() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                genislik = window.innerWidth;
+                yukseklik = window.innerHeight;
+                canvas.width = Math.floor(genislik * dpr);
+                canvas.height = Math.floor(yukseklik * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const hedefSayi = Math.min(65, Math.max(22, Math.floor((genislik * yukseklik) / 26000)));
+                parcaciklar = Array.from({ length: hedefSayi }, () => ({
+                    x: Math.random() * genislik,
+                    y: Math.random() * yukseklik,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: 1.5 + Math.random() * 1.4
+                }));
+            }
+
+            window.addEventListener("resize", boyutlandir);
+            window.addEventListener("mousemove", (e) => {
+                fare.x = e.clientX;
+                fare.y = e.clientY;
+            });
+            window.addEventListener("mouseleave", () => {
+                fare.x = null;
+                fare.y = null;
+            });
+
+            boyutlandir();
+
+            function ciz() {
+                ctx.clearRect(0, 0, genislik, yukseklik);
+                const karanlikMod = document.body.classList.contains("dark-theme");
+                const noktaRengi = karanlikMod ? "rgba(96, 165, 250, 0.55)" : "rgba(59, 140, 255, 0.48)";
+                const cizgiBaz = karanlikMod ? [96, 165, 250] : [59, 140, 255];
+
+                for (let i = 0; i < parcaciklar.length; i++) {
+                    const p = parcaciklar[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > genislik) p.vx *= -1;
+                    if (p.y < 0 || p.y > yukseklik) p.vy *= -1;
+
+                    if (fare.x !== null && fare.y !== null) {
+                        const dxFare = p.x - fare.x;
+                        const dyFare = p.y - fare.y;
+                        const mesafeFare = Math.hypot(dxFare, dyFare);
+                        if (mesafeFare < fare.menzil && mesafeFare > 0) {
+                            const itme = (fare.menzil - mesafeFare) / fare.menzil;
+                            p.x += (dxFare / mesafeFare) * itme * 1.1;
+                            p.y += (dyFare / mesafeFare) * itme * 1.1;
+                        }
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = noktaRengi;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < parcaciklar.length; j++) {
+                        const q = parcaciklar[j];
+                        const mesafe = Math.hypot(p.x - q.x, p.y - q.y);
+                        if (mesafe < 120) {
+                            const opaklik = (1 - mesafe / 120) * 0.24;
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = `rgba(${cizgiBaz[0]}, ${cizgiBaz[1]}, ${cizgiBaz[2]}, ${opaklik.toFixed(3)})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(ciz);
+            }
+
+            ciz();
+        })();
     </script>
 </body>
 </html>
