@@ -8,10 +8,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         ::selection { background: #3b8cff; color: white; }
         body {
             background-image: url("../images/main_bg.jpg");
-            background-size: 100%;
+            background-size: cover;
             background-repeat: no-repeat;
             background-position: center;
             background-attachment: fixed;
@@ -23,65 +27,201 @@
             color: #0d1f3c;
         }
         header {
-            height: 55px;
+            width: 100%;
+            min-height: 55px;
             display: flex;
             justify-content: space-between;
-            padding: 0 30px;
+            padding: 10px 24px;
             background: #dde8f6;
             align-items: center;
             border-bottom: 2.5px solid #3b8cff;
         }
-        .panel-baslik { font-size: 18px; font-weight: bold; color: #0d1f3c; display: flex; align-items: center; gap: 10px; }
-        .durum-nokta { width: 11px; height: 11px; background: #10b981; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #10b981; }
-        .ust-butonlar { display: flex; gap: 10px; }
-        main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 28px 16px; }
-        .kart { background: #dde8f6; border-radius: 12px; border: 2px solid #3b8cff; padding: 24px 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+        .panel-baslik {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0d1f3c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .durum-nokta {
+            width: 11px;
+            height: 11px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px #10b981;
+        }
+        .ust-butonlar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        main {
+            width: 100%;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 22px 14px;
+        }
+        .kart {
+            width: 100%;
+            background: #dde8f6;
+            border-radius: 12px;
+            border: 2px solid #3b8cff;
+            padding: 20px 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            min-width: 0;
+        }
         .giris-karti { width: 100%; max-width: 430px; margin: auto; text-align: center; }
-        .yonetim-alani { width: 100%; max-width: 1180px; display: none; flex-direction: column; gap: 20px; }
-        .istatistik-izgara { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-        .stat-kart { background: #dde8f6; border: 2px solid #3b8cff; border-radius: 12px; padding: 15px 18px; display: flex; align-items: center; gap: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
-        .stat-ikon { width: 42px; height: 42px; border-radius: 10px; background: #1f5fd1; color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-        .stat-bilgi span { font-size: 13px; color: #475569; font-weight: bold; }
-        .stat-bilgi h3 { font-size: 21px; color: #0d1f3c; margin-top: 2px; }
-        .sekmeler { display: flex; gap: 10px; flex-wrap: wrap; }
-        .sekme-btn { background: #dde8f6; color: #0d1f3c; border: 2px solid #3b8cff; padding: 11px 18px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; transition: all 0.25s; font-family: inherit; }
-        .sekme-btn:hover, .sekme-btn.aktif { background: #1f5fd1; color: #ffffff; transform: translateY(-2px); }
-        .iki-sutun { display: grid; grid-template-columns: 390px 1fr; gap: 22px; align-items: start; }
-        h2 { font-size: 19px; color: #0d1f3c; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #b8cfea; }
+        .yonetim-alani { width: 100%; max-width: 1180px; display: none; flex-direction: column; gap: 18px; min-width: 0; }
+        .istatistik-izgara {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .stat-kart {
+            background: #dde8f6;
+            border: 2px solid #3b8cff;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            min-width: 0;
+        }
+        .stat-ikon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #1f5fd1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .stat-bilgi { min-width: 0; }
+        .stat-bilgi span { font-size: 12.5px; color: #475569; font-weight: bold; display: block; }
+        .stat-bilgi h3 { font-size: 20px; color: #0d1f3c; margin-top: 2px; }
+        .sekmeler {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .sekme-btn {
+            background: #dde8f6;
+            color: #0d1f3c;
+            border: 2px solid #3b8cff;
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-align: center;
+        }
+        .sekme-btn:hover, .sekme-btn.aktif { background: #1f5fd1; color: #ffffff; }
+        .iki-sutun {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 390px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+        h2 { font-size: 18px; color: #0d1f3c; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #b8cfea; }
         .form-grup { margin-bottom: 13px; text-align: left; }
         label { display: block; font-weight: bold; font-size: 13.5px; margin-bottom: 5px; color: #0d1f3c; }
         input, textarea { width: 100%; padding: 10px 13px; border-radius: 8px; border: 2px solid #9ab8de; background: #ffffff; color: #0d1f3c; font-family: inherit; font-size: 14.5px; }
         input:focus, textarea:focus { outline: none; border-color: #1f5fd1; }
-        .btn { padding: 10px 16px; border-radius: 8px; border: none; font-weight: bold; font-size: 14px; cursor: pointer; font-family: inherit; transition: transform 0.2s, background 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+        .btn { padding: 10px 14px; border-radius: 8px; border: none; font-weight: bold; font-size: 13.5px; cursor: pointer; font-family: inherit; transition: transform 0.2s, background 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
         .btn:hover { transform: translateY(-2px); }
         .btn-birincil { background: #1f5fd1; color: white; width: 100%; }
         .btn-birincil:hover { background: #1649a8; }
-        .btn-ikincil { background: #ffffff; color: #0d1f3c; border: 2px solid #3b8cff; padding: 7px 13px; }
-        .btn-tehlike { background: #dc2626; color: white; padding: 6px 11px; font-size: 13px; }
-        .btn-duzenle { background: #0284c7; color: white; padding: 6px 11px; font-size: 13px; }
-        .btn-okundu { background: #10b981; color: white; padding: 6px 11px; font-size: 13px; }
+        .btn-ikincil { background: #ffffff; color: #0d1f3c; border: 2px solid #3b8cff; padding: 7px 12px; }
+        .btn-tehlike { background: #dc2626; color: white; padding: 7px 11px; font-size: 13px; }
+        .btn-duzenle { background: #0284c7; color: white; padding: 7px 11px; font-size: 13px; }
+        .btn-okundu { background: #10b981; color: white; padding: 7px 11px; font-size: 13px; }
         .btn-aktar { background: #059669; color: white; margin-bottom: 10px; width: 100%; }
         .btn-temizle { background: #d97706; color: white; margin-bottom: 14px; width: 100%; }
         .sertifika-listesi { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
-        .sertifika-satir { background: #ffffff; border: 1.5px solid #b8cfea; border-radius: 10px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .mesaj-kart { background: #ffffff; border: 1.5px solid #b8cfea; border-radius: 10px; padding: 15px 18px; display: flex; flex-direction: column; gap: 8px; }
+        .sertifika-satir {
+            background: #ffffff;
+            border: 1.5px solid #b8cfea;
+            border-radius: 10px;
+            padding: 11px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .sertifika-bilgi {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+        .sertifika-bilgi h3 { font-size: 14.5px; color: #0d1f3c; margin-bottom: 3px; }
+        .sertifika-bilgi p { font-size: 12.5px; color: #475569; }
+        .mesaj-kart { background: #ffffff; border: 1.5px solid #b8cfea; border-radius: 10px; padding: 15px; display: flex; flex-direction: column; gap: 8px; }
         .mesaj-kart.yeni-mesaj { border: 2.5px solid #1f5fd1; background: #f0f7ff; }
         .mesaj-ust { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-        .mesaj-icerik { font-size: 14.5px; color: #1e293b; line-height: 1.5; white-space: pre-wrap; }
-        .sertifika-bilgi h3 { font-size: 15px; color: #0d1f3c; margin-bottom: 3px; }
-        .sertifika-bilgi p { font-size: 13px; color: #475569; }
+        .mesaj-icerik { font-size: 14px; color: #1e293b; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
         .satir-islemler { display: flex; gap: 6px; flex-shrink: 0; }
-        .profil-izgara { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .profil-izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
         .tam-genislik { grid-column: 1 / -1; }
         .bildirim { padding: 11px 15px; border-radius: 8px; margin-bottom: 14px; font-weight: bold; display: none; text-align: center; }
         .bildirim.basari { background: #d1fae5; color: #065f46; border: 1.5px solid #10b981; }
         .bildirim.hata { background: #fee2e2; color: #991b1b; border: 1.5px solid #ef4444; }
-        footer { height: 55px; background: #dde8f6; padding: 16px 30px; display: flex; justify-content: center; align-items: center; border-top: 2.5px solid #3b8cff; font-size: 16px; }
+        footer { width: 100%; min-height: 55px; background: #dde8f6; padding: 14px 20px; display: flex; justify-content: center; align-items: center; border-top: 2.5px solid #3b8cff; font-size: 14px; text-align: center; }
+
         @media (max-width: 900px) {
-            body { background-size: cover; }
-            .istatistik-izgara { grid-template-columns: repeat(2, 1fr); }
-            .iki-sutun, .profil-izgara { grid-template-columns: 1fr; }
-            header { flex-direction: column; height: auto; padding: 12px; gap: 10px; }
+            header {
+                flex-direction: column;
+                padding: 12px 14px;
+                gap: 10px;
+                text-align: center;
+            }
+            .panel-baslik {
+                justify-content: center;
+                font-size: 14.5px;
+            }
+            .ust-butonlar {
+                width: 100%;
+                justify-content: center;
+            }
+            .ust-butonlar .btn {
+                flex: 1;
+                font-size: 12.5px;
+                padding: 8px 6px;
+            }
+            .istatistik-izgara {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .sekmeler {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .sekme-btn {
+                font-size: 12.5px;
+                padding: 10px 8px;
+            }
+            .iki-sutun, .profil-izgara {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
     </style>
 </head>
@@ -95,7 +235,7 @@
         <div class="ust-butonlar">
             <a href="../cv.html" target="_blank" class="btn btn-ikincil"><i class="fas fa-file-pdf"></i> CV Önizle</a>
             <a href="../index.html" class="btn btn-ikincil"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
-            <button id="cikisBtn" class="btn btn-tehlike" style="display:none;"><i class="fas fa-sign-out-alt"></i> Oturumu Kapat</button>
+            <button id="cikisBtn" class="btn btn-tehlike" style="display:none;"><i class="fas fa-sign-out-alt"></i> Çıkış</button>
         </div>
     </header>
 
@@ -132,11 +272,11 @@
             <div class="istatistik-izgara">
                 <div class="stat-kart">
                     <div class="stat-ikon"><i class="fas fa-eye"></i></div>
-                    <div class="stat-bilgi"><span>Toplam Ziyaretçi</span><h3 id="statZiyaret">0</h3></div>
+                    <div class="stat-bilgi"><span>Ziyaretçi</span><h3 id="statZiyaret">0</h3></div>
                 </div>
                 <div class="stat-kart">
                     <div class="stat-ikon" style="background:#10b981;"><i class="fas fa-thumbs-up"></i></div>
-                    <div class="stat-bilgi"><span>Beğeni (Like)</span><h3 id="statLike">0</h3></div>
+                    <div class="stat-bilgi"><span>Beğeni</span><h3 id="statLike">0</h3></div>
                 </div>
                 <div class="stat-kart">
                     <div class="stat-ikon" style="background:#ef4444;"><i class="fas fa-thumbs-down"></i></div>
@@ -144,14 +284,14 @@
                 </div>
                 <div class="stat-kart">
                     <div class="stat-ikon" style="background:#0284c7;"><i class="fas fa-certificate"></i></div>
-                    <div class="stat-bilgi"><span>Toplam Sertifika</span><h3 id="statSertifika">0</h3></div>
+                    <div class="stat-bilgi"><span>Sertifika</span><h3 id="statSertifika">0</h3></div>
                 </div>
             </div>
 
             <div class="sekmeler">
                 <button class="sekme-btn aktif" data-sekme="sertifikalarSekmesi"><i class="fas fa-certificate"></i> Sertifikalar (<span id="sertifikaSayisi">0</span>)</button>
-                <button class="sekme-btn" data-sekme="hakkimdaSekmesi"><i class="fas fa-chart-bar"></i> Hakkımda, Yetenekler & Gönüllü</button>
-                <button class="sekme-btn" data-sekme="mesajlarSekmesi"><i class="fas fa-envelope"></i> Gelen Mesajlar (<span id="mesajSayisi">0</span>)</button>
+                <button class="sekme-btn" data-sekme="hakkimdaSekmesi"><i class="fas fa-chart-bar"></i> Yetenek & Hakkımda</button>
+                <button class="sekme-btn" data-sekme="mesajlarSekmesi"><i class="fas fa-envelope"></i> Mesajlar (<span id="mesajSayisi">0</span>)</button>
                 <button class="sekme-btn" data-sekme="profilSekmesi"><i class="fas fa-user-edit"></i> Profil & İletişim</button>
             </div>
 
@@ -181,7 +321,7 @@
                 <div class="kart">
                     <h2><i class="fas fa-list"></i> Kayıtlı Sertifikalar</h2>
                     <button id="topluAktarBtn" class="btn btn-aktar" style="display:none;"><i class="fas fa-magic"></i> Mevcut 18 Sertifikamı Tek Tıkla Veritabanına Aktar</button>
-                    <button id="ciftTemizleBtn" class="btn btn-temizle"><i class="fas fa-broom"></i> Çift Eklenen Sertifikaları Temizle (Tekilleştir)</button>
+                    <button id="ciftTemizleBtn" class="btn btn-temizle"><i class="fas fa-broom"></i> Çift Eklenen Sertifikaları Temizle</button>
                     <div class="form-grup">
                         <input type="text" id="aramaInput" placeholder="Sertifika veya kurum ara...">
                     </div>
@@ -522,7 +662,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 }
             }
             btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-broom"></i> Çift Eklenen Sertifikaları Temizle (Tekilleştir)';
+            btn.innerHTML = '<i class="fas fa-broom"></i> Çift Eklenen Sertifikaları Temizle';
             if (silinenSayisi > 0) {
                 bildirimGoster(`${silinenSayisi} adet çift sertifika kaydı temizlendi!`);
             } else {
