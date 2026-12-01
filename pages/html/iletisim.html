@@ -136,7 +136,6 @@
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
-    <script src="../js/site-ayarlar.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, getDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -174,7 +173,6 @@
             e.preventDefault();
             const btn = document.getElementById("mesajGonderBtn");
             const durumEl = document.getElementById("formDurum");
-            const dil = localStorage.getItem("emirhan_dil") || "tr";
 
             btn.disabled = true;
             durumEl.style.display = "none";
@@ -192,12 +190,12 @@
                     okundu: false
                 });
 
-                durumEl.textContent = dil === "en" ? "Your message has been sent successfully!" : "Mesajınız başarıyla iletildi! En kısa sürede dönüş yapılacaktır.";
+                durumEl.textContent = "Mesajınız başarıyla iletildi! En kısa sürede dönüş yapılacaktır.";
                 durumEl.className = "form-durum basari";
                 durumEl.style.display = "block";
                 document.getElementById("iletisimFormu").reset();
             } catch (err) {
-                durumEl.textContent = dil === "en" ? "An error occurred while sending your message." : "Mesaj gönderilirken bir hata oluştu. Lütfen tekrar deneyin.";
+                durumEl.textContent = "Mesaj gönderilirken bir hata oluştu. Lütfen tekrar deneyin.";
                 durumEl.className = "form-durum hata";
                 durumEl.style.display = "block";
             } finally {
