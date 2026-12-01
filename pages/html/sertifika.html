@@ -205,9 +205,19 @@
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
-    <script type="module">
-    import { db } from "../../admin/firebase-config.js";
-    import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const app = initializeApp({
+        apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
+        authDomain: "emirhantokuslu-site.firebaseapp.com",
+        projectId: "emirhantokuslu-site",
+        storageBucket: "emirhantokuslu-site.firebasestorage.app",
+        messagingSenderId: "299389885388",
+        appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
+    });
+    const db = getFirestore(app);
 
     async function canliSertifikalariGetir() {
         const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
