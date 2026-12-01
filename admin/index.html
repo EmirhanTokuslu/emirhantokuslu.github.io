@@ -321,14 +321,14 @@
             <h2><i class="fas fa-shield-alt"></i> Yönetici Girişi</h2>
             <p style="margin-bottom: 20px; font-size: 14px; color: #334155;">Devam etmek için yönetici kimlik bilgilerinizi doğrulayın.</p>
             <div id="girisHata" class="bildirim hata"></div>
-            <form id="girisFormu">
+            <form id="girisFormu" autocomplete="off">
                 <div class="form-grup">
                     <label>E-Posta Adresi</label>
-                    <input type="email" id="emailInput" placeholder="ornek@emirhantokuslu.tech" required>
+                    <input type="email" id="emailInput" placeholder="ornek@emirhantokuslu.tech" autocomplete="off" required>
                 </div>
                 <div class="form-grup">
                     <label>Şifre</label>
-                    <input type="password" id="sifreInput" placeholder="••••••••" required>
+                    <input type="password" id="sifreInput" placeholder="••••••••" autocomplete="new-password" required>
                 </div>
                 <button type="submit" id="girisButonu" class="btn btn-birincil"><i class="fas fa-sign-in-alt"></i> Sisteme Giriş Yap</button>
             </form>
@@ -444,7 +444,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -459,6 +459,10 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        // Oturumu SADECE RAM'de (inMemoryPersistence) tut:
+        // Sekme veya tarayıcı kapandığı an (veya sayfadan çıkıldığında) %100 sıfırlanır!
+        await setPersistence(auth, inMemoryPersistence);
 
         const girisEkrani = document.getElementById("girisEkrani");
         const yonetimAlani = document.getElementById("yonetimAlani");
@@ -529,11 +533,6 @@
         }
         // --------------------------
 
-        // Tarayıcı/sekme kapatılınca oturumun aklında kalmaması için
-        if (!sessionStorage.getItem("emirhan_oturum_aktif")) {
-            signOut(auth);
-        }
-
         function bildirimGoster(mesaj, tur = "basari") {
             const el = document.getElementById("genelBildirim");
             el.textContent = mesaj;
@@ -542,22 +541,25 @@
             setTimeout(() => { el.style.display = "none"; }, 3500);
         }
 
-        onAuthStateChanged(auth, (user) => {
+        function paneliAc() {
             if (sekmeKilitliMi) return;
-            if (user && sessionStorage.getItem("emirhan_oturum_aktif")) {
-                girisEkrani.style.display = "none";
-                yonetimAlani.style.display = "flex";
-                cikisBtn.style.display = "inline-flex";
-                sertifikalariYukle();
-                mesajlariYukle();
-                profiliYukle();
-            } else {
-                girisEkrani.style.display = "block";
-                yonetimAlani.style.display = "none";
-                cikisBtn.style.display = "none";
-            }
-        });
+            girisEkrani.style.display = "none";
+            yonetimAlani.style.display = "flex";
+            cikisBtn.style.display = "inline-flex";
+            sertifikalariYukle();
+            mesajlariYukle();
+            profiliYukle();
+        }
 
+        function paneliKapat() {
+            if (sekmeKilitliMi) return;
+            girisEkrani.style.display = "block";
+            yonetimAlani.style.display = "none";
+            cikisBtn.style.display = "none";
+            document.getElementById("girisFormu").reset();
+        }
+
+        // Giriş Formu Gönderildiğinde Anında Aç
         document.getElementById("girisFormu").addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = document.getElementById("emailInput").value.trim();
@@ -567,12 +569,12 @@
             
             hataEl.style.display = "none";
             girisBtn.disabled = true;
-            girisBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kontrol Ediliyor...';
+            girisBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Giriş Yapılıyor...';
 
             try {
-                await setPersistence(auth, browserSessionPersistence);
+                await setPersistence(auth, inMemoryPersistence);
                 await signInWithEmailAndPassword(auth, email, sifre);
-                sessionStorage.setItem("emirhan_oturum_aktif", "1");
+                paneliAc(); // Sayfa yenilemeye gerek kalmadan anında içeri alır!
             } catch (err) {
                 hataEl.textContent = "Giriş Başarısız (" + err.code + "): " + err.message;
                 hataEl.style.display = "block";
@@ -582,9 +584,9 @@
             }
         });
 
-        cikisBtn.addEventListener("click", () => {
-            sessionStorage.removeItem("emirhan_oturum_aktif");
-            signOut(auth);
+        cikisBtn.addEventListener("click", async () => {
+            await signOut(auth);
+            paneliKapat();
         });
 
         document.querySelectorAll(".sekme-btn").forEach(btn => {
