@@ -5,10 +5,82 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>İletişim | Emirhan Tokuşlu</title>
     <link rel="stylesheet" href="../css/iletisim.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
+    <meta name="description" content="Emirhan Tokuşlu iletişim bilgileri ve mesaj formu.">
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/iletisim.html">
-    <meta name="description" content="Emirhan Tokuşlu ile iletişime geç.">
+    <style>
+        .mesaj-form-alani {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px solid #9ab8de;
+            text-align: left;
+        }
+        .mesaj-form-alani h2 {
+            text-align: center;
+            margin-bottom: 14px;
+            font-size: 20px;
+        }
+        .form-satir {
+            margin-bottom: 12px;
+        }
+        .form-satir input,
+        .form-satir textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 2px solid #9ab8de;
+            background: #ffffff;
+            color: #0d1f3c;
+            font-family: inherit;
+            font-size: 14.5px;
+            outline: none;
+        }
+        .form-satir input:focus,
+        .form-satir textarea:focus {
+            border-color: #1f5fd1;
+        }
+        .gonder-btn {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            background: #1f5fd1;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .gonder-btn:hover {
+            background: #1447a6;
+            transform: translateY(-2px);
+        }
+        .form-durum {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+        }
+        .form-durum.basari {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1.5px solid #10b981;
+        }
+        .form-durum.hata {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1.5px solid #ef4444;
+        }
+    </style>
 </head>
 <body>
 
@@ -22,38 +94,49 @@
     </header>
 
     <main>
-        <div class="iletisim">
+        <section class="iletisim-kutu">
+            <h1>İletişim</h1>
+            <p>Proje teklifleri, iş birlikleri veya soruların için aşağıdaki e-posta adreslerinden ya da doğrudan iletişim formundan bana ulaşabilirsin.</p>
 
-            <section class="bilgi kutu">
-                <h1 style="text-align: center;">İletişim</h1>
-                <p>Bir sorun ya da fikrin varsa yaz, en kısa sürede dönerim.</p>
-                <a class="eposta" href="mailto:info@emirhantokuslu.tech">info@emirhantokuslu.tech</a>
-                <a class="eposta" href="mailto:bilisimlab@outlook.com.tr">bilisimlab@outlook.com.tr</a>
+            <div class="eposta-listesi" style="margin: 16px 0; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+                <a class="eposta" href="mailto:info@emirhantokuslu.tech"><i class="fas fa-envelope"></i> info@emirhantokuslu.tech</a>
+                <a class="eposta" href="mailto:emirhantokuslu@gmail.com"><i class="fas fa-envelope"></i> emirhantokuslu@gmail.com</a>
+            </div>
 
-                <ul class="sosyal">
-                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
-                    <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
-                </ul>
-            </section>
+            <ul class="sosyal">
+                <li><a href="https://github.com/EmirhanTokuslu" target="_blank"><i class="fab fa-github"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+                <li><a href="https://www.youtube.com/@EmirTekno" target="_blank"><i class="fab fa-youtube"></i></a></li>
+                <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="https://x.com/emirhann1881" target="_blank"><i class="fab fa-twitter"></i></a></li>
+            </ul>
 
-            <form id="iletisimFormu" class="form kutu">
-                <input type="text" id="gonderenAd" name="ad" placeholder="Adın" aria-label="Adın" required>
-                <input type="email" id="gonderenEmail" name="email" placeholder="E-posta adresin" aria-label="E-posta adresin" required>
-                <textarea id="gonderenMesaj" name="message" placeholder="Mesajın" aria-label="Mesajın" required></textarea>
-                <button type="submit" id="mesajGonderBtn">Gönder</button>
-                <p id="formDurum" class="uyari" style="font-weight: bold;"></p>
-            </form>
-
-        </div>
+            <div class="mesaj-form-alani">
+                <h2>Bana Mesaj Gönder</h2>
+                <form id="iletisimFormu">
+                    <div class="form-satir">
+                        <input type="text" id="adInput" placeholder="Adınız Soyadınız" required>
+                    </div>
+                    <div class="form-satir">
+                        <input type="email" id="emailInput" placeholder="E-Posta Adresiniz" required>
+                    </div>
+                    <div class="form-satir">
+                        <textarea id="mesajInput" rows="4" placeholder="Mesajınız" required></textarea>
+                    </div>
+                    <button type="submit" id="mesajGonderBtn" class="gonder-btn">
+                        <i class="fas fa-paper-plane"></i> Mesajı Gönder
+                    </button>
+                    <div id="formDurum" class="form-durum"></div>
+                </form>
+            </div>
+        </section>
     </main>
 
     <footer id="iletisim">
-        <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU</span>
+        <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
+    <script src="../js/site-ayarlar.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, getDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -74,7 +157,7 @@
                 const p = snap.data();
                 const ilkEposta = document.querySelector(".eposta");
                 if (p.email && ilkEposta) {
-                    ilkEposta.textContent = p.email;
+                    ilkEposta.innerHTML = `<i class="fas fa-envelope"></i> ${p.email}`;
                     ilkEposta.href = `mailto:${p.email}`;
                 }
                 const linkler = document.querySelectorAll(".sosyal a");
@@ -87,55 +170,38 @@
         }
         canliIletisimGetir();
 
-        const WEB3FORMS_KEY = "BURAYA_WEB3FORMS_ANAHTARINI_YAZ";
-
         document.getElementById("iletisimFormu").addEventListener("submit", async (e) => {
             e.preventDefault();
             const btn = document.getElementById("mesajGonderBtn");
-            const durum = document.getElementById("formDurum");
-            const ad = document.getElementById("gonderenAd").value.trim();
-            const email = document.getElementById("gonderenEmail").value.trim();
-            const mesaj = document.getElementById("gonderenMesaj").value.trim();
+            const durumEl = document.getElementById("formDurum");
+            const dil = localStorage.getItem("emirhan_dil") || "tr";
 
             btn.disabled = true;
-            btn.textContent = "Gönderiliyor...";
-            durum.textContent = "";
+            durumEl.style.display = "none";
 
             try {
+                const simdi = new Date();
+                const tarihStr = simdi.toLocaleDateString("tr-TR") + " " + simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+
                 await addDoc(collection(db, "mesajlar"), {
-                    ad: ad,
-                    email: email,
-                    mesaj: mesaj,
-                    okundu: false,
-                    tarih: new Date().toLocaleString("tr-TR"),
-                    zaman: Date.now()
+                    ad: document.getElementById("adInput").value.trim(),
+                    email: document.getElementById("emailInput").value.trim(),
+                    mesaj: document.getElementById("mesajInput").value.trim(),
+                    tarih: tarihStr,
+                    zaman: Date.now(),
+                    okundu: false
                 });
 
-                if (WEB3FORMS_KEY !== "BURAYA_WEB3FORMS_ANAHTARINI_YAZ") {
-                    await fetch("https://api.web3forms.com/submit", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                        body: JSON.stringify({
-                            access_key: WEB3FORMS_KEY,
-                            subject: `emirhantokuslu.tech - Yeni İletişim Mesajı (${ad})`,
-                            from_name: "Emirhan Tokuşlu Web Sitesi",
-                            name: ad,
-                            email: email,
-                            message: mesaj
-                        })
-                    });
-                }
-
-                durum.style.color = "#065f46";
-                durum.textContent = "Mesajın başarıyla iletildi! En kısa sürede dönüş yapacağım.";
+                durumEl.textContent = dil === "en" ? "Your message has been sent successfully!" : "Mesajınız başarıyla iletildi! En kısa sürede dönüş yapılacaktır.";
+                durumEl.className = "form-durum basari";
+                durumEl.style.display = "block";
                 document.getElementById("iletisimFormu").reset();
             } catch (err) {
-                console.error(err);
-                durum.style.color = "#991b1b";
-                durum.textContent = "Mesaj gönderilirken bir hata oluştu, lütfen e-posta ile ulaşın.";
+                durumEl.textContent = dil === "en" ? "An error occurred while sending your message." : "Mesaj gönderilirken bir hata oluştu. Lütfen tekrar deneyin.";
+                durumEl.className = "form-durum hata";
+                durumEl.style.display = "block";
             } finally {
                 btn.disabled = false;
-                btn.textContent = "Gönder";
             }
         });
     </script>
