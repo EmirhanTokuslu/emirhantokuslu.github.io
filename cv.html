@@ -269,6 +269,7 @@
         </div>
     </div>
 
+    <script src="pages/js/site-ayarlar.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, collection, getDocs, doc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -287,8 +288,9 @@
             const profilSnap = await getDoc(doc(db, "ayarlar", "profil"));
             if (profilSnap.exists()) {
                 const p = profilSnap.data();
+                const aktifDil = localStorage.getItem("emirhan_dil") || "tr";
                 if (p.ad) document.getElementById("cvAd").textContent = p.ad;
-                if (p.slogan) document.getElementById("cvSlogan").textContent = p.slogan;
+                if (aktifDil === "tr" && p.slogan) document.getElementById("cvSlogan").textContent = p.slogan;
                 if (p.email) document.getElementById("cvEmail").textContent = p.email;
                 if (p.github) document.getElementById("cvGithub").textContent = p.github.replace("https://", "");
                 if (p.linkedin) document.getElementById("cvLinkedin").textContent = p.linkedin.replace("https://www.", "").replace("https://", "");
