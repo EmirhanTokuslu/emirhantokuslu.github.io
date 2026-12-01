@@ -47,10 +47,19 @@
     </footer>
 
     <script type="module">
-    import { db } from "./admin/firebase-config.js";
-    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // GİZLİ GİRİŞ: En alttaki "© Tüm Hakları Saklıdır..." yazısına 3 kez hızlıca tıklayınca admin paneli açılır
+    const app = initializeApp({
+        apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
+        authDomain: "emirhantokuslu-site.firebaseapp.com",
+        projectId: "emirhantokuslu-site",
+        storageBucket: "emirhantokuslu-site.firebasestorage.app",
+        messagingSenderId: "299389885388",
+        appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
+    });
+    const db = getFirestore(app);
+
     let tiklamaSayaci = 0;
     document.querySelector("footer span").addEventListener("click", () => {
         tiklamaSayaci++;
@@ -60,7 +69,6 @@
         setTimeout(() => { tiklamaSayaci = 0; }, 1500);
     });
 
-    // VERİTABANINDAN GÜNCEL PROFİL BİLGİLERİNİ ÇEKME
     async function canliProfilGetir() {
         const snap = await getDoc(doc(db, "ayarlar", "profil"));
         if (snap.exists()) {
@@ -79,7 +87,6 @@
     }
     canliProfilGetir();
 </script>
-
 
     
 </body>
