@@ -5,18 +5,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sertifikalarım | Emirhan Tokuşlu</title>
     <link rel="stylesheet" href="../css/sertifika.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
     <meta name="description" content="Emirhan Tokuşlu'nun aldığı sertifikalar.">
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/sertifika.html">
+    <style>
+        .filtre-alani {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .kurum-butonlari {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .filtre-btn {
+            background: #dde8f6;
+            color: #0d1f3c;
+            border: 2px solid #3b8cff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .filtre-btn:hover, .filtre-btn.aktif {
+            background: #1f5fd1;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .sertifika-arama {
+            width: 100%;
+            max-width: 420px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 2px solid #3b8cff;
+            background: #ffffff;
+            color: #0d1f3c;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+        .sertifika-arama:focus {
+            box-shadow: 0 0 0 3px rgba(59, 140, 255, 0.25);
+        }
+    </style>
 </head>
 <body>
 
     <header>
         <nav>
             <a href="../../index.html">Ana Sayfa</a>
-            <a href="hakkimda.html"  >Hakkımda</a>
-            <a href="sertifika.html"  class="aktif">Sertifikalarım</a>
-            <a href="iletisim.html" >İletişim</a>
+            <a href="hakkimda.html">Hakkımda</a>
+            <a href="sertifika.html" class="aktif">Sertifikalarım</a>
+            <a href="iletisim.html">İletişim</a>
         </nav>
     </header>
 
@@ -24,10 +72,12 @@
         <section class="sertifikalar">
             <h1>Sertifika ve Rozetlerim</h1>
 
-            <div class="izgara">
+            <div class="filtre-alani">
+                <div id="kurumButonlari" class="kurum-butonlari"></div>
+                <input type="text" id="sertifikaArama" class="sertifika-arama" placeholder="Sertifika adı veya kurum ara...">
+            </div>
 
-
-
+            <div class="izgara" id="sertifikaIzgara">
                 <article class="sertifika">
                     <a href="../../images/sertifikalar/ıbm_web.jpg" target="_blank">
                         <img src="../../images/sertifikalar/ıbm_web.jpg" alt="Web Development Fundamentals">
@@ -35,200 +85,80 @@
                     <h2>Web Development Fundamentals</h2>
                     <p>IBM · Eki 2026</p>
                 </article>
-
-                
-
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/github.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/github.jpg" alt="GitHub'a Giriş">
-                    </a>
-                    <h2>GitHub'a Giriş</h2>
-                    <p>Microsoft · Eki 2026</p>
-                </article>
-
-
-
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/ilk_csharp_kodunu_yazma.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/ilk_csharp_kodunu_yazma.jpg" alt="İlk C# kodunuzu yazma">
-                    </a>
-                    <h2>İlk C# kodunuzu yazma</h2>
-                    <p>Microsoft · Eki 2026</p>
-                </article>
-                
-
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/VisualStudioCode_kullanarak_web_geliştirmeyi_kullanmaya_başlama.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/VisualStudioCode_kullanarak_web_geliştirmeyi_kullanmaya_başlama.jpg" alt="Visual Studio Code kullanarak web geliştirmeyi kullanmaya başlama">
-                    </a>
-                    <h2>Visual Studio Code kullanarak web geliştirmeyi kullanmaya başlama</h2>
-                    <p>Microsoft · Eki 2026</p>
-                </article>
-
-
-
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/İlk_HTML_web_sayfanızı_oluşturma.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/İlk_HTML_web_sayfanızı_oluşturma.jpg" alt="İlk HTML web sayfanızı oluşturma">
-                    </a>
-                    <h2>İlk HTML web sayfanızı oluşturma</h2>
-                    <p>Microsoft · Eki 2026</p>
-                </article>
-
-
-
-
-                
-
-
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/Web_sayfasında_CSS_stillerini_kullanma.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/Web_sayfasında_CSS_stillerini_kullanma.jpg" alt="Web sayfasında CSS stillerini kullanma">
-                    </a>
-                    <h2>Web sayfasında CSS stillerini kullanma</h2>
-                    <p>Microsoft · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/claude_101.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/claude_101.jpg" alt="Claude Academy: Claude 101">
-                    </a>
-                    <h2>Claude Academy: Claude 101</h2>
-                    <p>Claude AI · Eki 2026</p>
-                </article>
-
-
-
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/btk_cloud.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/btk_cloud.jpg" alt="Anthropic Claude">
-                    </a>
-                    <h2>Anthropic Claude</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/İkna_Becerileri_Sertifika.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/İkna_Becerileri_Sertifika.jpg" alt="İkna Becerileri sertifikası">
-                    </a>
-                    <h2>İkna Becerileri</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/Etkili_İletişim_Stratejileri_Sertifika.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/Etkili_İletişim_Stratejileri_Sertifika.jpg" alt="Etkili İletişim Stratejileri sertifikası">
-                    </a>
-                    <h2>Etkili İletişim Stratejileri</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/İletişim_ve_Network_Yönetimi_Sertifika.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/İletişim_ve_Network_Yönetimi_Sertifika.jpg" alt="İletişim ve Ağ Yönetimi sertifikası">
-                    </a>
-                    <h2>İletişim ve Ağ Yönetimi</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/Kariyerde_Hedef_Belirleme_Sertifika.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/Kariyerde_Hedef_Belirleme_Sertifika.jpg" alt="Kariyer Hedefi Belirleme sertifikası">
-                    </a>
-                    <h2>Kariyer Hedefi Belirleme</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/Microsoft_365_Copilot_ve_Office_Uygulamaları_Sertifika.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/Microsoft_365_Copilot_ve_Office_Uygulamaları_Sertifika.jpg" alt="Microsoft 365 Copilot ve Office Uygulamaları sertifikası">
-                    </a>
-                    <h2>Microsoft 365 Copilot ve Office Uygulamaları</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/LinkedIn'de_Etkili_Profil_Oluşturma_Sertifika.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/LinkedIn'de_Etkili_Profil_Oluşturma_Sertifika.jpg" alt="LinkedIn'de Etkili Bir Profil Oluşturma sertifikası">
-                    </a>
-                    <h2>LinkedIn'de Etkili Bir Profil Oluşturma</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/Bilgi_Teknolojilerine_Giriş_Sertifika.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/Bilgi_Teknolojilerine_Giriş_Sertifika.jpg" alt="Bilgi Teknolojilerine Giriş sertifikası">
-                    </a>
-                    <h2>Bilgi Teknolojilerine Giriş</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/Microsoft_Word_Temelleri_Sertifika.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/Microsoft_Word_Temelleri_Sertifika.jpg" alt="Microsoft Word Temelleri sertifikası"> 
-                    </a>
-                    <h2>Microsoft Word Temelleri</h2>
-                    <p>BTK Akademi · Eki 2026</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/kuran-tecvidli-okuma.jpeg" target="_blank">
-                        <img src="../../images/sertifikalar/kuran-tecvidli-okuma.jpeg" alt="Kuran'ı Kerim Tecvidli Okuma sertifikası">
-                    </a>
-                    <h2>Kuran'ı Kerim Tecvidli Okuma</h2>
-                    <p>İstanbul/Bağcılar Halk Eğitim Merkezi · Ağu 2022</p>
-                </article>
-
-                <article class="sertifika">
-                    <a href="../../images/sertifikalar/elifba.jpg" target="_blank">
-                        <img src="../../images/sertifikalar/elifba.jpg" alt="Kuran'ı Kerim (ElifBa) Okuma">
-                    </a>
-                    <h2>Kuran'ı Kerim (ElifBa) Okuma</h2>
-                    <p>İstanbul/Bağcılar Halk Eğitim Merkezi · Tem 2022</p>
-                </article>
-
-                
-
             </div>
         </section>
     </main>
-
 
     <footer id="iletisim">
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const app = initializeApp({
-        apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
-        authDomain: "emirhantokuslu-site.firebaseapp.com",
-        projectId: "emirhantokuslu-site",
-        storageBucket: "emirhantokuslu-site.firebasestorage.app",
-        messagingSenderId: "299389885388",
-        appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
-    });
-    const db = getFirestore(app);
+        const app = initializeApp({
+            apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
+            authDomain: "emirhantokuslu-site.firebaseapp.com",
+            projectId: "emirhantokuslu-site",
+            storageBucket: "emirhantokuslu-site.firebasestorage.app",
+            messagingSenderId: "299389885388",
+            appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
+        });
+        const db = getFirestore(app);
 
-    async function canliSertifikalariGetir() {
-        const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
-        const snapshot = await getDocs(q);
-        if (!snapshot.empty) {
-            const izgara = document.querySelector(".izgara");
-            izgara.innerHTML = "";
-            snapshot.forEach(doc => {
-                const s = doc.data();
+        let tumSertifikalar = [];
+        let seciliKurum = "TÜMÜ";
+
+        function kurumAdiniAyikla(kurumMetni) {
+            if (!kurumMetni) return "Diğer";
+            const parca = kurumMetni.split("·")[0].split("-")[0].trim();
+            return parca || kurumMetni.trim();
+        }
+
+        function filtreButonlariniOlustur() {
+            const kurumlarSet = new Set();
+            tumSertifikalar.forEach(s => {
+                kurumlarSet.add(kurumAdiniAyikla(s.kurum));
+            });
+
+            const butonKapsayici = document.getElementById("kurumButonlari");
+            let html = `<button class="filtre-btn ${seciliKurum === 'TÜMÜ' ? 'aktif' : ''}" data-kurum="TÜMÜ">Tümü (${tumSertifikalar.length})</button>`;
+
+            kurumlarSet.forEach(kurum => {
+                const adet = tumSertifikalar.filter(s => kurumAdiniAyikla(s.kurum) === kurum).length;
+                html += `<button class="filtre-btn ${seciliKurum === kurum ? 'aktif' : ''}" data-kurum="${kurum}">${kurum} (${adet})</button>`;
+            });
+
+            butonKapsayici.innerHTML = html;
+
+            butonKapsayici.querySelectorAll(".filtre-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    seciliKurum = btn.dataset.kurum;
+                    filtreButonlariniOlustur();
+                    sertifikalariCiz();
+                });
+            });
+        }
+
+        function sertifikalariCiz() {
+            const aranan = document.getElementById("sertifikaArama").value.toLowerCase().trim();
+            const izgara = document.getElementById("sertifikaIzgara");
+
+            const filtreli = tumSertifikalar.filter(s => {
+                const kurumUyumu = seciliKurum === "TÜMÜ" || kurumAdiniAyikla(s.kurum) === seciliKurum;
+                const aramaUyumu = !aranan || s.ad.toLowerCase().includes(aranan) || s.kurum.toLowerCase().includes(aranan);
+                return kurumUyumu && aramaUyumu;
+            });
+
+            if (filtreli.length === 0) {
+                izgara.innerHTML = `<p style="color:white; text-align:center; grid-column:1/-1;">Aramanıza uygun sertifika bulunamadı.</p>`;
+                return;
+            }
+
+            izgara.innerHTML = filtreli.map(s => {
                 const yol = s.gorsel.startsWith("http") ? s.gorsel : `../../${s.gorsel}`;
-                izgara.innerHTML += `
+                return `
                     <article class="sertifika">
                         <a href="${yol}" target="_blank">
                             <img src="${yol}" alt="${s.ad}">
@@ -237,12 +167,22 @@
                         <p>${s.kurum}</p>
                     </article>
                 `;
-            });
+            }).join("");
         }
-    }
-    canliSertifikalariGetir();
-</script>
-    
 
+        document.getElementById("sertifikaArama").addEventListener("input", sertifikalariCiz);
+
+        async function canliSertifikalariGetir() {
+            const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
+            const snapshot = await getDocs(q);
+            if (!snapshot.empty) {
+                tumSertifikalar = [];
+                snapshot.forEach(doc => tumSertifikalar.push(doc.data()));
+                filtreButonlariniOlustur();
+                sertifikalariCiz();
+            }
+        }
+        canliSertifikalariGetir();
+    </script>
 </body>
 </html>
