@@ -13,65 +13,36 @@
         .yetenek-izgara {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 16px 24px;
-            margin-top: 14px;
+            gap: 14px 20px;
+            margin-bottom: 12px;
         }
         .yetenek-kutu {
-            background: rgba(255, 255, 255, 0.75);
-            padding: 12px 15px;
-            border-radius: 10px;
+            background: #ffffff;
+            padding: 11px 14px;
+            border-radius: 8px;
             border: 1.5px solid #9ab8de;
         }
         .yetenek-ust {
             display: flex;
             justify-content: space-between;
             font-weight: bold;
-            font-size: 14.5px;
-            margin-bottom: 7px;
+            font-size: 14px;
+            margin-bottom: 6px;
             color: #0d1f3c;
         }
         .yetenek-bar {
             width: 100%;
-            height: 9px;
+            height: 8px;
             background: #cbd5e1;
             border-radius: 999px;
             overflow: hidden;
         }
         .yetenek-dolgu {
             height: 100%;
-            background: linear-gradient(90deg, #1f5fd1, #3b8cff);
+            background: #1f5fd1;
             border-radius: 999px;
-            transition: width 0.6s ease;
         }
-        .zaman-cizelgesi {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-top: 12px;
-        }
-        .zaman-kart {
-            background: rgba(255, 255, 255, 0.75);
-            border-left: 4px solid #1f5fd1;
-            padding: 13px 16px;
-            border-radius: 8px;
-        }
-        .zaman-kart h3 {
-            font-size: 16px;
-            color: #0d1f3c;
-            margin-bottom: 3px;
-        }
-        .zaman-kart .kurum {
-            font-size: 14px;
-            color: #334155;
-            font-weight: 600;
-        }
-        .zaman-kart .tarih {
-            font-size: 12.5px;
-            color: #1f5fd1;
-            font-weight: bold;
-            margin-top: 3px;
-        }
-        @media (max-width: 650px) {
+        @media (max-width: 600px) {
             .yetenek-izgara {
                 grid-template-columns: 1fr;
             }
@@ -90,43 +61,43 @@
     </header>
 
     <main>
-        <section class="kart">
+        <section class="kart kart-genis">
             <h1>Hakkımda</h1>
             <p id="hakkimdaMetni">Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.<br><br>Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</p>
 
-            <h2 style="margin-top: 26px;">Yeteneklerim</h2>
+            <h2>Yeteneklerim</h2>
             <div class="yetenek-izgara" id="yetenekListesiAlani"></div>
 
-            <h2 style="margin-top: 26px;">Deneyim</h2>
-            <div class="zaman-cizelgesi">
-                <div class="zaman-kart">
+            <h2>Deneyim</h2>
+            <div class="zaman">
+                <div class="olay">
                     <h3>BT Envanter Yönetimi Stajyeri</h3>
-                    <div class="kurum">LC Waikiki · Stajyer (İstanbul · Ofiste)</div>
-                    <div class="tarih">Eyl 2025 – Haz 2026</div>
+                    <p>LC Waikiki · Stajyer (İstanbul · Ofiste)</p>
+                    <span class="tarih">Eyl 2025 – Haz 2026</span>
                 </div>
             </div>
 
-            <h2 style="margin-top: 26px;">Gönüllü Çalışma</h2>
-            <div class="zaman-cizelgesi" id="gonulluListesiAlani">
-                <div class="zaman-kart">
+            <h2>Gönüllü Çalışma</h2>
+            <div class="zaman" id="gonulluListesiAlani">
+                <div class="olay">
                     <h3>Mobile App Beta Tester</h3>
-                    <div class="kurum">GoDork (Tuncay Erol) · Bilim ve Teknoloji</div>
-                    <div class="tarih">Oca 2026 · 1 ay</div>
-                    <p style="font-size: 13.5px; margin-top: 6px;">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</p>
+                    <p>GoDork (Tuncay Erol) · Bilim ve Teknoloji</p>
+                    <span class="tarih">Oca 2026 · 1 ay</span>
+                    <p style="margin-top: 4px;">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</p>
                 </div>
             </div>
 
-            <h2 style="margin-top: 26px;">Eğitim</h2>
-            <div class="zaman-cizelgesi">
-                <div class="zaman-kart">
+            <h2>Eğitim</h2>
+            <div class="zaman">
+                <div class="olay">
                     <h3>Mehmet Akif Ersoy Üniversitesi</h3>
-                    <div class="kurum">Bilgisayar Programcılığı (Computer Programming)</div>
-                    <div class="tarih">Eyl 2026 – Haz 2028</div>
+                    <p>Bilgisayar Programcılığı (Computer Programming)</p>
+                    <span class="tarih">Eyl 2026 – Haz 2028</span>
                 </div>
-                <div class="zaman-kart">
+                <div class="olay">
                     <h3>Dündar Uçar Mesleki ve Teknik Anadolu Lisesi</h3>
-                    <div class="kurum">Bilişim Teknolojileri (Information Technologies)</div>
-                    <div class="tarih">Eyl 2022 – Haz 2026</div>
+                    <p>Bilişim Teknolojileri (Information Technologies)</p>
+                    <span class="tarih">Eyl 2022 – Haz 2026</span>
                 </div>
             </div>
         </section>
@@ -186,11 +157,11 @@
                 }
                 if (h.gonullu && h.gonullu.length > 0) {
                     document.getElementById("gonulluListesiAlani").innerHTML = h.gonullu.map(g => `
-                        <div class="zaman-kart">
+                        <div class="olay">
                             <h3>${g.rol}</h3>
-                            <div class="kurum">${g.kurum}</div>
-                            <div class="tarih">${g.tarih}</div>
-                            ${g.aciklama ? `<p style="font-size: 13.5px; margin-top: 6px;">${g.aciklama}</p>` : ''}
+                            <p>${g.kurum}</p>
+                            <span class="tarih">${g.tarih}</span>
+                            ${g.aciklama ? `<p style="margin-top: 4px;">${g.aciklama}</p>` : ''}
                         </div>
                     `).join("");
                 }
