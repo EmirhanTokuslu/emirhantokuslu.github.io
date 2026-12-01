@@ -61,6 +61,7 @@
         .btn-duzenle { background: #0284c7; color: white; padding: 6px 11px; font-size: 13px; }
         .btn-okundu { background: #10b981; color: white; padding: 6px 11px; font-size: 13px; }
         .btn-aktar { background: #059669; color: white; margin-bottom: 14px; width: 100%; }
+        .btn-temizle { background: #d97706; color: white; margin-bottom: 14px; width: 100%; }
         .sertifika-listesi { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
         .sertifika-satir { background: #ffffff; border: 1.5px solid #b8cfea; border-radius: 10px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
         .mesaj-kart { background: #ffffff; border: 1.5px solid #b8cfea; border-radius: 10px; padding: 15px 18px; display: flex; flex-direction: column; gap: 8px; }
@@ -180,6 +181,7 @@
                 <div class="kart">
                     <h2><i class="fas fa-list"></i> Kayıtlı Sertifikalar</h2>
                     <button id="topluAktarBtn" class="btn btn-aktar" style="display:none;"><i class="fas fa-magic"></i> Mevcut 18 Sertifikamı Tek Tıkla Veritabanına Aktar</button>
+                    <button id="ciftTemizleBtn" class="btn btn-temizle" style="display:none;"><i class="fas fa-broom"></i> Çift Eklenen Sertifikaları Tek Tıkla Temizle</button>
                     <div class="form-grup">
                         <input type="text" id="aramaInput" placeholder="Sertifika veya kurum ara...">
                     </div>
@@ -501,8 +503,35 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             document.getElementById("sertifikaSayisi").textContent = tumSertifikalar.length;
             document.getElementById("statSertifika").textContent = tumSertifikalar.length;
             document.getElementById("topluAktarBtn").style.display = tumSertifikalar.length === 0 ? "flex" : "none";
+
+            // Çift kayıt kontrolü
+            const isimler = tumSertifikalar.map(s => s.ad.trim().toLowerCase());
+            const ciftVarMi = new Set(isimler).size !== isimler.length;
+            document.getElementById("ciftTemizleBtn").style.display = ciftVarMi ? "flex" : "none";
+
             listeyiCiz(tumSertifikalar);
         }
+
+        document.getElementById("ciftTemizleBtn").addEventListener("click", async () => {
+            const btn = document.getElementById("ciftTemizleBtn");
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Fazlalıklar Temizleniyor...';
+            const gorulen = new Set();
+            let silinenSayisi = 0;
+            for (const s of tumSertifikalar) {
+                const anahtar = s.ad.trim().toLowerCase();
+                if (gorulen.has(anahtar)) {
+                    await deleteDoc(doc(db, "sertifikalar", s.id));
+                    silinenSayisi++;
+                } else {
+                    gorulen.add(anahtar);
+                }
+            }
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-broom"></i> Çift Eklenen Sertifikaları Tek Tıkla Temizle';
+            bildirimGoster(`${silinenSayisi} adet çift sertifika kaydı temizlendi!`);
+            sertifikalariYukle();
+        });
 
         function listeyiCiz(liste) {
             const listeEl = document.getElementById("sertifikaListesi");
@@ -588,6 +617,8 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         });
 
         document.getElementById("topluAktarBtn").addEventListener("click", async () => {
+            const btn = document.getElementById("topluAktarBtn");
+            btn.disabled = true;
             const mevcutlar = [
                 { ad: "Web Development Fundamentals", kurum: "IBM · Eki 2026", gorsel: "images/sertifikalar/ıbm_web.jpg" },
                 { ad: "GitHub'a Giriş", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/github.jpg" },
