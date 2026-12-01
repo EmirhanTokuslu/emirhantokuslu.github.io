@@ -17,7 +17,7 @@
         .ust-kontrol {
             max-width: 850px;
             margin: 0 auto 18px auto;
-            display: flex; 
+            display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
@@ -51,18 +51,21 @@
         .cv-baslik {
             background: #0d1f3c;
             color: #ffffff;
-            padding: 30px 38px;
+            padding: 28px 38px;
             display: flex;
             align-items: center;
             gap: 24px;
             border-bottom: 4px solid #3b8cff;
         }
         .cv-foto {
-            width: 94px;
-            height: 94px;
-            border-radius: 50%;
+            width: 92px;
+            height: 112px;
+            border-radius: 10px;
             object-fit: cover;
-            border: 3px solid #3b8cff;
+            object-position: top center;
+            background: #ffffff;
+            border: 2.5px solid #3b8cff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
             flex-shrink: 0;
         }
         .cv-kimlik h1 {
@@ -74,19 +77,22 @@
             font-size: 15px;
             color: #93c5fd;
             font-weight: bold;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
         .cv-iletisim-satir {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 10px 16px;
             font-size: 12.5px;
             color: #e2e8f0;
         }
         .cv-iletisim-satir span {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
+        }
+        .cv-iletisim-satir i {
+            color: #60a5fa;
         }
 
         .cv-govde {
@@ -181,6 +187,7 @@
         }
         @media (max-width: 650px) {
             .cv-baslik { flex-direction: column; text-align: center; }
+            .cv-iletisim-satir { justify-content: center; }
             .cv-iki-sutun, .cv-yetenek-izgara, .cv-sertifika-listesi { grid-template-columns: 1fr; }
         }
     </style>
@@ -324,7 +331,16 @@
             const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
             const sertSnap = await getDocs(q);
             const sertListe = [];
-            sertSnap.forEach(d => sertListe.push(d.data()));
+            const gorulenAdlar = new Set();
+
+            sertSnap.forEach(d => {
+                const veri = d.data();
+                const anahtar = veri.ad.trim().toLowerCase();
+                if (!gorulenAdlar.has(anahtar)) {
+                    gorulenAdlar.add(anahtar);
+                    sertListe.push(veri);
+                }
+            });
 
             document.getElementById("cvSertifikaSayisi").textContent = sertListe.length;
             document.getElementById("cvSertifikalar").innerHTML = sertListe.map(s => `
