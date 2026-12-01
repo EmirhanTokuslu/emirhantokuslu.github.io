@@ -204,6 +204,34 @@
     <footer id="iletisim">
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
+
+    <script type="module">
+    import { db } from "../../admin/firebase-config.js";
+    import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    async function canliSertifikalariGetir() {
+        const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
+        const snapshot = await getDocs(q);
+        if (!snapshot.empty) {
+            const izgara = document.querySelector(".izgara");
+            izgara.innerHTML = "";
+            snapshot.forEach(doc => {
+                const s = doc.data();
+                const yol = s.gorsel.startsWith("http") ? s.gorsel : `../../${s.gorsel}`;
+                izgara.innerHTML += `
+                    <article class="sertifika">
+                        <a href="${yol}" target="_blank">
+                            <img src="${yol}" alt="${s.ad}">
+                        </a>
+                        <h2>${s.ad}</h2>
+                        <p>${s.kurum}</p>
+                    </article>
+                `;
+            });
+        }
+    }
+    canliSertifikalariGetir();
+</script>
     
 
 </body>
