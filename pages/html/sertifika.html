@@ -55,7 +55,6 @@
         .sertifika-arama:focus {
             box-shadow: 0 0 0 3px rgba(59, 140, 255, 0.25);
         }
-        /* Satırda 3'er 3'er gösterim, az kartta ise ortalı ve dengeli duruş */
         .izgara {
             display: grid !important;
             grid-template-columns: repeat(auto-fit, minmax(260px, 330px)) !important;
@@ -116,6 +115,7 @@
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
+    <script src="../js/site-ayarlar.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -140,13 +140,13 @@
         }
 
         function filtreButonlariniOlustur() {
+            const dil = localStorage.getItem("emirhan_dil") || "tr";
+            const tumuEtiket = dil === "en" ? "All" : "Tümü";
             const kurumlarSet = new Set();
-            tumSertifikalar.forEach(s => {
-                kurumlarSet.add(kurumAdiniAyikla(s.kurum));
-            });
+            tumSertifikalar.forEach(s => kurumlarSet.add(kurumAdiniAyikla(s.kurum)));
 
             const butonKapsayici = document.getElementById("kurumButonlari");
-            let html = `<button class="filtre-btn ${seciliKurum === 'TÜMÜ' ? 'aktif' : ''}" data-kurum="TÜMÜ">Tümü (${tumSertifikalar.length})</button>`;
+            let html = `<button class="filtre-btn ${seciliKurum === 'TÜMÜ' ? 'aktif' : ''}" data-kurum="TÜMÜ">${tumuEtiket} (${tumSertifikalar.length})</button>`;
 
             kurumlarSet.forEach(kurum => {
                 const adet = tumSertifikalar.filter(s => kurumAdiniAyikla(s.kurum) === kurum).length;
