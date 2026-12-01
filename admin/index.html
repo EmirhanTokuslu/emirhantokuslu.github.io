@@ -283,5 +283,20 @@
         </section>
 
         <!-- 1. GİRİŞ EKRANI -->
+        <!-- 1. GİRİŞ EKRANI -->
         <section id="girisEkrani" class="kart giris-karti">
-            <h2><i class="fas fa-shield-alt">
+            <h2><i class="fas fa-shield-alt"></i> Yönetici Girişi</h2>
+            <p style="margin-bottom: 20px; font-size: 14px; color: #334155;">Devam etmek için yönetici kimlik bilgilerinizi doğrulayın.</p>
+            <div id="girisHata" class="bildirim hata"></div>
+            <form id="girisFormu">
+                <div class="form-grup">
+                    <label>E-Posta Adresi</label>
+                    <input type="email" id="emailInput" placeholder="ornek@emirhantokuslu.tech" required>
+                </div>
+                <div class="form-grup">
+                    <label>Şifre</label>
+                    <input type="password" id="sifreInput" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-birincil"><i class="fas fa-sign-in-alt"></i> Sisteme Giriş Yap</button>
+            </form>
+        </section>
