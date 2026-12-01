@@ -55,21 +55,23 @@
         .sertifika-arama:focus {
             box-shadow: 0 0 0 3px rgba(59, 140, 255, 0.25);
         }
-        /* Tek kart veya 2 kart kaldığında ekranı kaplayıp çirkin uzamasını engeller */
+        /* Satırda 3'er 3'er gösterim, az kartta ise ortalı ve dengeli duruş */
         .izgara {
             display: grid !important;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 370px)) !important;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 330px)) !important;
+            max-width: 1080px;
+            margin: 0 auto;
             justify-content: center !important;
-            gap: 22px !important;
+            gap: 20px !important;
         }
         .sertifika {
             width: 100%;
-            max-width: 370px;
+            max-width: 330px;
             margin: 0 auto;
         }
         .sertifika img {
             width: 100%;
-            height: 230px;
+            height: 215px;
             object-fit: contain !important;
             background: #ffffff;
             padding: 10px;
