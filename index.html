@@ -46,6 +46,39 @@
         
     </footer>
 
+    <script type="module">
+    import { db } from "./admin/firebase-config.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // GİZLİ GİRİŞ: En alttaki "© Tüm Hakları Saklıdır..." yazısına 3 kez hızlıca tıklayınca admin paneli açılır
+    let tiklamaSayaci = 0;
+    document.querySelector("footer span").addEventListener("click", () => {
+        tiklamaSayaci++;
+        if (tiklamaSayaci === 3) {
+            window.location.href = "admin/index.html";
+        }
+        setTimeout(() => { tiklamaSayaci = 0; }, 1500);
+    });
+
+    // VERİTABANINDAN GÜNCEL PROFİL BİLGİLERİNİ ÇEKME
+    async function canliProfilGetir() {
+        const snap = await getDoc(doc(db, "ayarlar", "profil"));
+        if (snap.exists()) {
+            const p = snap.data();
+            if (p.ad) document.querySelector(".kart h1").textContent = p.ad;
+            if (p.slogan) document.querySelector(".kart .slogan").textContent = p.slogan;
+            if (p.biyo) document.querySelectorAll(".kart p")[1].textContent = p.biyo;
+            
+            const linkler = document.querySelectorAll(".sosyal a");
+            if (p.github && linkler[0]) linkler[0].href = p.github;
+            if (p.linkedin && linkler[1]) linkler[1].href = p.linkedin;
+            if (p.youtube && linkler[2]) linkler[2].href = p.youtube;
+            if (p.instagram && linkler[3]) linkler[3].href = p.instagram;
+            if (p.twitter && linkler[4]) linkler[4].href = p.twitter;
+        }
+    }
+    canliProfilGetir();
+</script>
 
 
     
