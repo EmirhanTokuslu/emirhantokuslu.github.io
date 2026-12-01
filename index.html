@@ -109,6 +109,18 @@
             background: #1447a6;
             transform: translateY(-2px);
         }
+        /* SİBER TERMINAL İMLEÇ ANİMASYONU */
+        .terminal-imlec {
+            display: inline-block;
+            color: #1f5fd1;
+            font-weight: 900;
+            margin-left: 2px;
+            animation: imlecYanSon 0.85s infinite;
+        }
+        @keyframes imlecYanSon {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
         @media (max-width: 600px) {
             .istatistik-hap {
                 display: flex;
@@ -200,6 +212,7 @@
         });
         const db = getFirestore(app);
 
+        // Gizli Admin Girişi (Alt yazıya 3 kez tıklama)
         let tiklamaSayaci = 0;
         document.querySelector("footer span").addEventListener("click", () => {
             tiklamaSayaci++;
@@ -209,6 +222,29 @@
             setTimeout(() => { tiklamaSayaci = 0; }, 1500);
         });
 
+        // Siber Terminal Daktilo Efekti
+        let daktiloZamanlayici = null;
+        function daktiloYaz(hedefMetin) {
+            const sloganEl = document.querySelector(".kart .slogan");
+            if (!sloganEl) return;
+            clearInterval(daktiloZamanlayici);
+
+            let i = 0;
+            sloganEl.innerHTML = `<span class="terminal-imlec">|</span>`;
+            daktiloZamanlayici = setInterval(() => {
+                if (i <= hedefMetin.length) {
+                    sloganEl.innerHTML = `${hedefMetin.slice(0, i)}<span class="terminal-imlec">|</span>`;
+                    i++;
+                } else {
+                    clearInterval(daktiloZamanlayici);
+                }
+            }, 65);
+        }
+
+        const baslangicSlogan = document.querySelector(".kart .slogan")?.textContent?.trim();
+        if (baslangicSlogan) daktiloYaz(baslangicSlogan);
+
+        // Veritabanından Canlı Profil Bilgilerini Çekme
         async function canliProfilGetir() {
             const snap = await getDoc(doc(db, "ayarlar", "profil"));
             if (snap.exists()) {
@@ -216,7 +252,7 @@
                 const aktifDil = localStorage.getItem("emirhan_dil") || "tr";
                 if (p.ad) document.querySelector(".kart h1").textContent = p.ad;
                 if (aktifDil === "tr") {
-                    if (p.slogan) document.querySelector(".kart .slogan").textContent = p.slogan;
+                    if (p.slogan) daktiloYaz(p.slogan);
                     if (p.biyo) document.querySelectorAll(".kart p")[1].textContent = p.biyo;
                 }
                 
@@ -230,6 +266,7 @@
         }
         canliProfilGetir();
 
+        // Ziyaretçi Sayacı ve Beğeni/Beğenmeme Sistemi
         const istatistikRef = doc(db, "ayarlar", "istatistik");
         const likeEl = document.getElementById("likeSayisiEl");
         const dislikeEl = document.getElementById("dislikeSayisiEl");
@@ -269,32 +306,33 @@
         }
 
         async function oyVer(tur) {
-            const eskiOy = localStorage.getItem("emirhan_site_oy");
-            let guncelleme = {};
+            const oncekiOy = localStorage.getItem("emirhan_site_oy");
+            if (oncekiOy === tur) return;
 
-            if (eskiOy === tur) {
-                guncelleme[tur] = increment(-1);
-                localStorage.removeItem("emirhan_site_oy");
+            const guncelleme = {};
+            if (tur === "like") {
+                guncelleme.like = increment(1);
+                if (oncekiOy === "dislike") guncelleme.dislike = increment(-1);
             } else {
-                guncelleme[tur] = increment(1);
-                if (eskiOy) {
-                    guncelleme[eskiOy] = increment(-1);
-                }
-                localStorage.setItem("emirhan_site_oy", tur);
+                guncelleme.dislike = increment(1);
+                if (oncekiOy === "like") guncelleme.like = increment(-1);
             }
 
             await updateDoc(istatistikRef, guncelleme);
-            const yeniSnap = await getDoc(istatistikRef);
-            if (yeniSnap.exists()) {
-                const v = yeniSnap.data();
+            localStorage.setItem("emirhan_site_oy", tur);
+            oyGorunumunuGuncelle();
+
+            const guncelSnap = await getDoc(istatistikRef);
+            if (guncelSnap.exists()) {
+                const v = guncelSnap.data();
                 likeEl.textContent = Math.max(0, v.like || 0).toLocaleString("tr-TR");
                 dislikeEl.textContent = Math.max(0, v.dislike || 0).toLocaleString("tr-TR");
             }
-            oyGorunumunuGuncelle();
         }
 
         likeBtn.addEventListener("click", () => oyVer("like"));
         dislikeBtn.addEventListener("click", () => oyVer("dislike"));
+
         istatistikleriBaslat();
     </script>
 </body>
