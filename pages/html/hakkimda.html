@@ -11,35 +11,41 @@
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/hakkimda.html">
     <style>
         .uzmanlik-bolumu {
-            margin-top: 32px;
-            padding-top: 22px;
-            border-top: 2px solid #b8cfea;
+            margin-top: 26px;
         }
         .uzmanlik-ust {
             display: flex;
-            align-items: baseline;
-            gap: 12px;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1.5px solid #c6d9f1;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #b8cfea;
         }
         .uzmanlik-etiket {
-            font-size: 12px;
+            background: #1f5fd1;
+            color: #ffffff;
+            font-size: 11px;
             font-weight: 800;
-            letter-spacing: 1.5px;
-            color: #1f5fd1;
+            letter-spacing: 1.2px;
+            padding: 3px 9px;
+            border-radius: 6px;
             text-transform: uppercase;
         }
-        .uzmanlik-baslik {
-            font-size: 24px;
-            font-weight: 800;
+        .uzmanlik-ust h2 {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            font-size: 22px;
             color: #0d1f3c;
-            margin: 0;
         }
         .yetenek-izgara {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px 26px;
+            gap: 18px 24px;
+            background: rgba(255, 255, 255, 0.55);
+            padding: 18px 20px;
+            border-radius: 10px;
+            border: 1.5px solid #c5d8f1;
         }
         .yetenek-item {
             display: flex;
@@ -50,22 +56,22 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 15px;
+            font-size: 14.5px;
             font-weight: 700;
             color: #0d1f3c;
         }
         .yetenek-yuzde {
             font-size: 13px;
             font-weight: 700;
-            color: #64748b;
+            color: #475569;
         }
         .yetenek-yuzde.tam {
             color: #1f5fd1;
         }
         .yetenek-bar-arkaplan {
             width: 100%;
-            height: 6px;
-            background: #c5d7ee;
+            height: 7px;
+            background: #cbdcf2;
             border-radius: 999px;
             overflow: hidden;
         }
@@ -132,7 +138,7 @@
             <div class="uzmanlik-bolumu">
                 <div class="uzmanlik-ust">
                     <span class="uzmanlik-etiket">UZMANLIK</span>
-                    <h2 class="uzmanlik-baslik">Yetenekler</h2>
+                    <h2>Yetenekler</h2>
                 </div>
                 <div id="yetenekIzgara" class="yetenek-izgara"></div>
             </div>
