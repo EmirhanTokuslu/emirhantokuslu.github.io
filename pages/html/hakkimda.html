@@ -4,115 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hakkımda | Emirhan Tokuşlu</title>
-    <link rel="stylesheet" href="../../pages/css/hakkimda.css">
+    <link rel="stylesheet" href="../css/hakkimda.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
-    <meta name="description" content="Emirhan Tokuşlu hakkında: deneyim, gönüllü çalışma, yetenekler ve eğitim bilgileri.">
+    <meta name="description" content="Emirhan Tokuşlu hakkında bilgiler, yetenekler, eğitim ve deneyimler.">
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/hakkimda.html">
     <style>
-        .uzmanlik-bolumu {
-            margin-top: 26px;
-        }
-        .uzmanlik-ust {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #b8cfea;
-        }
-        .uzmanlik-etiket {
-            background: #1f5fd1;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            padding: 3px 9px;
-            border-radius: 6px;
-            text-transform: uppercase;
-        }
-        .uzmanlik-ust h2 {
-            margin: 0 !important;
-            padding: 0 !important;
-            border: none !important;
-            font-size: 22px;
-            color: #0d1f3c;
-        }
         .yetenek-izgara {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px 24px;
-            background: rgba(255, 255, 255, 0.55);
-            padding: 18px 20px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 24px;
+            margin-top: 14px;
+        }
+        .yetenek-kutu {
+            background: rgba(255, 255, 255, 0.65);
+            padding: 12px 15px;
             border-radius: 10px;
-            border: 1.5px solid #c5d8f1;
+            border: 1.5px solid #9ab8de;
         }
-        .yetenek-item {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
+        body.dark-theme .yetenek-kutu {
+            background: rgba(15, 33, 66, 0.85) !important;
+            border-color: #3b8cff !important;
         }
-        .yetenek-baslik-satir {
+        .yetenek-ust {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            font-weight: bold;
             font-size: 14.5px;
-            font-weight: 700;
+            margin-bottom: 7px;
             color: #0d1f3c;
         }
-        .yetenek-yuzde {
-            font-size: 13px;
-            font-weight: 700;
-            color: #475569;
-        }
-        .yetenek-yuzde.tam {
-            color: #1f5fd1;
-        }
-        .yetenek-bar-arkaplan {
+        .yetenek-bar {
             width: 100%;
-            height: 7px;
-            background: #cbdcf2;
+            height: 9px;
+            background: #cbd5e1;
             border-radius: 999px;
             overflow: hidden;
         }
-        .yetenek-bar-dolgu {
+        body.dark-theme .yetenek-bar {
+            background: #1e3a5f !important;
+        }
+        .yetenek-dolgu {
             height: 100%;
             background: linear-gradient(90deg, #1f5fd1, #3b8cff);
             border-radius: 999px;
-            transition: width 0.8s ease;
+            transition: width 0.6s ease;
         }
-        .gonullu-aciklama {
-            margin-top: 6px;
+        .zaman-cizelgesi {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 12px;
+        }
+        .zaman-kart {
+            background: rgba(255, 255, 255, 0.65);
+            border-left: 4px solid #1f5fd1;
+            padding: 13px 16px;
+            border-radius: 8px;
+        }
+        body.dark-theme .zaman-kart {
+            background: rgba(15, 33, 66, 0.85) !important;
+            border-left-color: #3b8cff !important;
+        }
+        .zaman-kart h3 {
+            font-size: 16px;
+            color: #0d1f3c;
+            margin-bottom: 3px;
+        }
+        .zaman-kart .kurum {
             font-size: 14px;
             color: #334155;
-            line-height: 1.5;
+            font-weight: 600;
         }
-        .cv-satir {
-            margin-top: 28px;
-            text-align: center;
-        }
-        .cv-indir-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #1f5fd1;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 11px 24px;
-            border-radius: 999px;
+        .zaman-kart .tarih {
+            font-size: 12.5px;
+            color: #1f5fd1;
             font-weight: bold;
-            font-size: 15px;
-            transition: all 0.25s;
+            margin-top: 3px;
         }
-        .cv-indir-btn:hover {
-            background: #1447a6;
-            transform: translateY(-2px);
+        body.dark-theme .zaman-kart .tarih {
+            color: #60a5fa !important;
         }
-        @media (max-width: 850px) {
-            .yetenek-izgara { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 550px) {
-            .yetenek-izgara { grid-template-columns: 1fr; }
+        @media (max-width: 650px) {
+            .yetenek-izgara {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -128,56 +104,44 @@
     </header>
 
     <main>
-        <section class="kart kart-genis">
-            <h1 style="text-align: center;">Hakkımda</h1>
-            <div id="hakkimdaMetni">
-                <p>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum. <br><br>
-                Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</p>
-            </div>
+        <section class="hakkimda-kutu">
+            <h1>Hakkımda</h1>
+            <p id="hakkimdaMetni">Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.<br><br>Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</p>
 
-            <div class="uzmanlik-bolumu">
-                <div class="uzmanlik-ust">
-                    <span class="uzmanlik-etiket">UZMANLIK</span>
-                    <h2>Yetenekler</h2>
-                </div>
-                <div id="yetenekIzgara" class="yetenek-izgara"></div>
-            </div>
+            <h2 style="margin-top: 26px;">Yeteneklerim</h2>
+            <div class="yetenek-izgara" id="yetenekListesiAlani"></div>
 
-            <h2>Deneyim</h2>
-            <div class="zaman">
-                <div class="olay">
+            <h2 style="margin-top: 26px;">Deneyim</h2>
+            <div class="zaman-cizelgesi">
+                <div class="zaman-kart">
                     <h3>BT Envanter Yönetimi Stajyeri</h3>
-                    <p>LC Waikiki · Stajyer</p>
-                    <p class="tarih">Eyl 2025 – Haz 2026 · İstanbul · Ofiste</p>
+                    <div class="kurum">LC Waikiki · Stajyer (İstanbul · Ofiste)</div>
+                    <div class="tarih">Eyl 2025 – Haz 2026</div>
                 </div>
             </div>
 
-            <h2>Gönüllü Çalışma</h2>
-            <div class="zaman" id="gonulluListesi">
-                <div class="olay">
+            <h2 style="margin-top: 26px;">Gönüllü Çalışma</h2>
+            <div class="zaman-cizelgesi" id="gonulluListesiAlani">
+                <div class="zaman-kart">
                     <h3>Mobile App Beta Tester</h3>
-                    <p>GoDork (Tuncay Erol) · Bilim ve Teknoloji</p>
-                    <p class="tarih">Oca 2026 · 1 ay</p>
-                    <p class="gonullu-aciklama">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</p>
+                    <div class="kurum">GoDork (Tuncay Erol) · Bilim ve Teknoloji</div>
+                    <div class="tarih">Oca 2026 · 1 ay</div>
+                    <p style="font-size: 13.5px; margin-top: 6px;">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</p>
                 </div>
             </div>
 
-            <h2>Eğitim</h2>
-            <div class="zaman">
-                <div class="olay">
+            <h2 style="margin-top: 26px;">Eğitim</h2>
+            <div class="zaman-cizelgesi">
+                <div class="zaman-kart">
                     <h3>Mehmet Akif Ersoy Üniversitesi</h3>
-                    <p>Computer Programming</p>
-                    <p class="tarih">Eyl 2026 – Haz 2028</p>
+                    <div class="kurum">Bilgisayar Programcılığı (Computer Programming)</div>
+                    <div class="tarih">Eyl 2026 – Haz 2028</div>
                 </div>
-                <div class="olay">
+                <div class="zaman-kart">
                     <h3>Dündar Uçar Mesleki ve Teknik Anadolu Lisesi</h3>
-                    <p>Information Technologies</p>
-                    <p class="tarih">Eyl 2022 – Haz 2026</p>
+                    <div class="kurum">Bilişim Teknolojileri (Information Technologies)</div>
+                    <div class="tarih">Eyl 2022 – Haz 2026</div>
                 </div>
-            </div>
-
-            <div class="cv-satir">
-                <a href="../../cv.html" class="cv-indir-btn"><i class="fas fa-file-pdf"></i> Otomatik Profesyonel CV'mi Görüntüle / İndir</a>
             </div>
         </section>
     </main>
@@ -186,6 +150,7 @@
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
+    <script src="../js/site-ayarlar.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -210,47 +175,43 @@
         ];
 
         function yetenekleriCiz(liste) {
-            const izgara = document.getElementById("yetenekIzgara");
-            izgara.innerHTML = liste.map(y => `
-                <div class="yetenek-item">
-                    <div class="yetenek-baslik-satir">
+            document.getElementById("yetenekListesiAlani").innerHTML = liste.map(y => `
+                <div class="yetenek-kutu">
+                    <div class="yetenek-ust">
                         <span>${y.ad}</span>
-                        <span class="yetenek-yuzde ${Number(y.yuzde) >= 90 ? 'tam' : ''}">%${y.yuzde}</span>
+                        <span>%${y.yuzde}</span>
                     </div>
-                    <div class="yetenek-bar-arkaplan">
-                        <div class="yetenek-bar-dolgu" style="width: ${Math.min(100, Math.max(0, Number(y.yuzde)))}%;"></div>
+                    <div class="yetenek-bar">
+                        <div class="yetenek-dolgu" style="width: ${y.yuzde}%"></div>
                     </div>
                 </div>
             `).join("");
         }
 
-        async function hakkimdaYukle() {
+        async function canliHakkimdaGetir() {
+            yetenekleriCiz(varsayilanYetenekler);
             const snap = await getDoc(doc(db, "ayarlar", "hakkimda"));
             if (snap.exists()) {
-                const d = snap.data();
-                if (d.yazi) {
-                    document.getElementById("hakkimdaMetni").innerHTML = `<p>${d.yazi.replace(/\n/g, "<br>")}</p>`;
+                const h = snap.data();
+                if (h.yazi) {
+                    document.getElementById("hakkimdaMetni").innerHTML = h.yazi.replace(/\n/g, "<br>");
                 }
-                if (d.yetenekler && d.yetenekler.length > 0) {
-                    yetenekleriCiz(d.yetenekler);
-                } else {
-                    yetenekleriCiz(varsayilanYetenekler);
+                if (h.yetenekler && h.yetenekler.length > 0) {
+                    yetenekleriCiz(h.yetenekler);
                 }
-                if (d.gonullu && d.gonullu.length > 0) {
-                    document.getElementById("gonulluListesi").innerHTML = d.gonullu.map(g => `
-                        <div class="olay">
+                if (h.gonullu && h.gonullu.length > 0) {
+                    document.getElementById("gonulluListesiAlani").innerHTML = h.gonullu.map(g => `
+                        <div class="zaman-kart">
                             <h3>${g.rol}</h3>
-                            <p>${g.kurum}</p>
-                            <p class="tarih">${g.tarih}</p>
-                            ${g.aciklama ? `<p class="gonullu-aciklama">${g.aciklama}</p>` : ''}
+                            <div class="kurum">${g.kurum}</div>
+                            <div class="tarih">${g.tarih}</div>
+                            ${g.aciklama ? `<p style="font-size: 13.5px; margin-top: 6px;">${g.aciklama}</p>` : ''}
                         </div>
                     `).join("");
                 }
-            } else {
-                yetenekleriCiz(varsayilanYetenekler);
             }
         }
-        hakkimdaYukle();
+        canliHakkimdaGetir();
     </script>
 </body>
 </html>
