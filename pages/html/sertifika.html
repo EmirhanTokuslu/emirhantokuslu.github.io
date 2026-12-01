@@ -55,18 +55,23 @@
         .sertifika-arama:focus {
             box-shadow: 0 0 0 3px rgba(59, 140, 255, 0.25);
         }
-        .izgara {
-            display: grid !important;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 330px)) !important;
-            max-width: 1080px;
-            margin: 0 auto;
-            justify-content: center !important;
-            gap: 20px !important;
-        }
-        .sertifika {
+        section.sertifikalar {
             width: 100%;
-            max-width: 330px;
+            max-width: 1140px;
             margin: 0 auto;
+        }
+        section.sertifikalar .izgara {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            width: 100% !important;
+            max-width: 1100px !important;
+            margin: 0 auto !important;
+            gap: 22px !important;
+        }
+        section.sertifikalar .sertifika {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
         }
         .sertifika img {
             width: 100%;
@@ -76,6 +81,16 @@
             padding: 10px;
             border-radius: 8px;
             display: block;
+        }
+        @media (max-width: 900px) {
+            section.sertifikalar .izgara {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        @media (max-width: 600px) {
+            section.sertifikalar .izgara {
+                grid-template-columns: 1fr !important;
+            }
         }
     </style>
 </head>
