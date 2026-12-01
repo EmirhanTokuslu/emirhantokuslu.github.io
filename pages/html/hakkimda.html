@@ -5,10 +5,110 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hakkımda | Emirhan Tokuşlu</title>
     <link rel="stylesheet" href="../../pages/css/hakkimda.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
-    <meta name="description" content="Emirhan Tokuşlu hakkında: deneyim ve eğitim bilgileri.">
+    <meta name="description" content="Emirhan Tokuşlu hakkında: deneyim, gönüllü çalışma, yetenekler ve eğitim bilgileri.">
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/hakkimda.html">
+    <style>
+        .uzmanlik-bolumu {
+            margin-top: 32px;
+            padding-top: 22px;
+            border-top: 2px solid #b8cfea;
+        }
+        .uzmanlik-ust {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid #c6d9f1;
+        }
+        .uzmanlik-etiket {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #1f5fd1;
+            text-transform: uppercase;
+        }
+        .uzmanlik-baslik {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0d1f3c;
+            margin: 0;
+        }
+        .yetenek-izgara {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px 26px;
+        }
+        .yetenek-item {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .yetenek-baslik-satir {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0d1f3c;
+        }
+        .yetenek-yuzde {
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .yetenek-yuzde.tam {
+            color: #1f5fd1;
+        }
+        .yetenek-bar-arkaplan {
+            width: 100%;
+            height: 6px;
+            background: #c5d7ee;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .yetenek-bar-dolgu {
+            height: 100%;
+            background: linear-gradient(90deg, #1f5fd1, #3b8cff);
+            border-radius: 999px;
+            transition: width 0.8s ease;
+        }
+        .gonullu-aciklama {
+            margin-top: 6px;
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.5;
+        }
+        .cv-satir {
+            margin-top: 28px;
+            text-align: center;
+        }
+        .cv-indir-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1f5fd1;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: all 0.25s;
+        }
+        .cv-indir-btn:hover {
+            background: #1447a6;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 850px) {
+            .yetenek-izgara { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 550px) {
+            .yetenek-izgara { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
 
@@ -17,17 +117,25 @@
             <a href="../../index.html">Ana Sayfa</a>
             <a href="hakkimda.html" class="aktif">Hakkımda</a>
             <a href="sertifika.html">Sertifikalarım</a>
-            <a href="iletisim.html" >İletişim</a>
+            <a href="iletisim.html">İletişim</a>
         </nav>
     </header>
 
-
-
     <main>
-        <section class="kart , kart-genis">
+        <section class="kart kart-genis">
             <h1 style="text-align: center;">Hakkımda</h1>
-            <p>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum. <br></br> 
-​Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir                   ve         pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</p>
+            <div id="hakkimdaMetni">
+                <p>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum. <br><br>
+                Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</p>
+            </div>
+
+            <div class="uzmanlik-bolumu">
+                <div class="uzmanlik-ust">
+                    <span class="uzmanlik-etiket">UZMANLIK</span>
+                    <h2 class="uzmanlik-baslik">Yetenekler</h2>
+                </div>
+                <div id="yetenekIzgara" class="yetenek-izgara"></div>
+            </div>
 
             <h2>Deneyim</h2>
             <div class="zaman">
@@ -35,6 +143,16 @@
                     <h3>BT Envanter Yönetimi Stajyeri</h3>
                     <p>LC Waikiki · Stajyer</p>
                     <p class="tarih">Eyl 2025 – Haz 2026 · İstanbul · Ofiste</p>
+                </div>
+            </div>
+
+            <h2>Gönüllü Çalışma</h2>
+            <div class="zaman" id="gonulluListesi">
+                <div class="olay">
+                    <h3>Mobile App Beta Tester</h3>
+                    <p>GoDork (Tuncay Erol) · Bilim ve Teknoloji</p>
+                    <p class="tarih">Oca 2026 · 1 ay</p>
+                    <p class="gonullu-aciklama">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</p>
                 </div>
             </div>
 
@@ -51,13 +169,82 @@
                     <p class="tarih">Eyl 2022 – Haz 2026</p>
                 </div>
             </div>
+
+            <div class="cv-satir">
+                <a href="../../cv.html" class="cv-indir-btn"><i class="fas fa-file-pdf"></i> Otomatik Profesyonel CV'mi Görüntüle / İndir</a>
+            </div>
         </section>
     </main>
-    
 
     <footer id="iletisim">
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const app = initializeApp({
+            apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
+            authDomain: "emirhantokuslu-site.firebaseapp.com",
+            projectId: "emirhantokuslu-site",
+            storageBucket: "emirhantokuslu-site.firebasestorage.app",
+            messagingSenderId: "299389885388",
+            appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
+        });
+        const db = getFirestore(app);
+
+        const varsayilanYetenekler = [
+            { ad: "HTML", yuzde: 85 },
+            { ad: "CSS", yuzde: 50 },
+            { ad: "Python", yuzde: 20 },
+            { ad: "C#", yuzde: 40 },
+            { ad: "Office Uygulamaları", yuzde: 90 },
+            { ad: "Donanım & Envanter", yuzde: 85 }
+        ];
+
+        function yetenekleriCiz(liste) {
+            const izgara = document.getElementById("yetenekIzgara");
+            izgara.innerHTML = liste.map(y => `
+                <div class="yetenek-item">
+                    <div class="yetenek-baslik-satir">
+                        <span>${y.ad}</span>
+                        <span class="yetenek-yuzde ${Number(y.yuzde) >= 90 ? 'tam' : ''}">%${y.yuzde}</span>
+                    </div>
+                    <div class="yetenek-bar-arkaplan">
+                        <div class="yetenek-bar-dolgu" style="width: ${Math.min(100, Math.max(0, Number(y.yuzde)))}%;"></div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function hakkimdaYukle() {
+            const snap = await getDoc(doc(db, "ayarlar", "hakkimda"));
+            if (snap.exists()) {
+                const d = snap.data();
+                if (d.yazi) {
+                    document.getElementById("hakkimdaMetni").innerHTML = `<p>${d.yazi.replace(/\n/g, "<br>")}</p>`;
+                }
+                if (d.yetenekler && d.yetenekler.length > 0) {
+                    yetenekleriCiz(d.yetenekler);
+                } else {
+                    yetenekleriCiz(varsayilanYetenekler);
+                }
+                if (d.gonullu && d.gonullu.length > 0) {
+                    document.getElementById("gonulluListesi").innerHTML = d.gonullu.map(g => `
+                        <div class="olay">
+                            <h3>${g.rol}</h3>
+                            <p>${g.kurum}</p>
+                            <p class="tarih">${g.tarih}</p>
+                            ${g.aciklama ? `<p class="gonullu-aciklama">${g.aciklama}</p>` : ''}
+                        </div>
+                    `).join("");
+                }
+            } else {
+                yetenekleriCiz(varsayilanYetenekler);
+            }
+        }
+        hakkimdaYukle();
+    </script>
 </body>
 </html>
