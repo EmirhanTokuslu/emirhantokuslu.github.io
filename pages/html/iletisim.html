@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -15,14 +14,12 @@
 
     <header>
         <nav>
-            <a href="../../index.html" >Ana Sayfa</a>
-            <a href="hakkimda.html" >Hakkımda</a>
+            <a href="../../index.html">Ana Sayfa</a>
+            <a href="hakkimda.html">Hakkımda</a>
             <a href="sertifika.html">Sertifikalarım</a>
             <a href="iletisim.html" class="aktif">İletişim</a>
-            
         </nav>
     </header>
-
 
     <main>
         <div class="iletisim">
@@ -31,7 +28,7 @@
                 <h1 style="text-align: center;">İletişim</h1>
                 <p>Bir sorun ya da fikrin varsa yaz, en kısa sürede dönerim.</p>
                 <a class="eposta" href="mailto:info@emirhantokuslu.tech">info@emirhantokuslu.tech</a>
-                <a class="eposta" href="mailto:bilisimlab@outlook.com.tr"> bilisimlab@outlook.com.tr</a>
+                <a class="eposta" href="mailto:bilisimlab@outlook.com.tr">bilisimlab@outlook.com.tr</a>
 
                 <ul class="sosyal">
                     <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
@@ -42,56 +39,105 @@
                 </ul>
             </section>
 
-           <form class="form kutu">
-            <input type="text" name="ad" placeholder="Adın" aria-label="Adın">
-            <input type="email" name="email" placeholder="E-posta adresin" aria-label="E-posta adresin">
-            <textarea name="message" placeholder="Mesajın" aria-label="Mesajın"></textarea>
-            <button type="button">Gönder</button>
-            <p class="uyari">Mesaj formu şu anda devre dışı. Bana e-posta ya da sosyal medya hesaplarım üzerinden ulaşabilirsin.</p>
-</form>
+            <form id="iletisimFormu" class="form kutu">
+                <input type="text" id="gonderenAd" name="ad" placeholder="Adın" aria-label="Adın" required>
+                <input type="email" id="gonderenEmail" name="email" placeholder="E-posta adresin" aria-label="E-posta adresin" required>
+                <textarea id="gonderenMesaj" name="message" placeholder="Mesajın" aria-label="Mesajın" required></textarea>
+                <button type="submit" id="mesajGonderBtn">Gönder</button>
+                <p id="formDurum" class="uyari" style="font-weight: bold;"></p>
+            </form>
 
         </div>
     </main>
 
-
     <footer id="iletisim">
-        <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+        <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU</span>
     </footer>
 
-   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, getDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const app = initializeApp({
-        apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
-        authDomain: "emirhantokuslu-site.firebaseapp.com",
-        projectId: "emirhantokuslu-site",
-        storageBucket: "emirhantokuslu-site.firebasestorage.app",
-        messagingSenderId: "299389885388",
-        appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
-    });
-    const db = getFirestore(app);
+        const app = initializeApp({
+            apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
+            authDomain: "emirhantokuslu-site.firebaseapp.com",
+            projectId: "emirhantokuslu-site",
+            storageBucket: "emirhantokuslu-site.firebasestorage.app",
+            messagingSenderId: "299389885388",
+            appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
+        });
+        const db = getFirestore(app);
 
-    async function canliIletisimGetir() {
-        const snap = await getDoc(doc(db, "ayarlar", "profil"));
-        if (snap.exists()) {
-            const p = snap.data();
-            const ilkEposta = document.querySelector(".eposta");
-            if (p.email && ilkEposta) {
-                ilkEposta.textContent = p.email;
-                ilkEposta.href = `mailto:${p.email}`;
+        async function canliIletisimGetir() {
+            const snap = await getDoc(doc(db, "ayarlar", "profil"));
+            if (snap.exists()) {
+                const p = snap.data();
+                const ilkEposta = document.querySelector(".eposta");
+                if (p.email && ilkEposta) {
+                    ilkEposta.textContent = p.email;
+                    ilkEposta.href = `mailto:${p.email}`;
+                }
+                const linkler = document.querySelectorAll(".sosyal a");
+                if (p.github && linkler[0]) linkler[0].href = p.github;
+                if (p.linkedin && linkler[1]) linkler[1].href = p.linkedin;
+                if (p.youtube && linkler[2]) linkler[2].href = p.youtube;
+                if (p.instagram && linkler[3]) linkler[3].href = p.instagram;
+                if (p.twitter && linkler[4]) linkler[4].href = p.twitter;
             }
-
-            const linkler = document.querySelectorAll(".sosyal a");
-            if (p.github && linkler[0]) linkler[0].href = p.github;
-            if (p.linkedin && linkler[1]) linkler[1].href = p.linkedin;
-            if (p.youtube && linkler[2]) linkler[2].href = p.youtube;
-            if (p.instagram && linkler[3]) linkler[3].href = p.instagram;
-            if (p.twitter && linkler[4]) linkler[4].href = p.twitter;
         }
-    }
-    canliIletisimGetir();
-</script>
-    
+        canliIletisimGetir();
+
+        const WEB3FORMS_KEY = "BURAYA_WEB3FORMS_ANAHTARINI_YAZ";
+
+        document.getElementById("iletisimFormu").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("mesajGonderBtn");
+            const durum = document.getElementById("formDurum");
+            const ad = document.getElementById("gonderenAd").value.trim();
+            const email = document.getElementById("gonderenEmail").value.trim();
+            const mesaj = document.getElementById("gonderenMesaj").value.trim();
+
+            btn.disabled = true;
+            btn.textContent = "Gönderiliyor...";
+            durum.textContent = "";
+
+            try {
+                await addDoc(collection(db, "mesajlar"), {
+                    ad: ad,
+                    email: email,
+                    mesaj: mesaj,
+                    okundu: false,
+                    tarih: new Date().toLocaleString("tr-TR"),
+                    zaman: Date.now()
+                });
+
+                if (WEB3FORMS_KEY !== "BURAYA_WEB3FORMS_ANAHTARINI_YAZ") {
+                    await fetch("https://api.web3forms.com/submit", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                        body: JSON.stringify({
+                            access_key: WEB3FORMS_KEY,
+                            subject: `emirhantokuslu.tech - Yeni İletişim Mesajı (${ad})`,
+                            from_name: "Emirhan Tokuşlu Web Sitesi",
+                            name: ad,
+                            email: email,
+                            message: mesaj
+                        })
+                    });
+                }
+
+                durum.style.color = "#065f46";
+                durum.textContent = "Mesajın başarıyla iletildi! En kısa sürede dönüş yapacağım.";
+                document.getElementById("iletisimFormu").reset();
+            } catch (err) {
+                console.error(err);
+                durum.style.color = "#991b1b";
+                durum.textContent = "Mesaj gönderilirken bir hata oluştu, lütfen e-posta ile ulaşın.";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Gönder";
+            }
+        });
+    </script>
 </body>
 </html>
