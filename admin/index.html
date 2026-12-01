@@ -180,6 +180,7 @@
         .btn-ikincil { background: #ffffff; color: #0d1f3c; border: 2px solid #3b8cff; padding: 7px 14px; font-size: 14px; }
         .btn-tehlike { background: #dc2626; color: white; padding: 7px 12px; font-size: 13px; }
         .btn-duzenle { background: #0284c7; color: white; padding: 7px 12px; font-size: 13px; }
+        .btn-okundu { background: #10b981; color: white; padding: 7px 12px; font-size: 13px; }
         .btn-aktar { background: #059669; color: white; margin-bottom: 15px; width: 100%; }
 
         .sertifika-listesi {
@@ -195,11 +196,43 @@
             background: #ffffff;
             border: 1.5px solid #b8cfea;
             border-radius: 10px;
-            padding: 12px 16px;
+            padding: 14px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
+        }
+
+        .mesaj-kart {
+            background: #ffffff;
+            border: 1.5px solid #b8cfea;
+            border-radius: 10px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mesaj-kart.yeni-mesaj {
+            border: 2.5px solid #1f5fd1;
+            background: #f0f7ff;
+        }
+
+        .mesaj-ust {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .mesaj-icerik {
+            font-size: 15px;
+            color: #1e293b;
+            line-height: 1.5;
+            white-space: pre-wrap;
         }
 
         .sertifika-bilgi h3 {
@@ -307,6 +340,7 @@
 
             <div class="sekmeler">
                 <button class="sekme-btn aktif" data-sekme="sertifikalarSekmesi"><i class="fas fa-certificate"></i> Sertifikalar (<span id="sertifikaSayisi">0</span>)</button>
+                <button class="sekme-btn" data-sekme="mesajlarSekmesi"><i class="fas fa-envelope"></i> Gelen Mesajlar (<span id="mesajSayisi">0</span>)</button>
                 <button class="sekme-btn" data-sekme="profilSekmesi"><i class="fas fa-user-edit"></i> Profil & İletişim Bilgileri</button>
             </div>
 
@@ -336,22 +370,27 @@
 
                 <div class="kart">
                     <h2><i class="fas fa-list"></i> Kayıtlı Sertifikalar</h2>
-                    
                     <button id="topluAktarBtn" class="btn btn-aktar" style="display:none;">
                         <i class="fas fa-magic"></i> Mevcut 18 Sertifikamı Tek Tıkla Veritabanına Aktar
                     </button>
-
                     <div class="form-grup">
                         <input type="text" id="aramaInput" placeholder="Sertifika veya kurum ara...">
                     </div>
-
                     <div id="sertifikaListesi" class="sertifika-listesi">
                         <p>Yükleniyor...</p>
                     </div>
                 </div>
             </section>
 
-            <!-- SEKME 2: PROFİL & KİMLİK BİLGİLERİ -->
+            <!-- SEKME 2: GELEN MESAJLAR -->
+            <section id="mesajlarSekmesi" class="kart" style="display:none;">
+                <h2><i class="fas fa-inbox"></i> İletişim Formundan Gelen Mesajlar</h2>
+                <div id="mesajListesi" class="sertifika-listesi" style="max-height: 600px;">
+                    <p>Mesajlar yükleniyor...</p>
+                </div>
+            </section>
+
+            <!-- SEKME 3: PROFİL & KİMLİK BİLGİLERİ -->
             <section id="profilSekmesi" class="kart" style="display:none;">
                 <h2><i class="fas fa-id-card"></i> Profil & Kimlik Bilgilerini Güncelle</h2>
                 <form id="profilFormu" class="profil-izgara">
@@ -505,6 +544,7 @@
                 yonetimAlani.style.display = "flex";
                 cikisBtn.style.display = "inline-flex";
                 sertifikalariYukle();
+                mesajlariYukle();
                 profiliYukle();
             } else {
                 girisEkrani.style.display = "block";
@@ -527,7 +567,6 @@
             try {
                 await signInWithEmailAndPassword(auth, email, sifre);
             } catch (err) {
-                console.error("Giriş Hatası:", err);
                 hataEl.textContent = "Giriş Başarısız (" + err.code + "): " + err.message;
                 hataEl.style.display = "block";
             } finally {
@@ -538,14 +577,62 @@
 
         cikisBtn.addEventListener("click", () => signOut(auth));
 
+        // Sekme Geçişleri
         document.querySelectorAll(".sekme-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".sekme-btn").forEach(b => b.classList.remove("aktif"));
                 btn.classList.add("aktif");
-                document.getElementById("sertifikalarSekmesi").style.display = btn.dataset.sekme === "sertifikalarSekmesi" ? "grid" : "none";
-                document.getElementById("profilSekmesi").style.display = btn.dataset.sekme === "profilSekmesi" ? "block" : "none";
+                const hedef = btn.dataset.sekme;
+                document.getElementById("sertifikalarSekmesi").style.display = hedef === "sertifikalarSekmesi" ? "grid" : "none";
+                document.getElementById("mesajlarSekmesi").style.display = hedef === "mesajlarSekmesi" ? "block" : "none";
+                document.getElementById("profilSekmesi").style.display = hedef === "profilSekmesi" ? "block" : "none";
             });
         });
+
+        // --- GELEN MESAJLAR ---
+        async function mesajlariYukle() {
+            const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
+            const snapshot = await getDocs(q);
+            const listeEl = document.getElementById("mesajListesi");
+            const mesajlar = [];
+            snapshot.forEach(doc => mesajlar.push({ id: doc.id, ...doc.data() }));
+
+            document.getElementById("mesajSayisi").textContent = mesajlar.length;
+
+            if (mesajlar.length === 0) {
+                listeEl.innerHTML = "<p>Henüz gelen bir mesaj yok.</p>";
+                return;
+            }
+
+            listeEl.innerHTML = mesajlar.map(m => `
+                <div class="mesaj-kart ${m.okundu ? '' : 'yeni-mesaj'}">
+                    <div class="mesaj-ust">
+                        <div>
+                            <strong>${m.ad}</strong> (<a href="mailto:${m.email}" style="color:#1f5fd1;">${m.email}</a>)
+                            <span style="font-size:12px; color:#64748b; margin-left:8px;">${m.tarih || ''}</span>
+                        </div>
+                        <div class="satir-islemler">
+                            ${!m.okundu ? `<button class="btn btn-okundu" onclick="mesajOkundu('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
+                            <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="mesaj-icerik">${m.mesaj}</div>
+                </div>
+            `).join("");
+        }
+
+        window.mesajOkundu = async (id) => {
+            await updateDoc(doc(db, "mesajlar", id), { okundu: true });
+            bildirimGoster("Mesaj okundu olarak işaretlendi.");
+            mesajlariYukle();
+        };
+
+        window.mesajSil = async (id) => {
+            await deleteDoc(doc(db, "mesajlar", id));
+            bildirimGoster("Mesaj silindi.");
+            mesajlariYukle();
+        };
+        // ----------------------
 
         async function sertifikalariYukle() {
             const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
