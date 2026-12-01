@@ -9,7 +9,6 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         ::selection { background: #3b8cff; color: white; }
-
         body {
             background-image: url("../images/main_bg.jpg");
             background-size: 100%;
@@ -23,7 +22,6 @@
             background-color: #071a3a;
             color: #0d1f3c;
         }
-
         header {
             height: 55px;
             display: flex;
@@ -33,258 +31,54 @@
             align-items: center;
             border-bottom: 2.5px solid #3b8cff;
         }
-
-        .panel-baslik {
-            font-size: 18px;
-            font-weight: bold;
-            color: #0d1f3c;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .durum-nokta {
-            width: 11px;
-            height: 11px;
-            background: #10b981;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 8px #10b981;
-        }
-
-        .ust-butonlar {
-            display: flex;
-            gap: 12px;
-        }
-
-        main {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 36px 16px;
-        }
-
-        .kart {
-            background: #dde8f6;
-            border-radius: 12px;
-            border: 2px solid #3b8cff;
-            padding: 30px 28px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-        }
-
-        .giris-karti {
-            width: 100%;
-            max-width: 430px;
-            margin: auto;
-            text-align: center;
-        }
-
-        .yonetim-alani {
-            width: 100%;
-            max-width: 1150px;
-            display: none;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .sekmeler {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .sekme-btn {
-            background: #dde8f6;
-            color: #0d1f3c;
-            border: 2px solid #3b8cff;
-            padding: 12px 22px;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.25s;
-            font-family: inherit;
-        }
-
-        .sekme-btn:hover, .sekme-btn.aktif {
-            background: #1f5fd1;
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        .iki-sutun {
-            display: grid;
-            grid-template-columns: 380px 1fr;
-            gap: 24px;
-            align-items: start;
-        }
-
-        h2 {
-            font-size: 20px;
-            color: #0d1f3c;
-            margin-bottom: 18px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #b8cfea;
-        }
-
-        .form-grup {
-            margin-bottom: 15px;
-            text-align: left;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 6px;
-            color: #0d1f3c;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 8px;
-            border: 2px solid #9ab8de;
-            background: #ffffff;
-            color: #0d1f3c;
-            font-family: inherit;
-            font-size: 15px;
-            transition: border-color 0.2s;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #1f5fd1;
-        }
-
-        .btn {
-            padding: 12px 20px;
-            border-radius: 8px;
-            border: none;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
-            font-family: inherit;
-            transition: transform 0.2s, background 0.2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-decoration: none;
-        }
-
+        .panel-baslik { font-size: 18px; font-weight: bold; color: #0d1f3c; display: flex; align-items: center; gap: 10px; }
+        .durum-nokta { width: 11px; height: 11px; background: #10b981; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #10b981; }
+        .ust-butonlar { display: flex; gap: 10px; }
+        main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 28px 16px; }
+        .kart { background: #dde8f6; border-radius: 12px; border: 2px solid #3b8cff; padding: 24px 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+        .giris-karti { width: 100%; max-width: 430px; margin: auto; text-align: center; }
+        .yonetim-alani { width: 100%; max-width: 1180px; display: none; flex-direction: column; gap: 20px; }
+        .istatistik-izgara { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .stat-kart { background: #dde8f6; border: 2px solid #3b8cff; border-radius: 12px; padding: 15px 18px; display: flex; align-items: center; gap: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+        .stat-ikon { width: 42px; height: 42px; border-radius: 10px; background: #1f5fd1; color: white; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .stat-bilgi span { font-size: 13px; color: #475569; font-weight: bold; }
+        .stat-bilgi h3 { font-size: 21px; color: #0d1f3c; margin-top: 2px; }
+        .sekmeler { display: flex; gap: 10px; flex-wrap: wrap; }
+        .sekme-btn { background: #dde8f6; color: #0d1f3c; border: 2px solid #3b8cff; padding: 11px 18px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; transition: all 0.25s; font-family: inherit; }
+        .sekme-btn:hover, .sekme-btn.aktif { background: #1f5fd1; color: #ffffff; transform: translateY(-2px); }
+        .iki-sutun { display: grid; grid-template-columns: 390px 1fr; gap: 22px; align-items: start; }
+        h2 { font-size: 19px; color: #0d1f3c; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid #b8cfea; }
+        .form-grup { margin-bottom: 13px; text-align: left; }
+        label { display: block; font-weight: bold; font-size: 13.5px; margin-bottom: 5px; color: #0d1f3c; }
+        input, textarea { width: 100%; padding: 10px 13px; border-radius: 8px; border: 2px solid #9ab8de; background: #ffffff; color: #0d1f3c; font-family: inherit; font-size: 14.5px; }
+        input:focus, textarea:focus { outline: none; border-color: #1f5fd1; }
+        .btn { padding: 10px 16px; border-radius: 8px; border: none; font-weight: bold; font-size: 14px; cursor: pointer; font-family: inherit; transition: transform 0.2s, background 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
         .btn:hover { transform: translateY(-2px); }
         .btn-birincil { background: #1f5fd1; color: white; width: 100%; }
         .btn-birincil:hover { background: #1649a8; }
-        .btn-ikincil { background: #ffffff; color: #0d1f3c; border: 2px solid #3b8cff; padding: 7px 14px; font-size: 14px; }
-        .btn-tehlike { background: #dc2626; color: white; padding: 7px 12px; font-size: 13px; }
-        .btn-duzenle { background: #0284c7; color: white; padding: 7px 12px; font-size: 13px; }
-        .btn-okundu { background: #10b981; color: white; padding: 7px 12px; font-size: 13px; }
-        .btn-aktar { background: #059669; color: white; margin-bottom: 15px; width: 100%; }
-
-        .sertifika-listesi {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            max-height: 560px;
-            overflow-y: auto;
-            padding-right: 6px;
-        }
-
-        .sertifika-satir {
-            background: #ffffff;
-            border: 1.5px solid #b8cfea;
-            border-radius: 10px;
-            padding: 14px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .mesaj-kart {
-            background: #ffffff;
-            border: 1.5px solid #b8cfea;
-            border-radius: 10px;
-            padding: 16px 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .mesaj-kart.yeni-mesaj {
-            border: 2.5px solid #1f5fd1;
-            background: #f0f7ff;
-        }
-
-        .mesaj-ust {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 8px;
-        }
-
-        .mesaj-icerik {
-            font-size: 15px;
-            color: #1e293b;
-            line-height: 1.5;
-            white-space: pre-wrap;
-        }
-
-        .sertifika-bilgi h3 {
-            font-size: 16px;
-            color: #0d1f3c;
-            margin-bottom: 4px;
-        }
-
-        .sertifika-bilgi p {
-            font-size: 13px;
-            color: #475569;
-        }
-
-        .satir-islemler {
-            display: flex;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        .profil-izgara {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
+        .btn-ikincil { background: #ffffff; color: #0d1f3c; border: 2px solid #3b8cff; padding: 7px 13px; }
+        .btn-tehlike { background: #dc2626; color: white; padding: 6px 11px; font-size: 13px; }
+        .btn-duzenle { background: #0284c7; color: white; padding: 6px 11px; font-size: 13px; }
+        .btn-okundu { background: #10b981; color: white; padding: 6px 11px; font-size: 13px; }
+        .btn-aktar { background: #059669; color: white; margin-bottom: 14px; width: 100%; }
+        .sertifika-listesi { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+        .sertifika-satir { background: #ffffff; border: 1.5px solid #b8cfea; border-radius: 10px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .mesaj-kart { background: #ffffff; border: 1.5px solid #b8cfea; border-radius: 10px; padding: 15px 18px; display: flex; flex-direction: column; gap: 8px; }
+        .mesaj-kart.yeni-mesaj { border: 2.5px solid #1f5fd1; background: #f0f7ff; }
+        .mesaj-ust { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+        .mesaj-icerik { font-size: 14.5px; color: #1e293b; line-height: 1.5; white-space: pre-wrap; }
+        .sertifika-bilgi h3 { font-size: 15px; color: #0d1f3c; margin-bottom: 3px; }
+        .sertifika-bilgi p { font-size: 13px; color: #475569; }
+        .satir-islemler { display: flex; gap: 6px; flex-shrink: 0; }
+        .profil-izgara { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
         .tam-genislik { grid-column: 1 / -1; }
-
-        .bildirim {
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            font-weight: bold;
-            display: none;
-            text-align: center;
-            word-break: break-word;
-        }
+        .bildirim { padding: 11px 15px; border-radius: 8px; margin-bottom: 14px; font-weight: bold; display: none; text-align: center; }
         .bildirim.basari { background: #d1fae5; color: #065f46; border: 1.5px solid #10b981; }
         .bildirim.hata { background: #fee2e2; color: #991b1b; border: 1.5px solid #ef4444; }
-
-        footer {
-            height: 55px;
-            background: #dde8f6;
-            padding: 16px 30px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-top: 2.5px solid #3b8cff;
-            font-size: 16px;
-        }
-
-        @media (max-width: 850px) {
+        footer { height: 55px; background: #dde8f6; padding: 16px 30px; display: flex; justify-content: center; align-items: center; border-top: 2.5px solid #3b8cff; font-size: 16px; }
+        @media (max-width: 900px) {
             body { background-size: cover; }
+            .istatistik-izgara { grid-template-columns: repeat(2, 1fr); }
             .iki-sutun, .profil-izgara { grid-template-columns: 1fr; }
             header { flex-direction: column; height: auto; padding: 12px; gap: 10px; }
         }
@@ -298,25 +92,22 @@
             <span>EMIRHANTOKUSLU.TECH // YÖNETİM PANELİ</span>
         </div>
         <div class="ust-butonlar">
+            <a href="../cv.html" target="_blank" class="btn btn-ikincil"><i class="fas fa-file-pdf"></i> CV Önizle</a>
             <a href="../index.html" class="btn btn-ikincil"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
             <button id="cikisBtn" class="btn btn-tehlike" style="display:none;"><i class="fas fa-sign-out-alt"></i> Oturumu Kapat</button>
         </div>
     </header>
 
     <main>
-        <!-- 0. ÇOKLU SEKME UYARI KUTUSU -->
         <section id="cokluSekmeUyarisi" class="kart giris-karti" style="display:none; border-color: #dc2626;">
             <h2 style="color: #dc2626; border-bottom-color: #fecaca;"><i class="fas fa-exclamation-triangle"></i> Aktif Oturum Algılandı</h2>
-            <p style="margin-bottom: 20px; font-size: 15px; color: #1e293b; line-height: 1.5;">
-                Yönetim paneli şu anda bu tarayıcıda <strong>başka bir sekmede</strong> açık ve aktif olarak kullanılıyor. Veri çakışmasını önlemek için ikinci sekme engellendi.
-            </p>
+            <p style="margin-bottom: 20px; font-size: 15px; color: #1e293b; line-height: 1.5;">Yönetim paneli şu anda bu tarayıcıda <strong>başka bir sekmede</strong> açık.</p>
             <div style="display: flex; flex-direction: column; gap: 10px;">
                 <a href="../index.html" class="btn btn-birincil"><i class="fas fa-home"></i> Ana Sayfaya Dön</a>
                 <button id="oturumuDevralBtn" class="btn btn-ikincil"><i class="fas fa-exchange-alt"></i> Diğer Sekmeyi Kapat ve Buradan Devam Et</button>
             </div>
         </section>
 
-        <!-- 1. GİRİŞ EKRANI -->
         <section id="girisEkrani" class="kart giris-karti">
             <h2><i class="fas fa-shield-alt"></i> Yönetici Girişi</h2>
             <p style="margin-bottom: 20px; font-size: 14px; color: #334155;">Devam etmek için yönetici kimlik bilgilerinizi doğrulayın.</p>
@@ -334,17 +125,36 @@
             </form>
         </section>
 
-        <!-- 2. YÖNETİM PANELİ EKRANI -->
         <div id="yonetimAlani" class="yonetim-alani">
             <div id="genelBildirim" class="bildirim"></div>
 
-            <div class="sekmeler">
-                <button class="sekme-btn aktif" data-sekme="sertifikalarSekmesi"><i class="fas fa-certificate"></i> Sertifikalar (<span id="sertifikaSayisi">0</span>)</button>
-                <button class="sekme-btn" data-sekme="mesajlarSekmesi"><i class="fas fa-envelope"></i> Gelen Mesajlar (<span id="mesajSayisi">0</span>)</button>
-                <button class="sekme-btn" data-sekme="profilSekmesi"><i class="fas fa-user-edit"></i> Profil & İletişim Bilgileri</button>
+            <div class="istatistik-izgara">
+                <div class="stat-kart">
+                    <div class="stat-ikon"><i class="fas fa-eye"></i></div>
+                    <div class="stat-bilgi"><span>Toplam Ziyaretçi</span><h3 id="statZiyaret">0</h3></div>
+                </div>
+                <div class="stat-kart">
+                    <div class="stat-ikon" style="background:#10b981;"><i class="fas fa-thumbs-up"></i></div>
+                    <div class="stat-bilgi"><span>Beğeni (Like)</span><h3 id="statLike">0</h3></div>
+                </div>
+                <div class="stat-kart">
+                    <div class="stat-ikon" style="background:#ef4444;"><i class="fas fa-thumbs-down"></i></div>
+                    <div class="stat-bilgi"><span>Beğenmeme</span><h3 id="statDislike">0</h3></div>
+                </div>
+                <div class="stat-kart">
+                    <div class="stat-ikon" style="background:#0284c7;"><i class="fas fa-certificate"></i></div>
+                    <div class="stat-bilgi"><span>Toplam Sertifika</span><h3 id="statSertifika">0</h3></div>
+                </div>
             </div>
 
-            <!-- SEKME 1: SERTİFİKA YÖNETİMİ -->
+            <div class="sekmeler">
+                <button class="sekme-btn aktif" data-sekme="sertifikalarSekmesi"><i class="fas fa-certificate"></i> Sertifikalar (<span id="sertifikaSayisi">0</span>)</button>
+                <button class="sekme-btn" data-sekme="hakkimdaSekmesi"><i class="fas fa-chart-bar"></i> Hakkımda, Yetenekler & Gönüllü</button>
+                <button class="sekme-btn" data-sekme="mesajlarSekmesi"><i class="fas fa-envelope"></i> Gelen Mesajlar (<span id="mesajSayisi">0</span>)</button>
+                <button class="sekme-btn" data-sekme="profilSekmesi"><i class="fas fa-user-edit"></i> Profil & İletişim</button>
+            </div>
+
+            <!-- SEKME 1: SERTİFİKALAR -->
             <section id="sertifikalarSekmesi" class="iki-sutun">
                 <div class="kart">
                     <h2 id="formBaslik"><i class="fas fa-plus-circle"></i> Yeni Sertifika Ekle</h2>
@@ -361,7 +171,6 @@
                         <div class="form-grup">
                             <label>Görsel Yolu veya URL *</label>
                             <input type="text" id="gorselYolu" value="images/sertifikalar/" required>
-                            <small style="color:#475569; font-size:12px;">Klasördeki dosya adını veya tam linki yazın.</small>
                         </div>
                         <button type="submit" id="kaydetBtn" class="btn btn-birincil"><i class="fas fa-save"></i> Sertifikayı Kaydet</button>
                         <button type="button" id="iptalBtn" class="btn btn-ikincil" style="width:100%; margin-top:8px; display:none;">Düzenlemeyi İptal Et</button>
@@ -370,109 +179,124 @@
 
                 <div class="kart">
                     <h2><i class="fas fa-list"></i> Kayıtlı Sertifikalar</h2>
-                    <button id="topluAktarBtn" class="btn btn-aktar" style="display:none;">
-                        <i class="fas fa-magic"></i> Mevcut 18 Sertifikamı Tek Tıkla Veritabanına Aktar
-                    </button>
+                    <button id="topluAktarBtn" class="btn btn-aktar" style="display:none;"><i class="fas fa-magic"></i> Mevcut 18 Sertifikamı Tek Tıkla Veritabanına Aktar</button>
                     <div class="form-grup">
                         <input type="text" id="aramaInput" placeholder="Sertifika veya kurum ara...">
                     </div>
-                    <div id="sertifikaListesi" class="sertifika-listesi">
-                        <p>Yükleniyor...</p>
+                    <div id="sertifikaListesi" class="sertifika-listesi"><p>Yükleniyor...</p></div>
+                </div>
+            </section>
+
+            <!-- SEKME 2: HAKKIMDA, YETENEK BARLARI & GÖNÜLLÜ ÇALIŞMA -->
+            <section id="hakkimdaSekmesi" class="iki-sutun" style="display:none;">
+                <div class="kart">
+                    <h2><i class="fas fa-plus"></i> Yetenek Barı Ekle</h2>
+                    <form id="yetenekEkleFormu">
+                        <div class="form-grup">
+                            <label>Program / Dil / Yetenek Adı *</label>
+                            <input type="text" id="yetenekAdi" placeholder="Örn: HTML, Python, C#, Siber Güvenlik" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>Yetkinlik Yüzdesi (%1 - %100) *</label>
+                            <input type="number" id="yetenekYuzdesi" min="1" max="100" placeholder="Örn: 85" required>
+                        </div>
+                        <button type="submit" class="btn btn-birincil"><i class="fas fa-plus-circle"></i> Yetenek Ekle</button>
+                    </form>
+                    <div style="margin-top:18px; padding-top:14px; border-top:2px solid #b8cfea;">
+                        <h3 style="font-size:15px; margin-bottom:10px;">Mevcut Yetenek Barları</h3>
+                        <div id="adminYetenekListesi" class="sertifika-listesi" style="max-height:240px;"></div>
                     </div>
                 </div>
-            </section>
 
-            <!-- SEKME 2: GELEN MESAJLAR -->
-            <section id="mesajlarSekmesi" class="kart" style="display:none;">
-                <h2><i class="fas fa-inbox"></i> İletişim Formundan Gelen Mesajlar</h2>
-                <div id="mesajListesi" class="sertifika-listesi" style="max-height: 600px;">
-                    <p>Mesajlar yükleniyor...</p>
+                <div class="kart">
+                    <h2><i class="fas fa-align-left"></i> Hakkımda & Gönüllü Çalışma Bilgileri</h2>
+                    <form id="hakkimdaKaydetFormu">
+                        <div class="form-grup">
+                            <label>Hakkımda Açıklama Metni</label>
+                            <textarea id="hakkimdaYaziInput" rows="6" required>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.
+
+Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</textarea>
+                        </div>
+                        <div class="form-grup">
+                            <label>Gönüllü Çalışma Rolü</label>
+                            <input type="text" id="gonulluRol" value="Mobile App Beta Tester" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>Kurum / Proje & Alan</label>
+                            <input type="text" id="gonulluKurum" value="GoDork (Tuncay Erol) · Bilim ve Teknoloji" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>Tarih & Süre</label>
+                            <input type="text" id="gonulluTarih" value="Oca 2026 · 1 ay" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>Gönüllü Çalışma Açıklaması</label>
+                            <textarea id="gonulluAciklama" rows="2">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-birincil"><i class="fas fa-save"></i> Hakkımda, Yetenekler ve Gönüllü Çalışmayı Kaydet</button>
+                    </form>
                 </div>
             </section>
 
-            <!-- SEKME 3: PROFİL & KİMLİK BİLGİLERİ -->
+            <!-- SEKME 3: GELEN MESAJLAR -->
+            <section id="mesajlarSekmesi" class="kart" style="display:none;">
+                <h2><i class="fas fa-inbox"></i> İletişim Formundan Gelen Mesajlar</h2>
+                <div id="mesajListesi" class="sertifika-listesi" style="max-height: 600px;"><p>Mesajlar yükleniyor...</p></div>
+            </section>
+
+            <!-- SEKME 4: PROFİL & İLETİŞİM -->
             <section id="profilSekmesi" class="kart" style="display:none;">
                 <h2><i class="fas fa-id-card"></i> Profil & Kimlik Bilgilerini Güncelle</h2>
                 <form id="profilFormu" class="profil-izgara">
-                    <div class="form-grup">
-                        <label>Ad Soyad</label>
-                        <input type="text" id="profilAd" value="Emirhan Tokuşlu" required>
-                    </div>
-                    <div class="form-grup">
-                        <label>Slogan</label>
-                        <input type="text" id="profilSlogan" value="Öğrenen, Üreten, Keşfeden" required>
-                    </div>
-                    <div class="form-grup tam-genislik">
-                        <label>Ana Sayfa Biyografi Metni</label>
-                        <textarea id="profilBiyo" rows="4" required>Kod yazarak öğrenmeye, araştırmaya ve dijital dünyada yeni şeyler üretmeye devam ediyorum. Hakkımda, sertifikalarım ve iletişim sekmeleri üzerinden benimle ilgili her türlü detaya ulaşabilirsin.</textarea>
-                    </div>
-                    <div class="form-grup">
-                        <label>GitHub URL</label>
-                        <input type="url" id="profilGithub" value="https://github.com/EmirhanTokuslu">
-                    </div>
-                    <div class="form-grup">
-                        <label>LinkedIn URL</label>
-                        <input type="url" id="profilLinkedin" value="https://www.linkedin.com/in/emirhantokuslu/">
-                    </div>
-                    <div class="form-grup">
-                        <label>YouTube URL</label>
-                        <input type="url" id="profilYoutube" value="https://www.youtube.com/@EmirTekno">
-                    </div>
-                    <div class="form-grup">
-                        <label>Instagram URL</label>
-                        <input type="url" id="profilInstagram" value="https://www.instagram.com/emirhann1881">
-                    </div>
-                    <div class="form-grup">
-                        <label>X (Twitter) URL</label>
-                        <input type="url" id="profilTwitter" value="https://x.com/emirhann1881">
-                    </div>
-                    <div class="form-grup">
-                        <label>İletişim E-Posta</label>
-                        <input type="email" id="profilEmail" value="info@emirhantokuslu.tech">
-                    </div>
-                    <div class="tam-genislik">
-                        <button type="submit" class="btn btn-birincil"><i class="fas fa-check-circle"></i> Profil Bilgilerini Güncelle</button>
-                    </div>
+                    <div class="form-grup"><label>Ad Soyad</label><input type="text" id="profilAd" value="Emirhan Tokuşlu" required></div>
+                    <div class="form-grup"><label>Slogan</label><input type="text" id="profilSlogan" value="Öğrenen, Üreten, Keşfeden" required></div>
+                    <div class="form-grup tam-genislik"><label>Ana Sayfa Biyografi Metni</label><textarea id="profilBiyo" rows="4" required>Kod yazarak öğrenmeye, araştırmaya ve dijital dünyada yeni şeyler üretmeye devam ediyorum. Hakkımda, sertifikalarım ve iletişim sekmeleri üzerinden benimle ilgili her türlü detaya ulaşabilirsin.</textarea></div>
+                    <div class="form-grup"><label>GitHub URL</label><input type="url" id="profilGithub" value="https://github.com/EmirhanTokuslu"></div>
+                    <div class="form-grup"><label>LinkedIn URL</label><input type="url" id="profilLinkedin" value="https://www.linkedin.com/in/emirhantokuslu/"></div>
+                    <div class="form-grup"><label>YouTube URL</label><input type="url" id="profilYoutube" value="https://www.youtube.com/@EmirTekno"></div>
+                    <div class="form-grup"><label>Instagram URL</label><input type="url" id="profilInstagram" value="https://www.instagram.com/emirhann1881"></div>
+                    <div class="form-grup"><label>X (Twitter) URL</label><input type="url" id="profilTwitter" value="https://x.com/emirhann1881"></div>
+                    <div class="form-grup"><label>İletişim E-Posta</label><input type="email" id="profilEmail" value="info@emirhantokuslu.tech"></div>
+                    <div class="tam-genislik"><button type="submit" class="btn btn-birincil"><i class="fas fa-check-circle"></i> Profil Bilgilerini Güncelle</button></div>
                 </form>
             </section>
         </div>
     </main>
 
-    <footer>
-        <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU — Admin CMS</span>
-    </footer>
+    <footer><span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU — Admin CMS</span></footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        const firebaseConfig = {
+        const app = initializeApp({
             apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
             authDomain: "emirhantokuslu-site.firebaseapp.com",
             projectId: "emirhantokuslu-site",
             storageBucket: "emirhantokuslu-site.firebasestorage.app",
             messagingSenderId: "299389885388",
             appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
-        };
-
-        const app = initializeApp(firebaseConfig);
+        });
         const auth = getAuth(app);
         const db = getFirestore(app);
-
-        // Oturumu SADECE RAM'de (inMemoryPersistence) tut:
-        // Sekme veya tarayıcı kapandığı an (veya sayfadan çıkıldığında) %100 sıfırlanır!
         await setPersistence(auth, inMemoryPersistence);
 
         const girisEkrani = document.getElementById("girisEkrani");
         const yonetimAlani = document.getElementById("yonetimAlani");
         const cikisBtn = document.getElementById("cikisBtn");
         const cokluSekmeUyarisi = document.getElementById("cokluSekmeUyarisi");
-        const oturumuDevralBtn = document.getElementById("oturumuDevralBtn");
         let tumSertifikalar = [];
+        let yetenekListesi = [
+            { ad: "HTML", yuzde: 85 },
+            { ad: "CSS", yuzde: 50 },
+            { ad: "Python", yuzde: 20 },
+            { ad: "C#", yuzde: 40 },
+            { ad: "Office Uygulamaları", yuzde: 90 },
+            { ad: "Donanım & Envanter", yuzde: 85 }
+        ];
         let sekmeKilitliMi = false;
 
-        // --- TEK SEKME KORUMASI ---
         const sekmeId = Date.now() + "-" + Math.random().toString(36).slice(2);
         const kanal = new BroadcastChannel("emirhan_admin_tek_sekme");
         let kalpAtisi;
@@ -489,7 +313,6 @@
             localStorage.setItem("emirhan_admin_aktif_id", sekmeId);
             localStorage.setItem("emirhan_admin_aktif_zaman", Date.now().toString());
             kanal.postMessage({ tip: "YENI_AKTIF_SEKME", id: sekmeId });
-
             clearInterval(kalpAtisi);
             kalpAtisi = setInterval(() => {
                 if (!sekmeKilitliMi) {
@@ -508,30 +331,15 @@
             cokluSekmeUyarisi.style.display = "block";
         }
 
-        kanal.onmessage = (e) => {
-            if (e.data.tip === "YENI_AKTIF_SEKME" && e.data.id !== sekmeId) {
-                sekmeyiEngelle();
-            }
-        };
-
+        kanal.onmessage = (e) => { if (e.data.tip === "YENI_AKTIF_SEKME" && e.data.id !== sekmeId) sekmeyiEngelle(); };
         window.addEventListener("beforeunload", () => {
             if (localStorage.getItem("emirhan_admin_aktif_id") === sekmeId) {
                 localStorage.removeItem("emirhan_admin_aktif_id");
                 localStorage.removeItem("emirhan_admin_aktif_zaman");
             }
         });
-
-        oturumuDevralBtn.addEventListener("click", () => {
-            sekmeKilidiniBaslat();
-            location.reload();
-        });
-
-        if (aktifSekmeVarMi()) {
-            sekmeyiEngelle();
-        } else {
-            sekmeKilidiniBaslat();
-        }
-        // --------------------------
+        document.getElementById("oturumuDevralBtn").addEventListener("click", () => { sekmeKilidiniBaslat(); location.reload(); });
+        if (aktifSekmeVarMi()) sekmeyiEngelle(); else sekmeKilidiniBaslat();
 
         function bildirimGoster(mesaj, tur = "basari") {
             const el = document.getElementById("genelBildirim");
@@ -546,37 +354,28 @@
             girisEkrani.style.display = "none";
             yonetimAlani.style.display = "flex";
             cikisBtn.style.display = "inline-flex";
+            istatistikleriYukle();
             sertifikalariYukle();
+            hakkimdaBilgileriniYukle();
             mesajlariYukle();
             profiliYukle();
         }
 
-        function paneliKapat() {
-            if (sekmeKilitliMi) return;
-            girisEkrani.style.display = "block";
-            yonetimAlani.style.display = "none";
-            cikisBtn.style.display = "none";
-            document.getElementById("girisFormu").reset();
-        }
-
-        // Giriş Formu Gönderildiğinde Anında Aç
         document.getElementById("girisFormu").addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = document.getElementById("emailInput").value.trim();
             const sifre = document.getElementById("sifreInput").value;
             const hataEl = document.getElementById("girisHata");
             const girisBtn = document.getElementById("girisButonu");
-            
             hataEl.style.display = "none";
             girisBtn.disabled = true;
             girisBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Giriş Yapılıyor...';
-
             try {
                 await setPersistence(auth, inMemoryPersistence);
                 await signInWithEmailAndPassword(auth, email, sifre);
-                paneliAc(); // Sayfa yenilemeye gerek kalmadan anında içeri alır!
+                paneliAc();
             } catch (err) {
-                hataEl.textContent = "Giriş Başarısız (" + err.code + "): " + err.message;
+                hataEl.textContent = "Giriş Başarısız: E-posta veya şifre hatalı.";
                 hataEl.style.display = "block";
             } finally {
                 girisBtn.disabled = false;
@@ -586,7 +385,10 @@
 
         cikisBtn.addEventListener("click", async () => {
             await signOut(auth);
-            paneliKapat();
+            girisEkrani.style.display = "block";
+            yonetimAlani.style.display = "none";
+            cikisBtn.style.display = "none";
+            document.getElementById("girisFormu").reset();
         });
 
         document.querySelectorAll(".sekme-btn").forEach(btn => {
@@ -595,9 +397,76 @@
                 btn.classList.add("aktif");
                 const hedef = btn.dataset.sekme;
                 document.getElementById("sertifikalarSekmesi").style.display = hedef === "sertifikalarSekmesi" ? "grid" : "none";
+                document.getElementById("hakkimdaSekmesi").style.display = hedef === "hakkimdaSekmesi" ? "grid" : "none";
                 document.getElementById("mesajlarSekmesi").style.display = hedef === "mesajlarSekmesi" ? "block" : "none";
                 document.getElementById("profilSekmesi").style.display = hedef === "profilSekmesi" ? "block" : "none";
             });
+        });
+
+        async function istatistikleriYukle() {
+            const snap = await getDoc(doc(db, "ayarlar", "istatistik"));
+            if (snap.exists()) {
+                const v = snap.data();
+                document.getElementById("statZiyaret").textContent = (v.ziyaret || 0).toLocaleString("tr-TR");
+                document.getElementById("statLike").textContent = (v.like || 0).toLocaleString("tr-TR");
+                document.getElementById("statDislike").textContent = (v.dislike || 0).toLocaleString("tr-TR");
+            }
+        }
+
+        function adminYetenekleriCiz() {
+            const el = document.getElementById("adminYetenekListesi");
+            el.innerHTML = yetenekListesi.map((y, idx) => `
+                <div class="sertifika-satir">
+                    <div class="sertifika-bilgi"><h3>${y.ad}</h3><p>Yetkinlik: <strong>%${y.yuzde}</strong></p></div>
+                    <button type="button" class="btn btn-tehlike" onclick="yetenekSil(${idx})"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join("");
+        }
+
+        window.yetenekSil = (idx) => {
+            yetenekListesi.splice(idx, 1);
+            adminYetenekleriCiz();
+        };
+
+        document.getElementById("yetenekEkleFormu").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const ad = document.getElementById("yetenekAdi").value.trim();
+            const yuzde = Number(document.getElementById("yetenekYuzdesi").value);
+            yetenekListesi.push({ ad, yuzde });
+            adminYetenekleriCiz();
+            document.getElementById("yetenekEkleFormu").reset();
+            bildirimGoster("Yetenek listeye eklendi. Canlıya yansıtmak için sağdaki Kaydet butonuna basın.");
+        });
+
+        async function hakkimdaBilgileriniYukle() {
+            const snap = await getDoc(doc(db, "ayarlar", "hakkimda"));
+            if (snap.exists()) {
+                const d = snap.data();
+                if (d.yazi) document.getElementById("hakkimdaYaziInput").value = d.yazi;
+                if (d.yetenekler && d.yetenekler.length > 0) yetenekListesi = d.yetenekler;
+                if (d.gonullu && d.gonullu[0]) {
+                    document.getElementById("gonulluRol").value = d.gonullu[0].rol || "";
+                    document.getElementById("gonulluKurum").value = d.gonullu[0].kurum || "";
+                    document.getElementById("gonulluTarih").value = d.gonullu[0].tarih || "";
+                    document.getElementById("gonulluAciklama").value = d.gonullu[0].aciklama || "";
+                }
+            }
+            adminYetenekleriCiz();
+        }
+
+        document.getElementById("hakkimdaKaydetFormu").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            await setDoc(doc(db, "ayarlar", "hakkimda"), {
+                yazi: document.getElementById("hakkimdaYaziInput").value,
+                yetenekler: yetenekListesi,
+                gonullu: [{
+                    rol: document.getElementById("gonulluRol").value,
+                    kurum: document.getElementById("gonulluKurum").value,
+                    tarih: document.getElementById("gonulluTarih").value,
+                    aciklama: document.getElementById("gonulluAciklama").value
+                }]
+            });
+            bildirimGoster("Hakkımda, Yetenek Barları ve Gönüllü Çalışma bilgileri canlıya kaydedildi!");
         });
 
         async function mesajlariYukle() {
@@ -606,21 +475,12 @@
             const listeEl = document.getElementById("mesajListesi");
             const mesajlar = [];
             snapshot.forEach(doc => mesajlar.push({ id: doc.id, ...doc.data() }));
-
             document.getElementById("mesajSayisi").textContent = mesajlar.length;
-
-            if (mesajlar.length === 0) {
-                listeEl.innerHTML = "<p>Henüz gelen bir mesaj yok.</p>";
-                return;
-            }
-
+            if (mesajlar.length === 0) { listeEl.innerHTML = "<p>Henüz gelen bir mesaj yok.</p>"; return; }
             listeEl.innerHTML = mesajlar.map(m => `
                 <div class="mesaj-kart ${m.okundu ? '' : 'yeni-mesaj'}">
                     <div class="mesaj-ust">
-                        <div>
-                            <strong>${m.ad}</strong> (<a href="mailto:${m.email}" style="color:#1f5fd1;">${m.email}</a>)
-                            <span style="font-size:12px; color:#64748b; margin-left:8px;">${m.tarih || ''}</span>
-                        </div>
+                        <div><strong>${m.ad}</strong> (<a href="mailto:${m.email}" style="color:#1f5fd1;">${m.email}</a>) <span style="font-size:12px; color:#64748b; margin-left:8px;">${m.tarih || ''}</span></div>
                         <div class="satir-islemler">
                             ${!m.okundu ? `<button class="btn btn-okundu" onclick="mesajOkundu('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
                             <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
@@ -630,42 +490,26 @@
                 </div>
             `).join("");
         }
-
-        window.mesajOkundu = async (id) => {
-            await updateDoc(doc(db, "mesajlar", id), { okundu: true });
-            bildirimGoster("Mesaj okundu olarak işaretlendi.");
-            mesajlariYukle();
-        };
-
-        window.mesajSil = async (id) => {
-            await deleteDoc(doc(db, "mesajlar", id));
-            bildirimGoster("Mesaj silindi.");
-            mesajlariYukle();
-        };
+        window.mesajOkundu = async (id) => { await updateDoc(doc(db, "mesajlar", id), { okundu: true }); bildirimGoster("Mesaj okundu işaretlendi."); mesajlariYukle(); };
+        window.mesajSil = async (id) => { await deleteDoc(doc(db, "mesajlar", id)); bildirimGoster("Mesaj silindi."); mesajlariYukle(); };
 
         async function sertifikalariYukle() {
             const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
             const snapshot = await getDocs(q);
             tumSertifikalar = [];
             snapshot.forEach(doc => tumSertifikalar.push({ id: doc.id, ...doc.data() }));
-
             document.getElementById("sertifikaSayisi").textContent = tumSertifikalar.length;
+            document.getElementById("statSertifika").textContent = tumSertifikalar.length;
             document.getElementById("topluAktarBtn").style.display = tumSertifikalar.length === 0 ? "flex" : "none";
             listeyiCiz(tumSertifikalar);
         }
 
         function listeyiCiz(liste) {
             const listeEl = document.getElementById("sertifikaListesi");
-            if (liste.length === 0) {
-                listeEl.innerHTML = "<p>Henüz kayıtlı sertifika yok.</p>";
-                return;
-            }
+            if (liste.length === 0) { listeEl.innerHTML = "<p>Henüz kayıtlı sertifika yok.</p>"; return; }
             listeEl.innerHTML = liste.map(s => `
                 <div class="sertifika-satir">
-                    <div class="sertifika-bilgi">
-                        <h3>${s.ad}</h3>
-                        <p>${s.kurum} • <small>${s.gorsel}</small></p>
-                    </div>
+                    <div class="sertifika-bilgi"><h3>${s.ad}</h3><p>${s.kurum} • <small>${s.gorsel}</small></p></div>
                     <div class="satir-islemler">
                         <button class="btn btn-duzenle" onclick="duzenleHazirla('${s.id}')"><i class="fas fa-edit"></i></button>
                         <button class="btn btn-tehlike" onclick="sertifikaSil('${s.id}')"><i class="fas fa-trash"></i></button>
@@ -676,28 +520,15 @@
 
         document.getElementById("aramaInput").addEventListener("input", (e) => {
             const aranan = e.target.value.toLowerCase();
-            const filtreli = tumSertifikalar.filter(s => s.ad.toLowerCase().includes(aranan) || s.kurum.toLowerCase().includes(aranan));
-            listeyiCiz(filtreli);
+            listeyiCiz(tumSertifikalar.filter(s => s.ad.toLowerCase().includes(aranan) || s.kurum.toLowerCase().includes(aranan)));
         });
 
         document.getElementById("sertifikaFormu").addEventListener("submit", async (e) => {
             e.preventDefault();
             const id = document.getElementById("duzenleId").value;
-            const veri = {
-                ad: document.getElementById("sertifikaAdi").value,
-                kurum: document.getElementById("verenKurum").value,
-                gorsel: document.getElementById("gorselYolu").value,
-                sira: Date.now()
-            };
-
-            if (id) {
-                delete veri.sira;
-                await updateDoc(doc(db, "sertifikalar", id), veri);
-                bildirimGoster("Sertifika başarıyla güncellendi!");
-            } else {
-                await addDoc(collection(db, "sertifikalar"), veri);
-                bildirimGoster("Yeni sertifika eklendi!");
-            }
+            const veri = { ad: document.getElementById("sertifikaAdi").value, kurum: document.getElementById("verenKurum").value, gorsel: document.getElementById("gorselYolu").value, sira: Date.now() };
+            if (id) { delete veri.sira; await updateDoc(doc(db, "sertifikalar", id), veri); bildirimGoster("Sertifika güncellendi!"); }
+            else { await addDoc(collection(db, "sertifikalar"), veri); bildirimGoster("Yeni sertifika eklendi!"); }
             formuSifirla();
             sertifikalariYukle();
         });
@@ -713,13 +544,7 @@
             document.getElementById("kaydetBtn").innerHTML = '<i class="fas fa-check"></i> Değişiklikleri Kaydet';
             document.getElementById("iptalBtn").style.display = "inline-flex";
         };
-
-        window.sertifikaSil = async (id) => {
-            await deleteDoc(doc(db, "sertifikalar", id));
-            bildirimGoster("Sertifika silindi.");
-            sertifikalariYukle();
-        };
-
+        window.sertifikaSil = async (id) => { await deleteDoc(doc(db, "sertifikalar", id)); bildirimGoster("Sertifika silindi."); sertifikalariYukle(); };
         function formuSifirla() {
             document.getElementById("sertifikaFormu").reset();
             document.getElementById("duzenleId").value = "";
