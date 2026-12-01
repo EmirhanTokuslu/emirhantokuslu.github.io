@@ -58,22 +58,30 @@
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
-    <script type="module">
-    import { db } from "../../admin/firebase-config.js";
-    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+   <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const app = initializeApp({
+        apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
+        authDomain: "emirhantokuslu-site.firebaseapp.com",
+        projectId: "emirhantokuslu-site",
+        storageBucket: "emirhantokuslu-site.firebasestorage.app",
+        messagingSenderId: "299389885388",
+        appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
+    });
+    const db = getFirestore(app);
 
     async function canliIletisimGetir() {
         const snap = await getDoc(doc(db, "ayarlar", "profil"));
         if (snap.exists()) {
             const p = snap.data();
-            // İlk e-posta adresini (info@emirhantokuslu.tech) dinamik olarak günceller
             const ilkEposta = document.querySelector(".eposta");
             if (p.email && ilkEposta) {
                 ilkEposta.textContent = p.email;
                 ilkEposta.href = `mailto:${p.email}`;
             }
 
-            // İletişim sayfasındaki sosyal medya ikonlarını da günceller
             const linkler = document.querySelectorAll(".sosyal a");
             if (p.github && linkler[0]) linkler[0].href = p.github;
             if (p.linkedin && linkler[1]) linkler[1].href = p.linkedin;
@@ -84,7 +92,6 @@
     }
     canliIletisimGetir();
 </script>
-
     
 </body>
 </html>
