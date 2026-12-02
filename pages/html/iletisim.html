@@ -4,11 +4,275 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>İletişim | Emirhan Tokuşlu</title>
+    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/iletisim.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
-    <meta name="description" content="Emirhan Tokuşlu iletişim bilgileri ve mesaj formu.">
+    <meta name="description" content="Emirhan Tokuşlu ile iletişime geçin.">
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/iletisim.html">
+    <style>
+        .iletisim-kapsayici {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .bilgi-karti, .form-karti {
+            background: #dde8f6;
+            border: 2px solid #3b8cff;
+            border-radius: 12px;
+            padding: 24px 22px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            color: #0d1f3c;
+        }
+
+        .bilgi-karti h2, .form-karti h2 {
+            font-size: 19px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #b8cfea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 3. Yanıt süresi ve çalışma durumu rozeti */
+        .durum-kutusu {
+            background: #ffffff;
+            border: 1.5px solid #9ab8de;
+            border-left: 5px solid #10b981;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .durum-baslik {
+            font-weight: bold;
+            color: #065f46;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        /* 2. Tek tıkla kopyalanabilir iletişim satırı */
+        .eposta-kutu {
+            background: #ffffff;
+            border: 1.5px solid #9ab8de;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .eposta-adres {
+            font-weight: bold;
+            font-size: 14px;
+            color: #1f5fd1;
+            word-break: break-all;
+        }
+
+        .kopyala-btn {
+            background: #1f5fd1;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s, transform 0.2s;
+            font-family: inherit;
+        }
+
+        .kopyala-btn:hover {
+            background: #1447a6;
+            transform: translateY(-1px);
+        }
+
+        .kopyala-btn.kopyalandi {
+            background: #059669;
+        }
+
+        .hizli-sosyal {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .hizli-link {
+            background: #ffffff;
+            border: 1.5px solid #b8cfea;
+            border-radius: 8px;
+            padding: 9px 12px;
+            text-decoration: none;
+            color: #0d1f3c;
+            font-size: 13.5px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .hizli-link:hover {
+            border-color: #1f5fd1;
+            background: #eef5ff;
+            transform: translateY(-2px);
+        }
+
+        .form-grup {
+            margin-bottom: 14px;
+        }
+
+        .form-grup label {
+            display: block;
+            font-weight: bold;
+            font-size: 13.5px;
+            margin-bottom: 6px;
+            color: #0d1f3c;
+        }
+
+        /* 1. İletişim türü etiketleri */
+        .konu-secenekleri {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .konu-etiket {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .konu-etiket input {
+            display: none;
+        }
+
+        .konu-etiket span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1.5px solid #9ab8de;
+            font-size: 13px;
+            font-weight: bold;
+            color: #0d1f3c;
+            transition: all 0.2s;
+        }
+
+        .konu-etiket input:checked + span {
+            background: #1f5fd1;
+            border-color: #1f5fd1;
+            color: #ffffff;
+        }
+
+        .form-grup input[type="text"],
+        .form-grup input[type="email"],
+        .form-grup textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 8px;
+            border: 2px solid #9ab8de;
+            background: #ffffff;
+            color: #0d1f3c;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .form-grup input:focus,
+        .form-grup textarea:focus {
+            outline: none;
+            border-color: #1f5fd1;
+        }
+
+        /* 5. Karakter sayacı */
+        .sayac-satiri {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .gonder-btn {
+            width: 100%;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #1f5fd1;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .gonder-btn:hover:not(:disabled) {
+            background: #1447a6;
+            transform: translateY(-2px);
+        }
+
+        .gonder-btn:disabled {
+            background: #64748b;
+            cursor: not-allowed;
+        }
+
+        .durum-mesaji {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .durum-mesaji.basari {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1.5px solid #10b981;
+        }
+
+        .durum-mesaji.hata {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1.5px solid #ef4444;
+        }
+
+        @media (max-width: 780px) {
+            .iletisim-kapsayici {
+                grid-template-columns: 1fr;
+                margin: 20px auto;
+            }
+            .hizli-sosyal {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -22,41 +286,105 @@
     </header>
 
     <main>
-        <section class="iletisim">
-            <div class="kutu bilgi">
-                <h1>İletişim</h1>
-                <p>Proje teklifleri, iş birlikleri veya soruların için aşağıdaki e-posta adreslerinden ya da yandaki iletişim formundan bana ulaşabilirsin.</p>
+        <div class="iletisim-kapsayici">
+            <!-- SOL KART: DURUM, KOPYALANABİLİR E-POSTA VE HIZLI BAĞLANTILAR (2 & 3) -->
+            <aside class="bilgi-karti">
+                <h2><i class="fas fa-address-card"></i> İletişim Bilgileri</h2>
 
-                <a class="eposta" href="mailto:info@emirhantokuslu.tech">info@emirhantokuslu.tech</a>
-                <a class="eposta" href="mailto:bilisimlab@outlook.com.tr">bilisimlab@outlook.com.tr</a>
+                <div class="durum-kutusu">
+                    <div class="durum-baslik"><i class="fas fa-circle-check"></i> Projeler ve İletişime Açık</div>
+                    <p>Mesajlara genellikle <strong>24–48 saat</strong> içinde dönüş yapıyorum. Yazılım, staj, proje veya teknik konularda doğrudan yazabilirsin.</p>
+                </div>
 
-                <ul class="sosyal">
-                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank"><i class="fab fa-github"></i></a></li>
-                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank"><i class="fab fa-linkedin"></i></a></li>
-                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank"><i class="fab fa-youtube"></i></a></li>
-                    <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank"><i class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://x.com/emirhann1881" target="_blank"><i class="fab fa-twitter"></i></a></li>
-                </ul>
-            </div>
+                <div class="eposta-kutu">
+                    <span id="iletisimEmailMetin" class="eposta-adres">info@emirhantokuslu.tech</span>
+                    <button type="button" id="kopyalaBtn" class="kopyala-btn">
+                        <i class="fas fa-copy"></i> <span id="kopyalaYazi">Kopyala</span>
+                    </button>
+                </div>
 
-            <form class="kutu form" id="iletisimFormu">
-                <h2>Bana Mesaj Gönder</h2>
-                <input type="text" id="adInput" placeholder="Adınız Soyadınız" required>
-                <input type="email" id="emailInput" placeholder="E-Posta Adresiniz" required>
-                <textarea id="mesajInput" placeholder="Mesajınız" required></textarea>
-                <button type="submit" id="mesajGonderBtn">Mesajı Gönder</button>
-                <p id="formDurum" class="uyari" style="display:none;"></p>
-            </form>
-        </section>
+                <div class="hizli-sosyal">
+                    <a id="linkGithub" href="https://github.com/EmirhanTokuslu" target="_blank" class="hizli-link">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a id="linkLinkedin" href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" class="hizli-link">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a id="linkYoutube" href="https://www.youtube.com/@EmirTekno" target="_blank" class="hizli-link">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                    <a id="linkInstagram" href="https://www.instagram.com/emirhann1881" target="_blank" class="hizli-link">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                </div>
+            </aside>
+
+            <!-- SAĞ KART: GELİŞMİŞ İLETİŞİM FORMU (1 & 5) -->
+            <section class="form-karti">
+                <h2><i class="fas fa-paper-plane"></i> Mesaj Gönder</h2>
+
+                <form id="iletisimFormu">
+                    <!-- Honeypot (bot tuzağı - görünmez alan) -->
+                    <input type="text" id="webSiteGizli" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+
+                    <div class="form-grup">
+                        <label>İletişim Türü *</label>
+                        <div class="konu-secenekleri">
+                            <label class="konu-etiket">
+                                <input type="radio" name="konu" value="İş / Staj / Proje Teklifi" checked>
+                                <span><i class="fas fa-briefcase"></i> İş / Staj / Proje</span>
+                            </label>
+                            <label class="konu-etiket">
+                                <input type="radio" name="konu" value="Teknik Destek / Soru">
+                                <span><i class="fas fa-code"></i> Teknik / Soru</span>
+                            </label>
+                            <label class="konu-etiket">
+                                <input type="radio" name="konu" value="İş Birliği / Gönüllü">
+                                <span><i class="fas fa-handshake"></i> İş Birliği</span>
+                            </label>
+                            <label class="konu-etiket">
+                                <input type="radio" name="konu" value="Genel Görüş & Öneri">
+                                <span><i class="fas fa-comment-dots"></i> Görüş & Öneri</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="gonderenAd">Ad Soyad *</label>
+                        <input type="text" id="gonderenAd" placeholder="Adınız ve soyadınız" required minlength="2" maxlength="80">
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="gonderenEmail">E-Posta Adresiniz *</label>
+                        <input type="email" id="gonderenEmail" placeholder="ornek@mail.com" required maxlength="120">
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="gonderenMesaj">Mesajınız *</label>
+                        <textarea id="gonderenMesaj" rows="5" placeholder="Mesajınızı buraya yazın..." required minlength="10" maxlength="1000"></textarea>
+                        <div class="sayac-satiri">
+                            <span>En az 10 karakter</span>
+                            <span id="karakterSayaci">0 / 1000</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="gonderBtn" class="gonder-btn">
+                        <i class="fas fa-paper-plane"></i> Mesajı Gönder
+                    </button>
+
+                    <div id="formDurum" class="durum-mesaji"></div>
+                </form>
+            </section>
+        </div>
     </main>
 
-    <footer id="iletisim">
+    <footer>
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, doc, getDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const app = initializeApp({
             apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
@@ -68,56 +396,112 @@
         });
         const db = getFirestore(app);
 
-        async function canliIletisimGetir() {
-            const snap = await getDoc(doc(db, "ayarlar", "profil"));
-            if (snap.exists()) {
+        // Profil ayarlarından e-posta ve sosyal bağlantıları güncelle
+        async function iletisimBilgileriniYukle() {
+            try {
+                const snap = await getDoc(doc(db, "ayarlar", "profil"));
+                if (!snap.exists()) return;
                 const p = snap.data();
-                const ilkEposta = document.querySelector(".eposta");
-                if (p.email && ilkEposta) {
-                    ilkEposta.textContent = p.email;
-                    ilkEposta.href = `mailto:${p.email}`;
+                if (p.email) {
+                    document.getElementById("iletisimEmailMetin").textContent = p.email;
                 }
-                const linkler = document.querySelectorAll(".sosyal a");
-                if (p.github && linkler[0]) linkler[0].href = p.github;
-                if (p.linkedin && linkler[1]) linkler[1].href = p.linkedin;
-                if (p.youtube && linkler[2]) linkler[2].href = p.youtube;
-                if (p.instagram && linkler[3]) linkler[3].href = p.instagram;
-                if (p.twitter && linkler[4]) linkler[4].href = p.twitter;
+                if (p.github) document.getElementById("linkGithub").href = p.github;
+                if (p.linkedin) document.getElementById("linkLinkedin").href = p.linkedin;
+                if (p.youtube) document.getElementById("linkYoutube").href = p.youtube;
+                if (p.instagram) document.getElementById("linkInstagram").href = p.instagram;
+            } catch (err) {
+                console.error("Profil iletişim bilgileri alınamadı:", err);
             }
         }
-        canliIletisimGetir();
+        iletisimBilgileriniYukle();
 
-        document.getElementById("iletisimFormu").addEventListener("submit", async (e) => {
+        // Tek tıkla e-posta kopyalama
+        const kopyalaBtn = document.getElementById("kopyalaBtn");
+        const kopyalaYazi = document.getElementById("kopyalaYazi");
+        kopyalaBtn.addEventListener("click", async () => {
+            const adres = document.getElementById("iletisimEmailMetin").textContent.trim();
+            try {
+                await navigator.clipboard.writeText(adres);
+                kopyalaBtn.classList.add("kopyalandi");
+                kopyalaYazi.textContent = "Kopyalandı!";
+                setTimeout(() => {
+                    kopyalaBtn.classList.remove("kopyalandi");
+                    kopyalaYazi.textContent = "Kopyala";
+                }, 2000);
+            } catch {
+                kopyalaYazi.textContent = "Kopyalanamadı";
+            }
+        });
+
+        // Karakter sayacı
+        const mesajInput = document.getElementById("gonderenMesaj");
+        const sayacEl = document.getElementById("karakterSayaci");
+        function sayaciGuncelle() {
+            sayacEl.textContent = `${mesajInput.value.length} / 1000`;
+        }
+        mesajInput.addEventListener("input", sayaciGuncelle);
+
+        // Form gönderimi + spam/bekleme kontrolü
+        const form = document.getElementById("iletisimFormu");
+        const gonderBtn = document.getElementById("gonderBtn");
+        const durumEl = document.getElementById("formDurum");
+        const BEKLEME_SURESI_MS = 30 * 1000;
+
+        function durumYaz(mesaj, tur) {
+            durumEl.textContent = mesaj;
+            durumEl.className = `durum-mesaji ${tur}`;
+        }
+
+        form.addEventListener("submit", async (e) => {
             e.preventDefault();
-            const btn = document.getElementById("mesajGonderBtn");
-            const durumEl = document.getElementById("formDurum");
 
-            btn.disabled = true;
-            durumEl.style.display = "none";
+            // Bot alanı doluysa engelle
+            if (document.getElementById("webSiteGizli").value.trim() !== "") return;
+
+            const sonGonderim = Number(localStorage.getItem("emirhan_son_mesaj_zaman") || 0);
+            const gecenSure = Date.now() - sonGonderim;
+            if (gecenSure < BEKLEME_SURESI_MS) {
+                const kalanSn = Math.ceil((BEKLEME_SURESI_MS - gecenSure) / 1000);
+                durumYaz(`Lütfen arka arkaya mesaj göndermeden önce ${kalanSn} saniye bekleyin.`, "hata");
+                return;
+            }
+
+            const konu = document.querySelector('input[name="konu"]:checked')?.value || "Genel Görüş & Öneri";
+            const ad = document.getElementById("gonderenAd").value.trim();
+            const email = document.getElementById("gonderenEmail").value.trim();
+            const mesaj = mesajInput.value.trim();
+
+            if (ad.length < 2 || mesaj.length < 10) {
+                durumYaz("Lütfen adınızı ve en az 10 karakterlik mesajınızı eksiksiz girin.", "hata");
+                return;
+            }
+
+            gonderBtn.disabled = true;
+            gonderBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gönderiliyor...';
 
             try {
                 const simdi = new Date();
-                const tarihStr = simdi.toLocaleDateString("tr-TR") + " " + simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-
                 await addDoc(collection(db, "mesajlar"), {
-                    ad: document.getElementById("adInput").value.trim(),
-                    email: document.getElementById("emailInput").value.trim(),
-                    mesaj: document.getElementById("mesajInput").value.trim(),
-                    tarih: tarihStr,
+                    konu,
+                    ad,
+                    email,
+                    mesaj,
+                    tarih: simdi.toLocaleString("tr-TR"),
                     zaman: Date.now(),
                     okundu: false
                 });
 
-                durumEl.style.color = "#065f46";
-                durumEl.textContent = "Mesajınız başarıyla iletildi! En kısa sürede dönüş yapılacaktır.";
-                durumEl.style.display = "block";
-                document.getElementById("iletisimFormu").reset();
+                localStorage.setItem("emirhan_son_mesaj_zaman", Date.now().toString());
+                form.reset();
+                document.querySelector('input[name="konu"][value="İş / Staj / Proje Teklifi"]').checked = true;
+                sayaciGuncelle();
+                durumYaz("Mesajınız başarıyla iletildi! En kısa sürede dönüş yapacağım.", "basari");
             } catch (err) {
-                durumEl.style.color = "#b00020";
-                durumEl.textContent = "Mesaj gönderilirken bir hata oluştu. Lütfen tekrar deneyin.";
-                durumEl.style.display = "block";
+                console.error("Mesaj gönderim hatası:", err);
+                durumYaz("Mesaj gönderilirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.", "hata");
             } finally {
-                btn.disabled = false;
+                gonderBtn.disabled = false;
+                gonderBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Mesajı Gönder';
             }
         });
     </script>
