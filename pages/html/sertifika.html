@@ -504,6 +504,44 @@
         modal.addEventListener("click", (e) => {
             if (e.target === modal) modal.classList.remove("acik");
         });
+
+        function mikroAnimasyonlariBaslat() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const hedefler = document.querySelectorAll(
+                "main .kart, main .kutu, main .sertifika, main .sertifika-kart, .olay"
+            );
+            if (!hedefler.length) return;
+
+            const ekranYuksekligi = window.innerHeight || 800;
+
+            hedefler.forEach((el) => {
+                if (el.dataset.mikroHazir === "1") return;
+                el.dataset.mikroHazir = "1";
+
+                const rect = el.getBoundingClientRect();
+                if (rect.top < ekranYuksekligi * 0.92) {
+                    el.classList.add("gorunur");
+                } else {
+                    el.classList.add("mikro-gorun");
+                }
+            });
+
+            const gozlemci = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("gorunur");
+                        gozlemci.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".mikro-gorun:not(.gorunur)").forEach((el) => {
+                gozlemci.observe(el);
+            });
+        }
+
+        mikroAnimasyonlariBaslat();
     </script>
 </body>
 </html>
