@@ -28,6 +28,12 @@
             padding: 24px 22px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
             color: #0d1f3c;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .bilgi-karti:hover, .form-karti:hover, .sss-karti:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(7, 26, 58, 0.25);
         }
 
         .bilgi-karti {
@@ -240,6 +246,19 @@
             cursor: not-allowed;
         }
 
+        .kvkk-notu {
+            margin-top: 10px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #3a4f73;
+            text-align: center;
+        }
+
+        .kvkk-notu i {
+            color: #1f5fd1;
+            margin-right: 4px;
+        }
+
         .durum-mesaji {
             margin-top: 14px;
             padding: 12px 14px;
@@ -276,6 +295,7 @@
             padding: 24px 22px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
             color: #0d1f3c;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .sss-baslik-alani {
@@ -385,6 +405,29 @@
             color: #1e293b;
             border-top: 1px solid #e2ecf8;
             padding-top: 12px;
+        }
+
+        .mikro-gorun {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+        }
+
+        .mikro-gorun.gorunur {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mikro-gorun,
+            .mikro-gorun.gorunur,
+            .bilgi-karti,
+            .form-karti,
+            .sss-karti {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
         }
 
         @media (max-width: 780px) {
@@ -500,6 +543,8 @@
                         <i class="fas fa-paper-plane"></i> Mesajı Gönder
                     </button>
 
+                    <p class="kvkk-notu"><i class="fas fa-shield-alt"></i> Mesajınız yalnızca iletişim amacıyla saklanır ve üçüncü kişilerle paylaşılmaz.</p>
+
                     <div id="formDurum" class="durum-mesaji"></div>
                 </form>
             </section>
@@ -588,25 +633,25 @@
     </main>
 
     <footer id="iletisim" class="site-footer">
-    <div class="footer-ic">
-        <div class="footer-sol"></div>
-        <div class="footer-orta">
-            <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+        <div class="footer-ic">
+            <div class="footer-sol"></div>
+            <div class="footer-orta">
+                <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+            </div>
+            <div class="footer-sag">
+                <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
+                    <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
+                </a>
+                <ul class="footer-sosyal" id="footerSosyalListe">
+                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                    <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-sag">
-            <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
-                <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
-            </a>
-            <ul class="footer-sosyal" id="footerSosyalListe">
-                <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-                <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
-                <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
-            </ul>
-        </div>
-    </div>
-</footer>
+    </footer>
 
     <script>
         document.querySelectorAll(".sss-soru-btn").forEach((btn) => {
@@ -649,11 +694,21 @@
                 const p = snap.data();
                 if (p.email) {
                     document.getElementById("iletisimEmailMetin").textContent = p.email;
+                    const mailTextEl = document.getElementById("footerMailText");
+                    const mailLinkEl = document.getElementById("footerMailLink");
+                    if (mailTextEl) mailTextEl.textContent = p.email;
+                    if (mailLinkEl) mailLinkEl.href = `mailto:${p.email}`;
                 }
                 if (p.github) document.getElementById("linkGithub").href = p.github;
                 if (p.linkedin) document.getElementById("linkLinkedin").href = p.linkedin;
                 if (p.youtube) document.getElementById("linkYoutube").href = p.youtube;
                 if (p.instagram) document.getElementById("linkInstagram").href = p.instagram;
+
+                const footerSosyal = document.querySelectorAll("#footerSosyalListe a");
+                const sosyalSirasi = [p.github, p.linkedin, p.youtube, p.instagram, p.twitter];
+                sosyalSirasi.forEach((url, idx) => {
+                    if (url && footerSosyal[idx]) footerSosyal[idx].href = url;
+                });
             } catch (err) {
                 console.error("Profil iletişim bilgileri alınamadı:", err);
             }
@@ -750,7 +805,7 @@
             if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
             const hedefler = document.querySelectorAll(
-                "main .kart, main .kutu, main .sertifika, main .sertifika-kart, .olay"
+                "main .kart, main .kutu, main .bilgi-karti, main .form-karti, main .sss-karti, main .sertifika, main .sertifika-kart, .olay"
             );
             if (!hedefler.length) return;
 
