@@ -146,14 +146,6 @@
             gap: 8px;
         }
 
-        h3.alt-baslik {
-            font-size: 16px;
-            color: #1f5fd1;
-            margin: 18px 0 10px;
-            padding-bottom: 6px;
-            border-bottom: 1.5px solid #b8cfea;
-        }
-
         .form-grup {
             margin-bottom: 14px;
             text-align: left;
@@ -453,7 +445,7 @@
         </div>
         <div class="ust-butonlar">
             <a href="/pages/html/cv.html" target="_blank" class="btn btn-ikincil"><i class="fas fa-file-pdf"></i> CV Önizle / İndir</a>
-            <a href="/index.html" class="btn btn-ikincil"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
+            <a href="/index.html" id="siteyeDonLink" class="btn btn-ikincil"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
             <button id="cikisBtn" class="btn btn-tehlike" style="display:none;"><i class="fas fa-sign-out-alt"></i> Oturumu Kapat</button>
         </div>
     </header>
@@ -671,13 +663,50 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
         setPersistence(auth, inMemoryPersistence).catch(() => {});
 
+        // Kaydetmeden çıkış uyarısı durumu (Profil & Hakkımda formları için)
+        let kaydedilmemisDegisiklikVar = false;
+
+        function degisiklikIsaretle() {
+            kaydedilmemisDegisiklikVar = true;
+        }
+
+        function degisiklikTemizle() {
+            kaydedilmemisDegisiklikVar = false;
+        }
+
+        document.getElementById("profilFormu").addEventListener("input", degisiklikIsaretle);
+        document.getElementById("profilFormu").addEventListener("change", degisiklikIsaretle);
+        document.getElementById("hakkimdaFormu").addEventListener("input", degisiklikIsaretle);
+        document.getElementById("hakkimdaFormu").addEventListener("change", degisiklikIsaretle);
+
+        document.getElementById("siteyeDonLink").addEventListener("click", (e) => {
+            if (kaydedilmemisDegisiklikVar) {
+                const onay = confirm("Profil veya Hakkımda alanında kaydedilmemiş değişiklikler var. Kaydetmeden siteden ayrılmak istediğine emin misin?");
+                if (!onay) {
+                    e.preventDefault();
+                }
+            }
+        });
+
         function oturumuAnindaKapat() {
             if (auth.currentUser) {
                 signOut(auth).catch(() => {});
             }
         }
+
+        window.addEventListener("beforeunload", (e) => {
+            if (kaydedilmemisDegisiklikVar) {
+                e.preventDefault();
+                e.returnValue = "";
+            }
+            if (localStorage.getItem("emirhan_admin_aktif_id") === sekmeId) {
+                localStorage.removeItem("emirhan_admin_aktif_id");
+                localStorage.removeItem("emirhan_admin_aktif_zaman");
+            }
+            oturumuAnindaKapat();
+        });
+
         window.addEventListener("pagehide", oturumuAnindaKapat);
-        window.addEventListener("beforeunload", oturumuAnindaKapat);
 
         const HAREKETSIZLIK_SURESI_MS = 10 * 60 * 1000;
         let hareketsizlikSayaci = null;
@@ -748,13 +777,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 sekmeyiEngelle();
             }
         };
-
-        window.addEventListener("beforeunload", () => {
-            if (localStorage.getItem("emirhan_admin_aktif_id") === sekmeId) {
-                localStorage.removeItem("emirhan_admin_aktif_id");
-                localStorage.removeItem("emirhan_admin_aktif_zaman");
-            }
-        });
 
         oturumuDevralBtn.addEventListener("click", () => {
             sekmeKilidiniBaslat();
@@ -930,6 +952,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 document.getElementById("profilTwitter").value = p.twitter || "";
                 document.getElementById("profilEmail").value = p.email || "";
             }
+            degisiklikTemizle();
         }
 
         document.getElementById("profilFormu").addEventListener("submit", async (e) => {
@@ -945,6 +968,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 twitter: document.getElementById("profilTwitter").value,
                 email: document.getElementById("profilEmail").value
             });
+            degisiklikTemizle();
             bildirimGoster("Profil ve iletişim bilgileri güncellendi!");
         });
 
@@ -977,212 +1001,42 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             }
         ];
 
-        function yetenekSatiriEkle(ad = "", yuzde = 50) {
+        function yetenekSatiriEkle(ad = "", yuzde = 50, kullaniciEtkilesimi = false) {
             const kapsayici = document.getElementById("yetenekDuzenleListesi");
             const div = document.createElement("div");
             div.className = "dinamik-satir";
             div.innerHTML = `
                 <input type="text" class="yetenek-ad" placeholder="Yetenek adı (Örn: HTML)" value="${ad}" required>
                 <input type="number" class="yetenek-yuzde" min="0" max="100" value="${yuzde}" required>
-                <button type="button" class="btn btn-tehlike" onclick="this.parentElement.remove()" title="Sil"><i class="fas fa-times"></i></button>
+                <button type="button" class="btn btn-tehlike" title="Sil"><i class="fas fa-times"></i></button>
             `;
+            div.querySelector(".btn-tehlike").addEventListener("click", () => {
+                div.remove();
+                degisiklikIsaretle();
+            });
             kapsayici.appendChild(div);
+            if (kullaniciEtkilesimi) degisiklikIsaretle();
         }
 
-        function deneyimSatiriEkle(d = { pozisyon: "", kurum: "", tarih: "", aciklama: "" }) {
+        function deneyimSatiriEkle(d = { pozisyon: "", kurum: "", tarih: "", aciklama: "" }, kullaniciEtkilesimi = false) {
             const kapsayici = document.getElementById("deneyimDuzenleListesi");
             const div = document.createElement("div");
             div.className = "gonullu-kart";
             div.innerHTML = `
                 <div style="display:flex; gap:8px; align-items:center;">
                     <input type="text" class="deneyim-pozisyon" placeholder="Pozisyon / Unvan (Örn: BT Stajyeri)" value="${d.pozisyon}" required>
-                    <button type="button" class="btn btn-tehlike" onclick="this.parentElement.parentElement.remove()" title="Sil"><i class="fas fa-trash"></i></button>
+                    <button type="button" class="btn btn-tehlike" title="Sil"><i class="fas fa-trash"></i></button>
                 </div>
                 <input type="text" class="deneyim-kurum" placeholder="Şirket / Kurum ve Çalışma Türü" value="${d.kurum}" required>
                 <input type="text" class="deneyim-tarih" placeholder="Tarih (Örn: Eyl 2025 – Haz 2026)" value="${d.tarih}" required>
                 <textarea class="deneyim-aciklama" rows="2" placeholder="Görev tanımı / Açıklama (isteğe bağlı)">${d.aciklama || ""}</textarea>
             `;
+            div.querySelector(".btn-tehlike").addEventListener("click", () => {
+                div.remove();
+                degisiklikIsaretle();
+            });
             kapsayici.appendChild(div);
+            if (kullaniciEtkilesimi) degisiklikIsaretle();
         }
 
-        function gonulluSatiriEkle(g = { rol: "", kurum: "", tarih: "", aciklama: "" }) {
-            const kapsayici = document.getElementById("gonulluDuzenleListesi");
-            const div = document.createElement("div");
-            div.className = "gonullu-kart";
-            div.innerHTML = `
-                <div style="display:flex; gap:8px; align-items:center;">
-                    <input type="text" class="gonullu-rol" placeholder="Rol (Örn: Beta Tester)" value="${g.rol}" required>
-                    <button type="button" class="btn btn-tehlike" onclick="this.parentElement.parentElement.remove()" title="Sil"><i class="fas fa-trash"></i></button>
-                </div>
-                <input type="text" class="gonullu-kurum" placeholder="Kurum / Alan" value="${g.kurum}" required>
-                <input type="text" class="gonullu-tarih" placeholder="Tarih (Örn: Oca 2026 · 1 ay)" value="${g.tarih}" required>
-                <textarea class="gonullu-aciklama" rows="2" placeholder="Açıklama (isteğe bağlı)">${g.aciklama || ""}</textarea>
-            `;
-            kapsayici.appendChild(div);
-        }
-
-        document.getElementById("yetenekEkleBtn").addEventListener("click", () => yetenekSatiriEkle("", 50));
-        document.getElementById("deneyimEkleBtn").addEventListener("click", () => deneyimSatiriEkle());
-        document.getElementById("gonulluEkleBtn").addEventListener("click", () => gonulluSatiriEkle());
-
-        async function hakkimdaYukle() {
-            const docSnap = await getDoc(doc(db, "ayarlar", "hakkimda"));
-            document.getElementById("yetenekDuzenleListesi").innerHTML = "";
-            document.getElementById("deneyimDuzenleListesi").innerHTML = "";
-            document.getElementById("gonulluDuzenleListesi").innerHTML = "";
-
-            if (docSnap.exists()) {
-                const h = docSnap.data();
-                if (h.yazi) document.getElementById("hakkimdaYaziInput").value = h.yazi;
-                const yListe = (h.yetenekler && h.yetenekler.length > 0) ? h.yetenekler : varsayilanYetenekler;
-                yListe.forEach(y => yetenekSatiriEkle(y.ad, y.yuzde));
-
-                const dListe = (h.deneyimler && h.deneyimler.length > 0) ? h.deneyimler : varsayilanDeneyimler;
-                dListe.forEach(d => deneyimSatiriEkle(d));
-
-                const gListe = (h.gonullu && h.gonullu.length > 0) ? h.gonullu : varsayilanGonullu;
-                gListe.forEach(g => gonulluSatiriEkle(g));
-            } else {
-                varsayilanYetenekler.forEach(y => yetenekSatiriEkle(y.ad, y.yuzde));
-                varsayilanDeneyimler.forEach(d => deneyimSatiriEkle(d));
-                varsayilanGonullu.forEach(g => gonulluSatiriEkle(g));
-            }
-        }
-
-        document.getElementById("hakkimdaFormu").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const yetenekler = [];
-            document.querySelectorAll("#yetenekDuzenleListesi .dinamik-satir").forEach(satir => {
-                const ad = satir.querySelector(".yetenek-ad").value.trim();
-                const yuzde = Number(satir.querySelector(".yetenek-yuzde").value);
-                if (ad) yetenekler.push({ ad, yuzde });
-            });
-
-            const deneyimler = [];
-            document.querySelectorAll("#deneyimDuzenleListesi .gonullu-kart").forEach(kart => {
-                const pozisyon = kart.querySelector(".deneyim-pozisyon").value.trim();
-                const kurum = kart.querySelector(".deneyim-kurum").value.trim();
-                const tarih = kart.querySelector(".deneyim-tarih").value.trim();
-                const aciklama = kart.querySelector(".deneyim-aciklama").value.trim();
-                if (pozisyon) deneyimler.push({ pozisyon, kurum, tarih, aciklama });
-            });
-
-            const gonullu = [];
-            document.querySelectorAll("#gonulluDuzenleListesi .gonullu-kart").forEach(kart => {
-                const rol = kart.querySelector(".gonullu-rol").value.trim();
-                const kurum = kart.querySelector(".gonullu-kurum").value.trim();
-                const tarih = kart.querySelector(".gonullu-tarih").value.trim();
-                const aciklama = kart.querySelector(".gonullu-aciklama").value.trim();
-                if (rol) gonullu.push({ rol, kurum, tarih, aciklama });
-            });
-
-            await setDoc(doc(db, "ayarlar", "hakkimda"), {
-                yazi: document.getElementById("hakkimdaYaziInput").value,
-                yetenekler,
-                deneyimler,
-                gonullu
-            });
-            bildirimGoster("Hakkımda, yetenekler, deneyimler ve gönüllü çalışmalar güncellendi!");
-        });
-
-        async function mesajlariYukle() {
-            const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
-            const snapshot = await getDocs(q);
-            const listeEl = document.getElementById("gelenMesajListesi");
-            const mesajlar = [];
-            snapshot.forEach(d => mesajlar.push({ id: d.id, ...d.data() }));
-
-            document.getElementById("mesajSayisi").textContent = mesajlar.length;
-
-            if (mesajlar.length === 0) {
-                listeEl.innerHTML = "<p>Henüz iletişim formundan gelen mesaj bulunmuyor.</p>";
-                return;
-            }
-
-            listeEl.innerHTML = mesajlar.map(m => {
-                const konuEtiketi = m.konu || "Genel";
-                return `
-                    <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
-                        <div class="mesaj-ust">
-                            <div>
-                                <div class="mesaj-gonderen">${m.ad} <span style="font-weight:normal; font-size:13px; color:#1f5fd1;">(${m.email})</span></div>
-                                <div class="mesaj-tarih">${m.tarih || ''} ${m.okundu ? '· Okundu' : '· 🟢 Yeni Mesaj'}</div>
-                                <span class="mesaj-konu-rozet"><i class="fas fa-tag"></i> ${konuEtiketi}</span>
-                            </div>
-                            <div class="satir-islemler">
-                                ${!m.okundu ? `<button class="btn btn-duzenle" onclick="mesajOkunduYap('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
-                                <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
-                            </div>
-                        </div>
-                        <div class="mesaj-icerik">${m.mesaj}</div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        window.mesajOkunduYap = async (id) => {
-            await updateDoc(doc(db, "mesajlar", id), { okundu: true });
-            bildirimGoster("Mesaj okundu olarak işaretlendi.");
-            mesajlariYukle();
-        };
-
-        window.mesajSil = (id) => {
-            silinecekHedef = { tur: "mesaj", id };
-            document.getElementById("silModalBaslik").textContent = "Mesajı Sil";
-            document.getElementById("silModalMetin").textContent = "Bu mesajı kalıcı olarak silmek istediğine emin misin?";
-            document.getElementById("silmeModal").classList.add("acik");
-        };
-
-        document.getElementById("silVazgecBtn").addEventListener("click", () => {
-            silinecekHedef = null;
-            document.getElementById("silmeModal").classList.remove("acik");
-        });
-
-        document.getElementById("silOnaylaBtn").addEventListener("click", async () => {
-            if (!silinecekHedef) return;
-            const { tur, id } = silinecekHedef;
-            silinecekHedef = null;
-            document.getElementById("silmeModal").classList.remove("acik");
-
-            if (tur === "sertifika") {
-                await deleteDoc(doc(db, "sertifikalar", id));
-                bildirimGoster("Sertifika silindi.");
-                sertifikalariYukle();
-            } else if (tur === "mesaj") {
-                await deleteDoc(doc(db, "mesajlar", id));
-                bildirimGoster("Mesaj silindi.");
-                mesajlariYukle();
-            }
-        });
-
-        document.getElementById("topluAktarBtn").addEventListener("click", async () => {
-            const mevcutlar = [
-                { ad: "Web Development Fundamentals", kurum: "IBM · Eki 2026", gorsel: "images/sertifikalar/ıbm_web.jpg" },
-                { ad: "GitHub'a Giriş", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/github.jpg" },
-                { ad: "İlk C# kodunuzu yazma", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/ilk_csharp_kodunu_yazma.jpg" },
-                { ad: "Visual Studio Code kullanarak web geliştirmeyi kullanmaya başlama", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/VisualStudioCode_kullanarak_web_geliştirmeyi_kullanmaya_başlama.jpg" },
-                { ad: "İlk HTML web sayfanızı oluşturma", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/İlk_HTML_web_sayfanızı_oluşturma.jpg" },
-                { ad: "Web sayfasında CSS stillerini kullanma", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/Web_sayfasında_CSS_stillerini_kullanma.jpg" },
-                { ad: "Claude Academy: Claude 101", kurum: "Claude AI · Eki 2026", gorsel: "images/sertifikalar/claude_101.jpg" },
-                { ad: "Anthropic Claude", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/btk_cloud.jpg" },
-                { ad: "İkna Becerileri", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/İkna_Becerileri_Sertifika.jpg" },
-                { ad: "Etkili İletişim Stratejileri", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Etkili_İletişim_Stratejileri_Sertifika.jpg" },
-                { ad: "İletişim ve Ağ Yönetimi", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/İletişim_ve_Network_Yönetimi_Sertifika.jpg" },
-                { ad: "Kariyer Hedefi Belirleme", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Kariyerde_Hedef_Belirleme_Sertifika.jpg" },
-                { ad: "Microsoft 365 Copilot ve Office Uygulamaları", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Microsoft_365_Copilot_ve_Office_Uygulamaları_Sertifika.jpg" },
-                { ad: "LinkedIn'de Etkili Profil Oluşturma", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/LinkedIn'de_Etkili_Profil_Oluşturma_Sertifika.jpg" },
-                { ad: "Bilgi Teknolojilerine Giriş", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Bilgi_Teknolojilerine_Giriş_Sertifika.jpg" },
-                { ad: "Microsoft Word Temelleri", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Microsoft_Word_Temelleri_Sertifika.jpg" },
-                { ad: "Kuran'ı Kerim Tecvidli Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Ağu 2022", gorsel: "images/sertifikalar/kuran-tecvidli-okuma.jpeg" },
-                { ad: "Kuran'ı Kerim (ElifBa) Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Tem 2022", gorsel: "images/sertifikalar/elifba.jpg" }
-            ];
-            let sayac = 1;
-            for (const item of mevcutlar.reverse()) {
-                await addDoc(collection(db, "sertifikalar"), { ...item, sira: Date.now() + sayac++ });
-            }
-            bildirimGoster("18 sertifikanın tamamı veritabanına aktarıldı!");
-            sertifikalariYukle();
-        });
-    </script>
-</body>
-</html>
+        function gonulluSatiriEkle(g = { rol: "", kurum: "", tarih: "", aciklama
