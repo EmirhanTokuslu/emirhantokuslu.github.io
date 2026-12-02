@@ -1106,7 +1106,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 { ad: "Kuran'ı Kerim Tecvidli Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Ağu 2022", gorsel: "images/sertifikalar/kuran-tecvidli-okuma.jpeg" },
                 { ad: "Kuran'ı Kerim (ElifBa) Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Tem 2022", gorsel: "images/sertifikalar/elifba.jpg" }
             ];
-            let sayac = 1;
+            let sayac = 1; 
             for (const item of mevcutlar.reverse()) {
                 await addDoc(collection(db, "sertifikalar"), { ...item, sira: Date.now() + sayac++ });
             }
