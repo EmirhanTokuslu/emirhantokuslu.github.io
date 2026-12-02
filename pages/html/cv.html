@@ -8,39 +8,34 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            min-height: 100%;
+            height: auto;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
         body {
             background: #0b192c;
             font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
             color: #1e293b;
-            padding: 24px 16px;
-        }
-        #siberAgCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-        .ust-kontrol, .cv-sayfa {
-            position: relative;
-            z-index: 1;
+            padding: 20px 14px 40px 14px;
         }
         .ust-kontrol {
             max-width: 850px;
-            margin: 0 auto 18px auto;
+            margin: 0 auto 16px auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
         .kontrol-btn {
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 8px;
             border: none;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13.5px;
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
@@ -58,20 +53,20 @@
             background: #ffffff;
             border-radius: 8px;
             box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-            overflow: hidden;
         }
         .cv-baslik {
             background: #0d1f3c;
             color: #ffffff;
-            padding: 28px 38px;
+            padding: 24px 32px;
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 22px;
             border-bottom: 4px solid #3b8cff;
+            border-radius: 8px 8px 0 0;
         }
         .cv-foto {
-            width: 92px;
-            height: 112px;
+            width: 88px;
+            height: 108px;
             border-radius: 10px;
             object-fit: cover;
             object-position: top center;
@@ -81,20 +76,20 @@
             flex-shrink: 0;
         }
         .cv-kimlik h1 {
-            font-size: 28px;
+            font-size: 26px;
             letter-spacing: 0.5px;
             margin-bottom: 4px;
         }
         .cv-kimlik .unvan {
-            font-size: 15px;
+            font-size: 14.5px;
             color: #93c5fd;
             font-weight: bold;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .cv-iletisim-satir {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 16px;
+            gap: 8px 16px;
             font-size: 12.5px;
             color: #e2e8f0;
         }
@@ -108,19 +103,19 @@
         }
 
         .cv-govde {
-            padding: 28px 38px;
+            padding: 24px 32px;
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            gap: 20px;
         }
         .cv-bolum h2 {
-            font-size: 15px;
+            font-size: 14.5px;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: #1f5fd1;
             border-bottom: 2px solid #e2e8f0;
             padding-bottom: 5px;
-            margin-bottom: 11px;
+            margin-bottom: 10px;
         }
         .cv-metin {
             font-size: 13.5px;
@@ -130,14 +125,20 @@
         .cv-iki-sutun {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            gap: 22px;
         }
         .cv-madde {
             margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid #3b8cff;
+        }
+        .cv-madde:last-child {
+            margin-bottom: 0;
         }
         .cv-madde h3 {
             font-size: 14.5px;
             color: #0d1f3c;
+            margin-bottom: 2px;
         }
         .cv-madde .alt {
             font-size: 13px;
@@ -147,6 +148,7 @@
             font-size: 12px;
             color: #1f5fd1;
             font-weight: bold;
+            margin-top: 2px;
         }
 
         .cv-yetenek-izgara {
@@ -163,7 +165,7 @@
             color: #0d1f3c;
         }
         .cv-bar {
-            height: 5px;
+            height: 6px;
             background: #e2e8f0;
             border-radius: 99px;
             overflow: hidden;
@@ -176,7 +178,7 @@
         .cv-sertifika-listesi {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px 20px;
+            gap: 9px 20px;
             font-size: 12.5px;
         }
         .cv-sertifika-item {
@@ -194,19 +196,19 @@
 
         @media print {
             body { background: #ffffff; padding: 0; }
-            #siberAgCanvas { display: none !important; }
             .ust-kontrol { display: none !important; }
             .cv-sayfa { box-shadow: none; max-width: 100%; border-radius: 0; }
+            .cv-baslik { border-radius: 0; }
         }
         @media (max-width: 650px) {
-            .cv-baslik { flex-direction: column; text-align: center; }
+            .cv-baslik { flex-direction: column; text-align: center; padding: 20px 18px; }
+            .cv-govde { padding: 20px 18px; gap: 18px; }
             .cv-iletisim-satir { justify-content: center; }
-            .cv-iki-sutun, .cv-yetenek-izgara, .cv-sertifika-listesi { grid-template-columns: 1fr; }
+            .cv-iki-sutun, .cv-yetenek-izgara, .cv-sertifika-listesi { grid-template-columns: 1fr; gap: 14px; }
         }
     </style>
 </head>
 <body>
-    <canvas id="siberAgCanvas" aria-hidden="true"></canvas>
 
     <div class="ust-kontrol">
         <a href="../../index.html" class="kontrol-btn btn-geri"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
@@ -237,4 +239,41 @@
             <div class="cv-iki-sutun">
                 <section class="cv-bolum">
                     <h2>Deneyim & Gönüllü Çalışma</h2>
-                    <div
+                    <div class="cv-madde">
+                        <h3>BT Envanter Yönetimi Stajyeri</h3>
+                        <div class="alt">LC Waikiki · Stajyer (İstanbul · Ofiste)</div>
+                        <div class="tarih">Eyl 2025 – Haz 2026</div>
+                    </div>
+                    <div id="cvGonulluListe">
+                        <div class="cv-madde">
+                            <h3>Mobile App Beta Tester (Gönüllü Çalışma)</h3>
+                            <div class="alt">GoDork (Tuncay Erol) · Bilim ve Teknoloji</div>
+                            <div class="tarih">Oca 2026 · 1 ay</div>
+                            <div class="alt" style="margin-top:3px; font-size:12px;">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-bolum">
+                    <h2>Eğitim</h2>
+                    <div class="cv-madde">
+                        <h3>Mehmet Akif Ersoy Üniversitesi</h3>
+                        <div class="alt">Bilgisayar Programcılığı (Computer Programming)</div>
+                        <div class="tarih">Eyl 2026 – Haz 2028</div>
+                    </div>
+                    <div class="cv-madde">
+                        <h3>Dündar Uçar Mesleki ve Teknik Anadolu Lisesi</h3>
+                        <div class="alt">Bilişim Teknolojileri (Information Technologies)</div>
+                        <div class="tarih">Eyl 2022 – Haz 2026</div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="cv-bolum">
+                <h2>Teknik Yetenekler</h2>
+                <div class="cv-yetenek-izgara" id="cvYetenekler">
+                    <div class="cv-yetenek-kutu">
+                        <div class="cv-yetenek-ust"><span>HTML</span><span>%85</span></div>
+                        <div class="cv-bar"><div class="cv-bar-ic" style="width:85%"></div></div>
+                    </div>
+                    <div class="cv-yetenek-
