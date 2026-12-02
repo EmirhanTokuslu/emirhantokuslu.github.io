@@ -248,6 +248,7 @@
 
         .tam-genislik { grid-column: 1 / -1; }
 
+        /* YETENEK & GÖNÜLLÜ DÜZENLEME SATIRLARI */
         .dinamik-satir {
             display: grid;
             grid-template-columns: 1fr 90px 42px;
@@ -270,6 +271,7 @@
             gap: 8px;
         }
 
+        /* GELEN MESAJ KARTLARI */
         .mesaj-kart {
             background: #ffffff;
             border: 1.5px solid #b8cfea;
@@ -318,6 +320,7 @@
         .bildirim.basari { background: #d1fae5; color: #065f46; border: 1.5px solid #10b981; }
         .bildirim.hata { background: #fee2e2; color: #991b1b; border: 1.5px solid #ef4444; }
 
+        /* ONAY MODALI */
         .modal-arka {
             position: fixed;
             inset: 0;
@@ -570,29 +573,59 @@
             </section>
 
             <!-- SEKME 3: HAKKIMDA & YETENEKLER -->
-            <section id="hakkimdaSekmesi" class="kart" style="display:none;">
-                <h2><i class="fas fa-code"></i> Hakkımda, Yetenekler & Gönüllü Çalışmalar</h2>
+            <section id="hakkimdaSekmesi" style="display:none;">
                 <form id="hakkimdaFormu">
-                    <div class="form-grup">
-                        <label>Hakkımda Yazısı (Hem Hakkımda sayfasında hem CV'de görünür)</label>
-                        <textarea id="hakkimdaYaziInput" rows="5" required>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; align-items: start; margin-bottom: 20px;">
+                        
+                        <!-- SOL SÜTUN: HAKKIMDA & YETENEKLER -->
+                        <div style="display: flex; flex-direction: column; gap: 22px;">
+                            <!-- KUTU 1: HAKKIMDA YAZISI -->
+                            <div class="kart">
+                                <h2><i class="fas fa-user-alt"></i> Hakkımda Yazısı</h2>
+                                <div class="form-grup" style="margin-bottom: 0;">
+                                    <label>Biyografi Metni (Hakkımda sayfasında ve CV'de görünür)</label>
+                                    <textarea id="hakkimdaYaziInput" rows="8" required>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.
 
 Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</textarea>
+                                </div>
+                            </div>
+
+                            <!-- KUTU 2: TEKNİK YETENEKLER -->
+                            <div class="kart">
+                                <h2><i class="fas fa-chart-bar"></i> Teknik Yetenekler ve Yüzdeleri</h2>
+                                <div id="yetenekDuzenleListesi"></div>
+                                <button type="button" id="yetenekEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Yetenek Ekle
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SAĞ SÜTUN: DENEYİMLER & GÖNÜLLÜ ÇALIŞMALAR -->
+                        <div style="display: flex; flex-direction: column; gap: 22px;">
+                            <!-- KUTU 3: DENEYİMLERİM -->
+                            <div class="kart">
+                                <h2><i class="fas fa-briefcase"></i> Deneyimlerim (İş / Staj)</h2>
+                                <div id="deneyimDuzenleListesi"></div>
+                                <button type="button" id="deneyimEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Deneyim Ekle
+                                </button>
+                            </div>
+
+                            <!-- KUTU 4: GÖNÜLLÜ ÇALIŞMALAR -->
+                            <div class="kart">
+                                <h2><i class="fas fa-hands-helping"></i> Gönüllü Çalışmalar</h2>
+                                <div id="gonulluDuzenleListesi"></div>
+                                <button type="button" id="gonulluEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Gönüllü Çalışma Ekle
+                                </button>
+                            </div>
+                        </div>
+
                     </div>
 
-                    <h3 class="alt-baslik"><i class="fas fa-chart-bar"></i> Teknik Yetenekler ve Yüzdeleri</h3>
-                    <div id="yetenekDuzenleListesi"></div>
-                    <button type="button" id="yetenekEkleBtn" class="btn btn-ikincil" style="margin-bottom: 16px;">
-                        <i class="fas fa-plus"></i> Yeni Yetenek Ekle
+                    <button type="submit" class="btn btn-birincil" style="padding: 14px; font-size: 16px;">
+                        <i class="fas fa-save"></i> Tüm Hakkımda, Yetenek, Deneyim ve Gönüllü Bilgilerini Kaydet
                     </button>
-
-                    <h3 class="alt-baslik"><i class="fas fa-hands-helping"></i> Gönüllü Çalışmalar</h3>
-                    <div id="gonulluDuzenleListesi"></div>
-                    <button type="button" id="gonulluEkleBtn" class="btn btn-ikincil" style="margin-bottom: 20px;">
-                        <i class="fas fa-plus"></i> Yeni Gönüllü Çalışma Ekle
-                    </button>
-
-                    <button type="submit" class="btn btn-birincil"><i class="fas fa-save"></i> Hakkımda & Yetenekleri Kaydet</button>
                 </form>
             </section>
 
@@ -928,6 +961,15 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             { ad: "Donanım ve Teknik Destek", yuzde: 90 }
         ];
 
+        const varsayilanDeneyimler = [
+            {
+                pozisyon: "BT Envanter Yönetimi Stajyeri",
+                kurum: "LC Waikiki · Stajyer (İstanbul · Ofiste)",
+                tarih: "Eyl 2025 – Haz 2026",
+                aciklama: "Kurumsal BT envanter yönetimi, donanım lojistiği ve mağaza sistem operasyonlarına teknik destek."
+            }
+        ];
+
         const varsayilanGonullu = [
             {
                 rol: "Mobile App Beta Tester",
@@ -949,6 +991,22 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             kapsayici.appendChild(div);
         }
 
+        function deneyimSatiriEkle(d = { pozisyon: "", kurum: "", tarih: "", aciklama: "" }) {
+            const kapsayici = document.getElementById("deneyimDuzenleListesi");
+            const div = document.createElement("div");
+            div.className = "gonullu-kart";
+            div.innerHTML = `
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" class="deneyim-pozisyon" placeholder="Pozisyon / Unvan (Örn: BT Stajyeri)" value="${d.pozisyon}" required>
+                    <button type="button" class="btn btn-tehlike" onclick="this.parentElement.parentElement.remove()" title="Sil"><i class="fas fa-trash"></i></button>
+                </div>
+                <input type="text" class="deneyim-kurum" placeholder="Şirket / Kurum ve Çalışma Türü" value="${d.kurum}" required>
+                <input type="text" class="deneyim-tarih" placeholder="Tarih (Örn: Eyl 2025 – Haz 2026)" value="${d.tarih}" required>
+                <textarea class="deneyim-aciklama" rows="2" placeholder="Görev tanımı / Açıklama (isteğe bağlı)">${d.aciklama || ""}</textarea>
+            `;
+            kapsayici.appendChild(div);
+        }
+
         function gonulluSatiriEkle(g = { rol: "", kurum: "", tarih: "", aciklama: "" }) {
             const kapsayici = document.getElementById("gonulluDuzenleListesi");
             const div = document.createElement("div");
@@ -966,11 +1024,13 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         }
 
         document.getElementById("yetenekEkleBtn").addEventListener("click", () => yetenekSatiriEkle("", 50));
+        document.getElementById("deneyimEkleBtn").addEventListener("click", () => deneyimSatiriEkle());
         document.getElementById("gonulluEkleBtn").addEventListener("click", () => gonulluSatiriEkle());
 
         async function hakkimdaYukle() {
             const docSnap = await getDoc(doc(db, "ayarlar", "hakkimda"));
             document.getElementById("yetenekDuzenleListesi").innerHTML = "";
+            document.getElementById("deneyimDuzenleListesi").innerHTML = "";
             document.getElementById("gonulluDuzenleListesi").innerHTML = "";
 
             if (docSnap.exists()) {
@@ -979,10 +1039,14 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 const yListe = (h.yetenekler && h.yetenekler.length > 0) ? h.yetenekler : varsayilanYetenekler;
                 yListe.forEach(y => yetenekSatiriEkle(y.ad, y.yuzde));
 
+                const dListe = (h.deneyimler && h.deneyimler.length > 0) ? h.deneyimler : varsayilanDeneyimler;
+                dListe.forEach(d => deneyimSatiriEkle(d));
+
                 const gListe = (h.gonullu && h.gonullu.length > 0) ? h.gonullu : varsayilanGonullu;
                 gListe.forEach(g => gonulluSatiriEkle(g));
             } else {
                 varsayilanYetenekler.forEach(y => yetenekSatiriEkle(y.ad, y.yuzde));
+                varsayilanDeneyimler.forEach(d => deneyimSatiriEkle(d));
                 varsayilanGonullu.forEach(g => gonulluSatiriEkle(g));
             }
         }
@@ -994,6 +1058,15 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 const ad = satir.querySelector(".yetenek-ad").value.trim();
                 const yuzde = Number(satir.querySelector(".yetenek-yuzde").value);
                 if (ad) yetenekler.push({ ad, yuzde });
+            });
+
+            const deneyimler = [];
+            document.querySelectorAll("#deneyimDuzenleListesi .gonullu-kart").forEach(kart => {
+                const pozisyon = kart.querySelector(".deneyim-pozisyon").value.trim();
+                const kurum = kart.querySelector(".deneyim-kurum").value.trim();
+                const tarih = kart.querySelector(".deneyim-tarih").value.trim();
+                const aciklama = kart.querySelector(".deneyim-aciklama").value.trim();
+                if (pozisyon) deneyimler.push({ pozisyon, kurum, tarih, aciklama });
             });
 
             const gonullu = [];
@@ -1008,9 +1081,10 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             await setDoc(doc(db, "ayarlar", "hakkimda"), {
                 yazi: document.getElementById("hakkimdaYaziInput").value,
                 yetenekler,
+                deneyimler,
                 gonullu
             });
-            bildirimGoster("Hakkımda, yetenekler ve gönüllü çalışmalar güncellendi!");
+            bildirimGoster("Hakkımda, yetenekler, deneyimler ve gönüllü çalışmalar güncellendi!");
         });
 
         // --- SEKME 4: GELEN MESAJLAR ---
