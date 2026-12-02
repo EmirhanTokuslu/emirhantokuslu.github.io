@@ -3,297 +3,435 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Özgeçmiş | Emirhan Tokuşlu</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <title>Yönetim Paneli | Emirhan Tokuşlu</title>
+    <link rel="icon" type="image/jpeg" href="../../../images/logom.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
-    <meta name="description" content="Emirhan Tokuşlu özgeçmiş (CV) sayfası — Türkçe ve İngilizce görünüm ile PDF indirme.">
-    <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/cv.html">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
-
     <style>
-        .cv-sayfa {
-            max-width: 920px;
-            margin: 28px auto 44px;
-            padding: 0 16px;
-            width: 100%;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        ::selection { background: #3b8cff; color: white; }
+
+        body {
+            background-image: url("../../../images/main_bg.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            font-family: "Trebuchet MS", Verdana, sans-serif;
+            background-color: #071a3a;
+            color: #0d1f3c;
+            overflow-x: hidden;
         }
 
-        .cv-aksiyon-cubugu {
-            background: #dde8f6;
-            border: 2px solid #3b8cff;
-            border-radius: 12px;
-            padding: 14px 18px;
+        header {
+            min-height: 60px;
             display: flex;
             justify-content: space-between;
+            padding: 10px 24px;
+            background: #dde8f6;
             align-items: center;
+            border-bottom: 2.5px solid #3b8cff;
             gap: 12px;
             flex-wrap: wrap;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
         }
 
-        .cv-aksiyon-grup {
+        .panel-baslik {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0d1f3c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .durum-nokta {
+            width: 11px;
+            height: 11px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            flex-shrink: 0;
+        }
+
+        .ust-butonlar {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
             align-items: center;
         }
 
-        .cv-btn-aksiyon {
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 28px 16px;
+            width: 100%;
+        }
+
+        .kart {
+            background: #dde8f6;
+            border-radius: 12px;
+            border: 2px solid #3b8cff;
+            padding: 26px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            width: 100%;
+        }
+
+        .giris-karti {
+            width: 100%;
+            max-width: 430px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .yonetim-alani {
+            width: 100%;
+            max-width: 1150px;
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sekmeler {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .sekme-btn {
+            background: #dde8f6;
+            color: #0d1f3c;
+            border: 2px solid #3b8cff;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 14.5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .sekme-btn:hover, .sekme-btn.aktif {
             background: #1f5fd1;
             color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 9px 15px;
-            font-family: inherit;
-            font-size: 13.5px;
-            font-weight: bold;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            text-decoration: none;
-            transition: background 0.2s, transform 0.2s;
+            transform: translateY(-2px);
         }
 
-        .cv-btn-aksiyon:hover:not(:disabled) {
-            background: #1447a6;
-            transform: translateY(-1px);
+        .iki-sutun {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 22px;
+            align-items: start;
         }
 
-        .cv-btn-aksiyon:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-
-        .cv-btn-ikincil {
-            background: #ffffff;
+        h2 {
+            font-size: 19px;
             color: #0d1f3c;
-            border: 2px solid #3b8cff;
-            border-radius: 8px;
-            padding: 8px 14px;
-            font-family: inherit;
-            font-size: 13.5px;
-            font-weight: bold;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            transition: all 0.2s;
-        }
-
-        .cv-btn-ikincil:hover {
-            background: #eef5ff;
-            transform: translateY(-1px);
-        }
-
-        .cv-kagit {
-            background: #ffffff;
-            border: 2px solid #3b8cff;
-            border-radius: 12px;
-            padding: 32px 30px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
-            color: #0d1f3c;
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .cv-ust-bolum {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 18px;
-            padding-bottom: 18px;
-            border-bottom: 2px solid #dbeafe;
-            flex-wrap: wrap;
-        }
-
-        .cv-ust-bolum h1 {
-            font-size: 28px;
-            color: #0d1f3c;
-            margin-bottom: 4px;
-        }
-
-        .cv-unvan {
-            font-size: 15px;
-            font-weight: bold;
-            color: #1f5fd1;
-            margin-bottom: 8px;
-        }
-
-        .cv-iletisim-satiri {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-size: 13px;
-            color: #334155;
-        }
-
-        .cv-iletisim-satiri a {
-            color: #0d1f3c;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .cv-iletisim-satiri a:hover {
-            color: #1f5fd1;
-            text-decoration: underline;
-        }
-
-        .cv-bolum h2 {
-            font-size: 17px;
-            color: #1f5fd1;
-            margin-bottom: 12px;
-            padding-bottom: 6px;
-            border-bottom: 1.5px solid #e2e8f0;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #b8cfea;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .cv-ozet {
-            font-size: 14px;
-            line-height: 1.65;
-            color: #1e293b;
-            white-space: pre-line;
+        .form-grup {
+            margin-bottom: 14px;
+            text-align: left;
         }
 
-        .cv-liste {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .cv-oge {
-            background: #f8fbff;
-            border: 1.5px solid #dbeafe;
-            border-radius: 8px;
-            padding: 12px 14px;
-        }
-
-        .cv-oge-ust {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 4px;
-        }
-
-        .cv-oge-baslik {
-            font-size: 14.5px;
+        label {
+            display: block;
             font-weight: bold;
+            font-size: 13.5px;
+            margin-bottom: 5px;
             color: #0d1f3c;
         }
 
-        .cv-oge-tarih {
-            font-size: 12.5px;
-            font-weight: bold;
-            color: #1f5fd1;
-        }
-
-        .cv-oge-alt {
-            font-size: 13px;
-            color: #475569;
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-
-        .cv-oge-aciklama {
-            font-size: 13.5px;
-            color: #1e293b;
-            line-height: 1.5;
-        }
-
-        .yetenek-izgara {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .yetenek-kutu {
-            background: #f8fbff;
-            border: 1.5px solid #dbeafe;
+        input, textarea {
+            width: 100%;
+            padding: 10px 13px;
             border-radius: 8px;
-            padding: 10px 12px;
+            border: 2px solid #9ab8de;
+            background: #ffffff;
+            color: #0d1f3c;
+            font-family: inherit;
+            font-size: 14.5px;
+            transition: border-color 0.2s;
         }
 
-        .yetenek-ust {
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1f5fd1;
+        }
+
+        .btn {
+            padding: 9px 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            font-size: 13.5px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.2s, background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+        .btn-birincil { background: #1f5fd1; color: white; width: 100%; padding: 11px 18px; font-size: 14px; }
+        .btn-birincil:hover { background: #1649a8; }
+        .btn-ikincil { background: #ffffff; color: #0d1f3c; border: 2px solid #3b8cff; padding: 7px 12px; font-size: 13px; }
+        .btn-tehlike { background: #dc2626; color: white; padding: 7px 12px; font-size: 13px; }
+        .btn-duzenle { background: #0284c7; color: white; padding: 7px 12px; font-size: 13px; }
+        .btn-aktar { background: #059669; color: white; margin-bottom: 14px; width: 100%; }
+
+        .sertifika-listesi, .mesaj-listesi {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 560px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .sertifika-satir {
+            background: #ffffff;
+            border: 1.5px solid #b8cfea;
+            border-radius: 10px;
+            padding: 12px 14px;
             display: flex;
             justify-content: space-between;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 6px;
+            align-items: center;
+            gap: 10px;
         }
 
-        .bar-dis {
-            width: 100%;
-            height: 8px;
-            background: #e2e8f0;
-            border-radius: 999px;
-            overflow: hidden;
+        .sertifika-bilgi h3 {
+            font-size: 15px;
+            color: #0d1f3c;
+            margin-bottom: 4px;
         }
 
-        .bar-ic {
-            height: 100%;
-            background: #1f5fd1;
-            border-radius: 999px;
+        .sertifika-bilgi p {
+            font-size: 12.5px;
+            color: #475569;
+            word-break: break-word;
         }
 
-        .sertifika-cv-liste {
+        .satir-islemler {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .profil-izgara {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px 14px;
-            list-style: none;
+            gap: 14px;
         }
 
-        .sertifika-cv-liste li {
-            font-size: 13px;
-            line-height: 1.45;
-            padding: 7px 10px;
-            background: #f8fbff;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
+        .tam-genislik { grid-column: 1 / -1; }
+
+        .dinamik-satir {
+            display: grid;
+            grid-template-columns: 1fr 90px 42px;
+            gap: 8px;
+            align-items: center;
+            background: #ffffff;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #b8cfea;
+            margin-bottom: 8px;
+        }
+        .gonullu-kart {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1.5px solid #b8cfea;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .sertifika-cv-liste span {
-            display: block;
+        .mesaj-kart {
+            background: #ffffff;
+            border: 1.5px solid #b8cfea;
+            border-left: 5px solid #3b8cff;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .mesaj-kart.okunmamis {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+        .mesaj-ust {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .mesaj-gonderen {
+            font-weight: bold;
+            font-size: 15px;
+            color: #0d1f3c;
+        }
+        .mesaj-tarih {
             font-size: 12px;
-            color: #475569;
+            color: #64748b;
+        }
+        .mesaj-konu-rozet {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .mesaj-icerik {
+            font-size: 14px;
+            color: #1e293b;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            margin-bottom: 10px;
         }
 
-        @media (max-width: 680px) {
-            .cv-kagit {
-                padding: 20px 16px;
+        .bildirim {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-weight: bold;
+            display: none;
+            text-align: center;
+            font-size: 14px;
+        }
+        .bildirim.basari { background: #d1fae5; color: #065f46; border: 1.5px solid #10b981; }
+        .bildirim.hata { background: #fee2e2; color: #991b1b; border: 1.5px solid #ef4444; }
+
+        .modal-arka {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 13, 28, 0.78);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .modal-arka.acik { display: flex; }
+        .modal-kutu {
+            background: #dde8f6;
+            border: 2px solid #3b8cff;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .modal-kutu p {
+            margin: 14px 0 20px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+        .modal-butonlar {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        footer {
+            min-height: 55px;
+            background: #dde8f6;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top: 2.5px solid #3b8cff;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .sekmeler {
+                grid-template-columns: repeat(2, 1fr);
             }
-            .yetenek-izgara,
-            .sertifika-cv-liste {
+            .iki-sutun, .profil-izgara {
                 grid-template-columns: 1fr;
             }
         }
 
-        @media print {
-            header,
-            footer,
-            .cv-aksiyon-cubugu {
-                display: none !important;
-            }
+        @media (max-width: 600px) {
             body {
-                background: #ffffff !important;
+                background-attachment: scroll;
             }
-            .cv-sayfa {
-                margin: 0 !important;
-                padding: 0 !important;
-                max-width: 100% !important;
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 14px;
+                gap: 10px;
             }
-            .cv-kagit {
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
+            .panel-baslik {
+                font-size: 14px;
+                justify-content: center;
+                text-align: center;
+            }
+            .ust-butonlar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                width: 100%;
+            }
+            .ust-butonlar .btn {
+                width: 100%;
+                padding: 9px 10px;
+                font-size: 12.5px;
+            }
+            #cikisBtn {
+                grid-column: 1 / -1;
+            }
+            main {
+                padding: 18px 12px;
+            }
+            .kart {
+                padding: 20px 16px;
+            }
+            .sekmeler {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .sekme-btn {
+                padding: 11px 8px;
+                font-size: 13px;
+                flex-direction: column;
+                gap: 5px;
+            }
+            .sertifika-satir {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .satir-islemler {
+                width: 100%;
+                justify-content: flex-end;
             }
         }
     </style>
@@ -301,434 +439,808 @@
 <body>
 
     <header>
-        <nav>
-            <a href="../../index.html">Ana Sayfa</a>
-            <a href="hakkimda.html">Hakkımda</a>
-            <a href="sertifika.html">Sertifikalarım</a>
-            <a href="iletisim.html">İletişim</a>
-        </nav>
+        <div class="panel-baslik">
+            <span class="durum-nokta"></span>
+            <span>EMIRHANTOKUSLU.TECH // YÖNETİM PANELİ</span>
+        </div>
+        <div class="ust-butonlar">
+            <a href="/pages/html/cv.html" target="_blank" class="btn btn-ikincil"><i class="fas fa-file-pdf"></i> CV Önizle / İndir</a>
+            <a href="/index.html" id="siteyeDonLink" class="btn btn-ikincil"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
+            <button id="cikisBtn" class="btn btn-tehlike" style="display:none;"><i class="fas fa-sign-out-alt"></i> Oturumu Kapat</button>
+        </div>
     </header>
 
-    <main class="cv-sayfa">
-        <div class="cv-aksiyon-cubugu">
-            <div class="cv-aksiyon-grup">
-                <a href="../../index.html" class="cv-btn-ikincil">
-                    <i class="fas fa-arrow-left"></i> <span id="geriDonMetin">Ana Sayfa</span>
-                </a>
-                <button type="button" id="dilDegistirBtn" class="cv-btn-ikincil">
-                    <i class="fas fa-language"></i> <span id="dilButonMetin">English (EN)</span>
-                </button>
+    <main>
+        <section id="cokluSekmeUyarisi" class="kart giris-karti" style="display:none; border-color: #dc2626;">
+            <h2 style="color: #dc2626; border-bottom-color: #fecaca; justify-content: center;"><i class="fas fa-exclamation-triangle"></i> Aktif Oturum Algılandı</h2>
+            <p style="margin-bottom: 20px; font-size: 15px; color: #1e293b; line-height: 1.5;">
+                Yönetim paneli şu anda bu tarayıcıda <strong>başka bir sekmede</strong> açık ve aktif olarak kullanılıyor. Veri çakışmasını önlemek için ikinci sekme engellendi.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="/index.html" class="btn btn-birincil"><i class="fas fa-home"></i> Ana Sayfaya Dön</a>
+                <button id="oturumuDevralBtn" class="btn btn-ikincil"><i class="fas fa-exchange-alt"></i> Diğer Sekmeyi Kapat ve Buradan Devam Et</button>
+            </div>
+        </section>
+
+        <section id="girisEkrani" class="kart giris-karti" style="display:block;">
+            <h2 style="justify-content: center;"><i class="fas fa-shield-alt"></i> Yönetici Girişi</h2>
+            <p style="margin-bottom: 20px; font-size: 14px; color: #334155;">Devam etmek için yönetici kimlik bilgilerinizi doğrulayın.</p>
+            <div id="girisHata" class="bildirim hata"></div>
+            <form id="girisFormu">
+                <div class="form-grup">
+                    <label>E-Posta Adresi</label>
+                    <input type="email" id="emailInput" placeholder="ornek@emirhantokuslu.tech" required>
+                </div>
+                <div class="form-grup">
+                    <label>Şifre</label>
+                    <input type="password" id="sifreInput" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-birincil"><i class="fas fa-sign-in-alt"></i> Sisteme Giriş Yap</button>
+            </form>
+        </section>
+
+        <div id="yonetimAlani" class="yonetim-alani">
+            <div id="genelBildirim" class="bildirim"></div>
+
+            <div class="sekmeler">
+                <button class="sekme-btn aktif" data-sekme="sertifikalarSekmesi"><i class="fas fa-certificate"></i> <span>Sertifikalar (<span id="sertifikaSayisi">0</span>)</span></button>
+                <button class="sekme-btn" data-sekme="profilSekmesi"><i class="fas fa-user-edit"></i> <span>Profil & İletişim</span></button>
+                <button class="sekme-btn" data-sekme="hakkimdaSekmesi"><i class="fas fa-code"></i> <span>Hakkımda & Yetenekler</span></button>
+                <button class="sekme-btn" data-sekme="mesajlarSekmesi"><i class="fas fa-envelope"></i> <span>Gelen Mesajlar (<span id="mesajSayisi">0</span>)</span></button>
             </div>
 
-            <div class="cv-aksiyon-grup">
-                <button type="button" id="pdfIndirBtn" class="cv-btn-aksiyon">
-                    <i class="fas fa-file-pdf"></i> <span id="pdfButonMetin">PDF İndir</span>
-                </button>
-            </div>
-        </div>
+            <section id="sertifikalarSekmesi" class="iki-sutun">
+                <div class="kart">
+                    <h2 id="formBaslik"><i class="fas fa-plus-circle"></i> Yeni Sertifika Ekle</h2>
+                    <form id="sertifikaFormu">
+                        <input type="hidden" id="duzenleId">
+                        <div class="form-grup">
+                            <label>Sertifika Adı *</label>
+                            <input type="text" id="sertifikaAdi" placeholder="Örn: Siber Güvenliğe Giriş" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>Veren Kurum ve Tarih *</label>
+                            <input type="text" id="verenKurum" placeholder="Örn: BTK Akademi · Kas 2026" required>
+                        </div>
+                        <div class="form-grup">
+                            <label>Görsel Yolu veya URL *</label>
+                            <input type="text" id="gorselYolu" value="images/sertifikalar/" required>
+                            <small style="color:#475569; font-size:12px;">Klasördeki dosya adını veya tam linki yazın.</small>
+                        </div>
+                        <button type="submit" id="kaydetBtn" class="btn btn-birincil"><i class="fas fa-save"></i> Sertifikayı Kaydet</button>
+                        <button type="button" id="iptalBtn" class="btn btn-ikincil" style="width:100%; margin-top:8px; display:none;">Düzenlemeyi İptal Et</button>
+                    </form>
+                </div>
 
-        <article id="cvDokuman" class="cv-kagit">
-            <section class="cv-ust-bolum">
-                <div>
-                    <h1 id="cvAd">Emirhan Tokuşlu</h1>
-                    <p id="cvUnvan" class="cv-unvan">Bilgisayar Programcılığı Öğrencisi · Web &amp; Yazılım Geliştirme</p>
-                    <div class="cv-iletisim-satiri">
-                        <a id="cvMailLink" href="mailto:info@emirhantokuslu.tech"><i class="fas fa-envelope"></i> <span id="cvMailText">info@emirhantokuslu.tech</span></a>
-                        <a href="https://emirhantokuslu.tech" target="_blank"><i class="fas fa-globe"></i> emirhantokuslu.tech</a>
-                        <a id="cvGithubLink" href="https://github.com/EmirhanTokuslu" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                        <a id="cvLinkedinLink" href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <div class="kart">
+                    <h2><i class="fas fa-list"></i> Kayıtlı Sertifikalar</h2>
+                    <button id="topluAktarBtn" class="btn btn-aktar" style="display:none;">
+                        <i class="fas fa-magic"></i> Mevcut 18 Sertifikamı Tek Tıkla Veritabanına Aktar
+                    </button>
+                    <div class="form-grup">
+                        <input type="text" id="aramaInput" placeholder="Sertifika veya kurum ara...">
+                    </div>
+                    <div id="sertifikaListesi" class="sertifika-listesi">
+                        <p>Yükleniyor...</p>
                     </div>
                 </div>
             </section>
 
-            <section class="cv-bolum">
-                <h2><i class="fas fa-user"></i> <span id="baslikOzet">Özet</span></h2>
-                <p id="cvOzet" class="cv-ozet">Bilişim teknolojilerine olan tutkumu, lise bilişim eğitimiyle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi staj tecrübemle sahaya taşıdım. Kurumsal süreçlerde donanım lojistiği ve operasyonel destek alanlarında edindiğim pratik deneyimin ardından, eğitimime Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı programında devam ediyorum. Yazılım geliştirme ve web teknolojileri alanlarında üretken, öğrenmeye açık ve pratik çözümler geliştirmeye odaklanıyorum.</p>
+            <section id="profilSekmesi" class="kart" style="display:none;">
+                <h2><i class="fas fa-id-card"></i> Profil & Kimlik Bilgilerini Güncelle</h2>
+                <form id="profilFormu" class="profil-izgara">
+                    <div class="form-grup">
+                        <label>Ad Soyad</label>
+                        <input type="text" id="profilAd" value="Emirhan Tokuşlu" required>
+                    </div>
+                    <div class="form-grup">
+                        <label>Slogan</label>
+                        <input type="text" id="profilSlogan" value="Öğrenen, Üreten, Keşfeden" required>
+                    </div>
+                    <div class="form-grup tam-genislik">
+                        <label>Ana Sayfa Biyografi Metni</label>
+                        <textarea id="profilBiyo" rows="4" required>Kod yazarak öğrenmeye, araştırmaya ve dijital dünyada yeni şeyler üretmeye devam ediyorum. Hakkımda, sertifikalarım ve iletişim sekmeleri üzerinden benimle ilgili her türlü detaya ulaşabilirsin.</textarea>
+                    </div>
+                    <div class="form-grup">
+                        <label>GitHub URL</label>
+                        <input type="url" id="profilGithub" value="https://github.com/EmirhanTokuslu">
+                    </div>
+                    <div class="form-grup">
+                        <label>LinkedIn URL</label>
+                        <input type="url" id="profilLinkedin" value="https://www.linkedin.com/in/emirhantokuslu/">
+                    </div>
+                    <div class="form-grup">
+                        <label>YouTube URL</label>
+                        <input type="url" id="profilYoutube" value="https://www.youtube.com/@EmirTekno">
+                    </div>
+                    <div class="form-grup">
+                        <label>Instagram URL</label>
+                        <input type="url" id="profilInstagram" value="https://www.instagram.com/emirhann1881">
+                    </div>
+                    <div class="form-grup">
+                        <label>X (Twitter) URL</label>
+                        <input type="url" id="profilTwitter" value="https://x.com/emirhann1881">
+                    </div>
+                    <div class="form-grup">
+                        <label>İletişim E-Posta</label>
+                        <input type="email" id="profilEmail" value="info@emirhantokuslu.tech">
+                    </div>
+                    <div class="tam-genislik">
+                        <button type="submit" class="btn btn-birincil"><i class="fas fa-check-circle"></i> Profil Bilgilerini Güncelle</button>
+                    </div>
+                </form>
             </section>
 
-            <section class="cv-bolum">
-                <h2><i class="fas fa-graduation-cap"></i> <span id="baslikEgitim">Eğitim</span></h2>
-                <div id="cvEgitimListe" class="cv-liste"></div>
+            <section id="hakkimdaSekmesi" style="display:none;">
+                <form id="hakkimdaFormu">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; align-items: start; margin-bottom: 20px;">
+                        <div style="display: flex; flex-direction: column; gap: 22px;">
+                            <div class="kart">
+                                <h2><i class="fas fa-user-alt"></i> Hakkımda Yazısı</h2>
+                                <div class="form-grup" style="margin-bottom: 0;">
+                                    <label>Biyografi Metni (Hakkımda sayfasında ve CV'de görünür)</label>
+                                    <textarea id="hakkimdaYaziInput" rows="8" required>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.
+
+Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</textarea>
+                                </div>
+                            </div>
+
+                            <div class="kart">
+                                <h2><i class="fas fa-chart-bar"></i> Teknik Yetenekler ve Yüzdeleri</h2>
+                                <div id="yetenekDuzenleListesi"></div>
+                                <button type="button" id="yetenekEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Yetenek Ekle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 22px;">
+                            <div class="kart">
+                                <h2><i class="fas fa-briefcase"></i> Deneyimlerim (İş / Staj)</h2>
+                                <div id="deneyimDuzenleListesi"></div>
+                                <button type="button" id="deneyimEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Deneyim Ekle
+                                </button>
+                            </div>
+
+                            <div class="kart">
+                                <h2><i class="fas fa-hands-helping"></i> Gönüllü Çalışmalar</h2>
+                                <div id="gonulluDuzenleListesi"></div>
+                                <button type="button" id="gonulluEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Gönüllü Çalışma Ekle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-birincil" style="padding: 14px; font-size: 16px;">
+                        <i class="fas fa-save"></i> Tüm Hakkımda, Yetenek, Deneyim ve Gönüllü Bilgilerini Kaydet
+                    </button>
+                </form>
             </section>
 
-            <section class="cv-bolum">
-                <h2><i class="fas fa-briefcase"></i> <span id="baslikDeneyim">Deneyim</span></h2>
-                <div id="cvDeneyimListe" class="cv-liste"></div>
+            <section id="mesajlarSekmesi" class="kart" style="display:none;">
+                <h2><i class="fas fa-inbox"></i> İletişim Formundan Gelen Mesajlar</h2>
+                <div id="gelenMesajListesi" class="mesaj-listesi">
+                    <p>Mesajlar yükleniyor...</p>
+                </div>
             </section>
-
-            <section class="cv-bolum">
-                <h2><i class="fas fa-hands-helping"></i> <span id="baslikGonullu">Gönüllü Çalışmalar</span></h2>
-                <div id="cvGonulluListe" class="cv-liste"></div>
-            </section>
-
-            <section class="cv-bolum">
-                <h2><i class="fas fa-code"></i> <span id="baslikYetenek">Yetenekler</span></h2>
-                <div id="cvYetenekListe" class="yetenek-izgara"></div>
-            </section>
-
-            <section class="cv-bolum">
-                <h2><i class="fas fa-certificate"></i> <span id="baslikSertifika">Sertifikalar</span> (<span id="cvSertifikaAdet">18</span>)</h2>
-                <ul id="cvSertifikaListe" class="sertifika-cv-liste"></ul>
-            </section>
-        </article>
+        </div>
     </main>
 
-    <footer id="iletisim" class="site-footer">
-        <div class="footer-ic">
-            <div class="footer-sol"></div>
-            <div class="footer-orta">
-                <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
-            </div>
-            <div class="footer-sag">
-                <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
-                    <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
-                </a>
-                <ul class="footer-sosyal" id="footerSosyalListe">
-                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
-                    <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
-                </ul>
+    <div id="silmeModal" class="modal-arka">
+        <div class="modal-kutu">
+            <h3 id="silModalBaslik">Kaydı Sil</h3>
+            <p id="silModalMetin">Bu kaydı silmek istediğine emin misin?</p>
+            <div class="modal-butonlar">
+                <button type="button" id="silVazgecBtn" class="btn btn-ikincil">Vazgeç</button>
+                <button type="button" id="silOnaylaBtn" class="btn btn-tehlike">Evet, Sil</button>
             </div>
         </div>
+    </div>
+
+    <footer>
+        <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU — Admin CMS</span>
     </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, getDocs, doc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        const app = initializeApp({
+        const firebaseConfig = {
             apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
             authDomain: "emirhantokuslu-site.firebaseapp.com",
             projectId: "emirhantokuslu-site",
             storageBucket: "emirhantokuslu-site.firebasestorage.app",
             messagingSenderId: "299389885388",
             appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
-        });
+        };
+
+        const girisEkrani = document.getElementById("girisEkrani");
+        const yonetimAlani = document.getElementById("yonetimAlani");
+        const cikisBtn = document.getElementById("cikisBtn");
+        const cokluSekmeUyarisi = document.getElementById("cokluSekmeUyarisi");
+        const oturumuDevralBtn = document.getElementById("oturumuDevralBtn");
+        let tumSertifikalar = [];
+        let sekmeKilitliMi = false;
+        let silinecekHedef = null;
+        let kaydedilmemisDegisiklikVar = false;
+
+        const sekmeId = Date.now() + "-" + Math.random().toString(36).slice(2);
+        let kanal = null;
+        try {
+            if ("BroadcastChannel" in window) {
+                kanal = new BroadcastChannel("emirhan_admin_tek_sekme");
+            }
+        } catch (_) {}
+        let kalpAtisi;
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
 
-        const statikSertifikalar = [
-            { ad: "Web Development Fundamentals", kurum: "IBM · Eki 2026" },
-            { ad: "GitHub'a Giriş", kurum: "Microsoft · Eki 2026" },
-            { ad: "İlk C# kodunuzu yazma", kurum: "Microsoft · Eki 2026" },
-            { ad: "Visual Studio Code kullanarak web geliştirmeyi kullanmaya başlama", kurum: "Microsoft · Eki 2026" },
-            { ad: "İlk HTML web sayfanızı oluşturma", kurum: "Microsoft · Eki 2026" },
-            { ad: "Web sayfasında CSS stillerini kullanma", kurum: "Microsoft · Eki 2026" },
-            { ad: "Claude Academy: Claude 101", kurum: "Claude AI · Eki 2026" },
-            { ad: "Anthropic Claude", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "İkna Becerileri", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "Etkili İletişim Stratejileri", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "İletişim ve Ağ Yönetimi", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "Kariyer Hedefi Belirleme", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "Microsoft 365 Copilot ve Office Uygulamaları", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "LinkedIn'de Etkili Profil Oluşturma", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "Bilgi Teknolojilerine Giriş", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "Microsoft Word Temelleri", kurum: "BTK Akademi · Eki 2026" },
-            { ad: "Kuran'ı Kerim Tecvidli Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Ağu 2022" },
-            { ad: "Kuran'ı Kerim (ElifBa) Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Tem 2022" }
-        ];
+        setPersistence(auth, inMemoryPersistence).catch(() => {});
 
-        const varsayilanEgitim = {
-            tr: [
-                {
-                    baslik: "Bilgisayar Programcılığı (Ön Lisans)",
-                    kurum: "Burdur Mehmet Akif Ersoy Üniversitesi · Ağlasun Meslek Yüksekokulu",
-                    tarih: "2026 – Devam Ediyor",
-                    aciklama: "Yazılım geliştirme, algoritma tasarımı, veri yapıları ve web tabanlı uygulama geliştirme."
-                },
-                {
-                    baslik: "Bilişim Teknolojileri Alanı",
-                    kurum: "Dündar Uçar Mesleki ve Teknik Anadolu Lisesi",
-                    tarih: "2022 – 2026",
-                    aciklama: "Temel yazılım geliştirme, ağ yapıları, sistem kurulumu ve donanım süreçleri."
-                }
-            ],
-            en: [
-                {
-                    baslik: "Associate Degree in Computer Programming",
-                    kurum: "Burdur Mehmet Akif Ersoy University · Ağlasun Vocational School",
-                    tarih: "2026 – Present",
-                    aciklama: "Software development, algorithm design, data structures, and web-based applications."
-                },
-                {
-                    baslik: "Information Technologies Track",
-                    kurum: "Dündar Uçar Vocational and Technical Anatolian High School",
-                    tarih: "2022 – 2026",
-                    aciklama: "Foundational programming, networking basics, system setup, and hardware operations."
-                }
-            ]
-        };
+        function degisiklikIsaretle() {
+            kaydedilmemisDegisiklikVar = true;
+        }
 
-        const varsayilanDeneyim = {
-            tr: [
-                {
-                    pozisyon: "BT Envanter Yönetimi Stajyeri",
-                    kurum: "LC Waikiki · Stajyer (İstanbul)",
-                    tarih: "Eyl 2025 – Haz 2026",
-                    aciklama: "Kurumsal BT envanter yönetimi, donanım sevkiyat/paketleme süreçleri ve mağaza cihaz operasyonlarına destek."
-                }
-            ],
-            en: [
-                {
-                    pozisyon: "IT Inventory Management Intern",
-                    kurum: "LC Waikiki · Intern (Istanbul)",
-                    tarih: "Sep 2025 – Jun 2026",
-                    aciklama: "Corporate IT inventory management, hardware packaging/shipping workflows, and store device support."
-                }
-            ]
-        };
+        function degisiklikTemizle() {
+            kaydedilmemisDegisiklikVar = false;
+        }
 
-        const varsayilanGonullu = {
-            tr: [
-                {
-                    rol: "Mobile App Beta Tester",
-                    kurum: "GoDork",
-                    tarih: "Oca 2026",
-                    aciklama: "Uygulama test süreçlerinde hata geri bildirimi ve kullanıcı deneyimi iyileştirmelerine katkı."
-                }
-            ],
-            en: [
-                {
-                    rol: "Mobile App Beta Tester",
-                    kurum: "GoDork",
-                    tarih: "Jan 2026",
-                    aciklama: "Identified pre-release issues and contributed feedback for stability and usability."
-                }
-            ]
-        };
+        document.getElementById("profilFormu").addEventListener("input", degisiklikIsaretle);
+        document.getElementById("profilFormu").addEventListener("change", degisiklikIsaretle);
+        document.getElementById("hakkimdaFormu").addEventListener("input", degisiklikIsaretle);
+        document.getElementById("hakkimdaFormu").addEventListener("change", degisiklikIsaretle);
 
-        const varsayilanYetenekler = [
-            { ad: "HTML & CSS", yuzde: 70 },
-            { ad: "JavaScript", yuzde: 55 },
-            { ad: "Python", yuzde: 35 },
-            { ad: "C#", yuzde: 25 },
-            { ad: "Office Uygulamaları", yuzde: 75 },
-            { ad: "Donanım & Teknik Destek", yuzde: 90 }
-        ];
-
-        const ceviriler = {
-            tr: {
-                sayfaBaslik: "CV | Emirhan Tokuşlu",
-                geriDon: "Ana Sayfa",
-                dilButon: "English (EN)",
-                pdfButon: "PDF İndir",
-                pdfHazirlaniyor: "PDF Hazırlanıyor...",
-                dosyaAdi: "Emirhan_Tokuslu_CV_TR.pdf",
-                unvan: "Bilgisayar Programcılığı Öğrencisi · Web & Yazılım Geliştirme",
-                ozetBaslik: "Özet",
-                ozetMetin: "Bilişim teknolojilerine olan tutkumu, lise bilişim eğitimiyle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi staj tecrübemle sahaya taşıdım. Kurumsal süreçlerde donanım lojistiği ve operasyonel destek alanlarında edindiğim pratik deneyimin ardından, eğitimime Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı programında devam ediyorum. Yazılım geliştirme ve web teknolojileri alanlarında üretken, öğrenmeye açık ve pratik çözümler geliştirmeye odaklanıyorum.",
-                egitimBaslik: "Eğitim",
-                deneyimBaslik: "Deneyim",
-                gonulluBaslik: "Gönüllü Çalışmalar",
-                yetenekBaslik: "Yetenekler",
-                sertifikaBaslik: "Sertifikalar"
-            },
-            en: {
-                sayfaBaslik: "CV | Emirhan Tokuşlu",
-                geriDon: "Home",
-                dilButon: "Türkçe (TR)",
-                pdfButon: "Download PDF",
-                pdfHazirlaniyor: "Generating PDF...",
-                dosyaAdi: "Emirhan_Tokuslu_CV_EN.pdf",
-                unvan: "Computer Programming Student · Web & Software Development",
-                ozetBaslik: "Summary",
-                ozetMetin: "I built my foundation in information technologies during high school and gained hands-on experience in IT inventory and hardware operations during my internship at LC Waikiki. Currently pursuing an associate degree in Computer Programming at Burdur Mehmet Akif Ersoy University, I focus on web interfaces, core software development, and continuous technical growth.",
-                egitimBaslik: "Education",
-                deneyimBaslik: "Experience",
-                gonulluBaslik: "Volunteering",
-                yetenekBaslik: "Skills",
-                sertifikaBaslik: "Certifications"
+        document.getElementById("siteyeDonLink").addEventListener("click", (e) => {
+            if (kaydedilmemisDegisiklikVar) {
+                const onay = confirm("Profil veya Hakkımda alanında kaydedilmemiş değişiklikler var. Kaydetmeden siteden ayrılmak istediğine emin misin?");
+                if (!onay) {
+                    e.preventDefault();
+                }
             }
-        };
-
-        let aktifDil = "tr";
-        let sertifikalar = [...statikSertifikalar];
-        let yetenekler = [...varsayilanYetenekler];
-        let deneyimlerTr = [...varsayilanDeneyim.tr];
-        let gonulluTr = [...varsayilanGonullu.tr];
-        let ozelOzetTr = null;
-
-        function etiketCevir(etiket) {
-            if (aktifDil === "tr") return etiket;
-            const harita = {
-                "Office Uygulamaları": "Office Applications",
-                "Office Programları": "Office Applications",
-                "Donanım & Teknik Destek": "Hardware & Technical Support",
-                "Donanım Bilgisi": "Hardware Knowledge",
-                "Robotik Kodlama": "Robotics & Coding"
-            };
-            return harita[etiket] || etiket;
-        }
-
-        function cvCiz() {
-            const t = ceviriler[aktifDil];
-            document.documentElement.lang = aktifDil;
-            document.title = t.sayfaBaslik;
-
-            document.getElementById("geriDonMetin").textContent = t.geriDon;
-            document.getElementById("dilButonMetin").textContent = t.dilButon;
-            document.getElementById("pdfButonMetin").textContent = t.pdfButon;
-            document.getElementById("cvUnvan").textContent = t.unvan;
-            document.getElementById("baslikOzet").textContent = t.ozetBaslik;
-            document.getElementById("cvOzet").textContent = (aktifDil === "tr" && ozelOzetTr) ? ozelOzetTr : t.ozetMetin;
-            document.getElementById("baslikEgitim").textContent = t.egitimBaslik;
-            document.getElementById("baslikDeneyim").textContent = t.deneyimBaslik;
-            document.getElementById("baslikGonullu").textContent = t.gonulluBaslik;
-            document.getElementById("baslikYetenek").textContent = t.yetenekBaslik;
-            document.getElementById("baslikSertifika").textContent = t.sertifikaBaslik;
-            document.getElementById("cvSertifikaAdet").textContent = sertifikalar.length;
-
-            // Eğitim
-            const egitimListe = varsayilanEgitim[aktifDil] || varsayilanEgitim.tr;
-            document.getElementById("cvEgitimListe").innerHTML = egitimListe.map(e => `
-                <div class="cv-oge">
-                    <div class="cv-oge-ust">
-                        <span class="cv-oge-baslik">${e.baslik}</span>
-                        <span class="cv-oge-tarih">${e.tarih}</span>
-                    </div>
-                    <div class="cv-oge-alt">${e.kurum}</div>
-                    <p class="cv-oge-aciklama">${e.aciklama}</p>
-                </div>
-            `).join("");
-
-            // Deneyim
-            const deneyimListe = aktifDil === "en" ? varsayilanDeneyim.en : deneyimlerTr;
-            document.getElementById("cvDeneyimListe").innerHTML = deneyimListe.map(d => `
-                <div class="cv-oge">
-                    <div class="cv-oge-ust">
-                        <span class="cv-oge-baslik">${d.pozisyon}</span>
-                        <span class="cv-oge-tarih">${d.tarih}</span>
-                    </div>
-                    <div class="cv-oge-alt">${d.kurum}</div>
-                    ${d.aciklama ? `<p class="cv-oge-aciklama">${d.aciklama}</p>` : ""}
-                </div>
-            `).join("");
-
-            // Gönüllü
-            const gonulluListe = aktifDil === "en" ? varsayilanGonullu.en : gonulluTr;
-            document.getElementById("cvGonulluListe").innerHTML = gonulluListe.map(g => `
-                <div class="cv-oge">
-                    <div class="cv-oge-ust">
-                        <span class="cv-oge-baslik">${g.rol}</span>
-                        <span class="cv-oge-tarih">${g.tarih}</span>
-                    </div>
-                    <div class="cv-oge-alt">${g.kurum}</div>
-                    ${g.aciklama ? `<p class="cv-oge-aciklama">${g.aciklama}</p>` : ""}
-                </div>
-            `).join("");
-
-            // Yetenekler
-            document.getElementById("cvYetenekListe").innerHTML = yetenekler.map(y => {
-                const oran = Math.max(0, Math.min(100, Number(y.yuzde) || 0));
-                return `
-                    <div class="yetenek-kutu">
-                        <div class="yetenek-ust">
-                            <span>${etiketCevir(y.ad)}</span>
-                            <span>%${oran}</span>
-                        </div>
-                        <div class="bar-dis"><div class="bar-ic" style="width:${oran}%"></div></div>
-                    </div>
-                `;
-            }).join("");
-
-            // Sertifikalar (Statik 18 liste anında hazır, Firestore varsa güncellenir)
-            document.getElementById("cvSertifikaListe").innerHTML = sertifikalar.map(s => `
-                <li>
-                    <strong>${s.ad}</strong>
-                    <span>${s.kurum || ""}</span>
-                </li>
-            `).join("");
-        }
-
-        // İlk açılışta gecikmesiz çiz
-        cvCiz();
-
-        document.getElementById("dilDegistirBtn").addEventListener("click", () => {
-            aktifDil = aktifDil === "tr" ? "en" : "tr";
-            cvCiz();
         });
 
-        document.getElementById("pdfIndirBtn").addEventListener("click", async () => {
-            const btn = document.getElementById("pdfIndirBtn");
-            const metinEl = document.getElementById("pdfButonMetin");
-            const t = ceviriler[aktifDil];
+        function oturumuAnindaKapat() {
+            if (auth.currentUser) {
+                signOut(auth).catch(() => {});
+            }
+        }
 
-            if (typeof window.html2pdf !== "function") {
-                window.print();
+        window.addEventListener("beforeunload", (e) => {
+            if (kaydedilmemisDegisiklikVar) {
+                e.preventDefault();
+                e.returnValue = "";
+            }
+            try {
+                if (localStorage.getItem("emirhan_admin_aktif_id") === sekmeId) {
+                    localStorage.removeItem("emirhan_admin_aktif_id");
+                    localStorage.removeItem("emirhan_admin_aktif_zaman");
+                }
+            } catch (_) {}
+            oturumuAnindaKapat();
+        });
+
+        window.addEventListener("pagehide", oturumuAnindaKapat);
+
+        const HAREKETSIZLIK_SURESI_MS = 10 * 60 * 1000;
+        let hareketsizlikSayaci = null;
+
+        function hareketsizlikSayaciniSifirla() {
+            clearTimeout(hareketsizlikSayaci);
+            if (!auth.currentUser) return;
+            hareketsizlikSayaci = setTimeout(async () => {
+                await signOut(auth);
+                const hataEl = document.getElementById("girisHata");
+                if (hataEl) {
+                    hataEl.textContent = "10 dakika işlem yapılmadığı için oturumunuz güvenlik amacıyla kapatıldı.";
+                    hataEl.style.display = "block";
+                }
+            }, HAREKETSIZLIK_SURESI_MS);
+        }
+
+        ["mousemove", "keydown", "click", "touchstart", "scroll"].forEach(olay => {
+            window.addEventListener(olay, hareketsizlikSayaciniSifirla, { passive: true });
+        });
+
+        function aktifSekmeVarMi() {
+            try {
+                const sonSinyal = Number(localStorage.getItem("emirhan_admin_aktif_zaman") || 0);
+                const aktifId = localStorage.getItem("emirhan_admin_aktif_id");
+                return Boolean(aktifId && aktifId !== sekmeId && (Date.now() - sonSinyal < 3500));
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function sekmeKilidiniBaslat() {
+            sekmeKilitliMi = false;
+            cokluSekmeUyarisi.style.display = "none";
+            try {
+                localStorage.setItem("emirhan_admin_aktif_id", sekmeId);
+                localStorage.setItem("emirhan_admin_aktif_zaman", Date.now().toString());
+            } catch (_) {}
+            try {
+                if (kanal) kanal.postMessage({ tip: "YENI_AKTIF_SEKME", id: sekmeId });
+            } catch (_) {}
+
+            clearInterval(kalpAtisi);
+            kalpAtisi = setInterval(() => {
+                if (!sekmeKilitliMi) {
+                    try {
+                        localStorage.setItem("emirhan_admin_aktif_id", sekmeId);
+                        localStorage.setItem("emirhan_admin_aktif_zaman", Date.now().toString());
+                    } catch (_) {}
+                }
+            }, 1000);
+        }
+
+        function sekmeyiEngelle() {
+            sekmeKilitliMi = true;
+            clearInterval(kalpAtisi);
+            girisEkrani.style.display = "none";
+            yonetimAlani.style.display = "none";
+            cikisBtn.style.display = "none";
+            cokluSekmeUyarisi.style.display = "block";
+        }
+
+        if (kanal) {
+            kanal.onmessage = (e) => {
+                if (e.data && e.data.tip === "YENI_AKTIF_SEKME" && e.data.id !== sekmeId) {
+                    sekmeyiEngelle();
+                }
+            };
+        }
+
+        oturumuDevralBtn.addEventListener("click", () => {
+            sekmeKilidiniBaslat();
+            location.reload();
+        });
+
+        if (aktifSekmeVarMi()) {
+            sekmeyiEngelle();
+        } else {
+            sekmeKilidiniBaslat();
+        }
+
+        function bildirimGoster(mesaj, tur = "basari") {
+            const el = document.getElementById("genelBildirim");
+            el.textContent = mesaj;
+            el.className = `bildirim ${tur}`;
+            el.style.display = "block";
+            setTimeout(() => { el.style.display = "none"; }, 3500);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (sekmeKilitliMi) return;
+            if (user) {
+                girisEkrani.style.display = "none";
+                yonetimAlani.style.display = "flex";
+                cikisBtn.style.display = "inline-flex";
+                hareketsizlikSayaciniSifirla();
+                sertifikalariYukle();
+                profiliYukle();
+                hakkimdaYukle();
+                mesajlariYukle();
+            } else {
+                clearTimeout(hareketsizlikSayaci);
+                girisEkrani.style.display = "block";
+                yonetimAlani.style.display = "none";
+                cikisBtn.style.display = "none";
+            }
+        });
+
+        document.getElementById("girisFormu").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("emailInput").value;
+            const sifre = document.getElementById("sifreInput").value;
+            try {
+                await setPersistence(auth, inMemoryPersistence);
+                await signInWithEmailAndPassword(auth, email, sifre);
+                document.getElementById("girisFormu").reset();
+            } catch (err) {
+                const hataEl = document.getElementById("girisHata");
+                hataEl.textContent = "Hatalı e-posta veya şifre!";
+                hataEl.style.display = "block";
+            }
+        });
+
+        cikisBtn.addEventListener("click", () => signOut(auth));
+
+        const sekmeHaritasi = {
+            sertifikalarSekmesi: "grid",
+            profilSekmesi: "block",
+            hakkimdaSekmesi: "block",
+            mesajlarSekmesi: "block"
+        };
+
+        document.querySelectorAll(".sekme-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".sekme-btn").forEach(b => b.classList.remove("aktif"));
+                btn.classList.add("aktif");
+                Object.keys(sekmeHaritasi).forEach(id => {
+                    document.getElementById(id).style.display = (btn.dataset.sekme === id) ? sekmeHaritasi[id] : "none";
+                });
+            });
+        });
+
+        async function sertifikalariYukle() {
+            const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
+            const snapshot = await getDocs(q);
+            tumSertifikalar = [];
+            snapshot.forEach(doc => tumSertifikalar.push({ id: doc.id, ...doc.data() }));
+
+            document.getElementById("sertifikaSayisi").textContent = tumSertifikalar.length;
+            document.getElementById("topluAktarBtn").style.display = tumSertifikalar.length === 0 ? "flex" : "none";
+            listeyiCiz(tumSertifikalar);
+        }
+
+        function listeyiCiz(liste) {
+            const listeEl = document.getElementById("sertifikaListesi");
+            if (liste.length === 0) {
+                listeEl.innerHTML = "<p>Henüz kayıtlı sertifika yok.</p>";
+                return;
+            }
+            listeEl.innerHTML = liste.map(s => `
+                <div class="sertifika-satir">
+                    <div class="sertifika-bilgi">
+                        <h3>${s.ad}</h3>
+                        <p>${s.kurum} • <small>${s.gorsel}</small></p>
+                    </div>
+                    <div class="satir-islemler">
+                        <button class="btn btn-duzenle" onclick="duzenleHazirla('${s.id}')"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-tehlike" onclick="sertifikaSil('${s.id}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        document.getElementById("aramaInput").addEventListener("input", (e) => {
+            const aranan = e.target.value.toLowerCase();
+            const filtreli = tumSertifikalar.filter(s => s.ad.toLowerCase().includes(aranan) || s.kurum.toLowerCase().includes(aranan));
+            listeyiCiz(filtreli);
+        });
+
+        document.getElementById("sertifikaFormu").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const id = document.getElementById("duzenleId").value;
+            const veri = {
+                ad: document.getElementById("sertifikaAdi").value,
+                kurum: document.getElementById("verenKurum").value,
+                gorsel: document.getElementById("gorselYolu").value,
+                sira: Date.now()
+            };
+
+            if (id) {
+                delete veri.sira;
+                await updateDoc(doc(db, "sertifikalar", id), veri);
+                bildirimGoster("Sertifika başarıyla güncellendi!");
+            } else {
+                await addDoc(collection(db, "sertifikalar"), veri);
+                bildirimGoster("Yeni sertifika eklendi!");
+            }
+            formuSifirla();
+            sertifikalariYukle();
+        });
+
+        window.duzenleHazirla = (id) => {
+            const s = tumSertifikalar.find(item => item.id === id);
+            if (!s) return;
+            document.getElementById("duzenleId").value = s.id;
+            document.getElementById("sertifikaAdi").value = s.ad;
+            document.getElementById("verenKurum").value = s.kurum;
+            document.getElementById("gorselYolu").value = s.gorsel;
+            document.getElementById("formBaslik").innerHTML = '<i class="fas fa-edit"></i> Sertifikayı Düzenle';
+            document.getElementById("kaydetBtn").innerHTML = '<i class="fas fa-check"></i> Değişiklikleri Kaydet';
+            document.getElementById("iptalBtn").style.display = "inline-flex";
+        };
+
+        window.sertifikaSil = (id) => {
+            silinecekHedef = { tur: "sertifika", id };
+            document.getElementById("silModalBaslik").textContent = "Sertifikayı Sil";
+            document.getElementById("silModalMetin").textContent = "Bu sertifikayı silmek istediğine emin misin?";
+            document.getElementById("silmeModal").classList.add("acik");
+        };
+
+        function formuSifirla() {
+            document.getElementById("sertifikaFormu").reset();
+            document.getElementById("duzenleId").value = "";
+            document.getElementById("gorselYolu").value = "images/sertifikalar/";
+            document.getElementById("formBaslik").innerHTML = '<i class="fas fa-plus-circle"></i> Yeni Sertifika Ekle';
+            document.getElementById("kaydetBtn").innerHTML = '<i class="fas fa-save"></i> Sertifikayı Kaydet';
+            document.getElementById("iptalBtn").style.display = "none";
+        }
+        document.getElementById("iptalBtn").addEventListener("click", formuSifirla);
+
+        async function profiliYukle() {
+            const docSnap = await getDoc(doc(db, "ayarlar", "profil"));
+            if (docSnap.exists()) {
+                const p = docSnap.data();
+                document.getElementById("profilAd").value = p.ad || "";
+                document.getElementById("profilSlogan").value = p.slogan || "";
+                document.getElementById("profilBiyo").value = p.biyo || "";
+                document.getElementById("profilGithub").value = p.github || "";
+                document.getElementById("profilLinkedin").value = p.linkedin || "";
+                document.getElementById("profilYoutube").value = p.youtube || "";
+                document.getElementById("profilInstagram").value = p.instagram || "";
+                document.getElementById("profilTwitter").value = p.twitter || "";
+                document.getElementById("profilEmail").value = p.email || "";
+            }
+            degisiklikTemizle();
+        }
+
+        document.getElementById("profilFormu").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            await setDoc(doc(db, "ayarlar", "profil"), {
+                ad: document.getElementById("profilAd").value,
+                slogan: document.getElementById("profilSlogan").value,
+                biyo: document.getElementById("profilBiyo").value,
+                github: document.getElementById("profilGithub").value,
+                linkedin: document.getElementById("profilLinkedin").value,
+                youtube: document.getElementById("profilYoutube").value,
+                instagram: document.getElementById("profilInstagram").value,
+                twitter: document.getElementById("profilTwitter").value,
+                email: document.getElementById("profilEmail").value
+            });
+            degisiklikTemizle();
+            bildirimGoster("Profil ve iletişim bilgileri güncellendi!");
+        });
+
+        const varsayilanYetenekler = [
+            { ad: "HTML", yuzde: 70 },
+            { ad: "CSS", yuzde: 50 },
+            { ad: "PYTHON", yuzde: 25 },
+            { ad: "C#", yuzde: 20 },
+            { ad: "Robotik Kodlama", yuzde: 40 },
+            { ad: "Office Programları", yuzde: 65 },
+            { ad: "Donanım Bilgisi", yuzde: 90 },
+            { ad: "Donanım ve Teknik Destek", yuzde: 90 }
+        ];
+
+        const varsayilanDeneyimler = [
+            {
+                pozisyon: "BT Envanter Yönetimi Stajyeri",
+                kurum: "LC Waikiki · Stajyer (İstanbul · Ofiste)",
+                tarih: "Eyl 2025 – Haz 2026",
+                aciklama: "Kurumsal BT envanter yönetimi, donanım lojistiği ve mağaza sistem operasyonlarına teknik destek."
+            }
+        ];
+
+        const varsayilanGonullu = [
+            {
+                rol: "Mobile App Beta Tester",
+                kurum: "GoDork (Tuncay Erol) · Bilim ve Teknoloji",
+                tarih: "Oca 2026 · 1 ay",
+                aciklama: "Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak."
+            }
+        ];
+
+        function yetenekSatiriEkle(ad = "", yuzde = 50, kullaniciEtkilesimi = false) {
+            const kapsayici = document.getElementById("yetenekDuzenleListesi");
+            const div = document.createElement("div");
+            div.className = "dinamik-satir";
+            div.innerHTML = `
+                <input type="text" class="yetenek-ad" placeholder="Yetenek adı (Örn: HTML)" value="${ad}" required>
+                <input type="number" class="yetenek-yuzde" min="0" max="100" value="${yuzde}" required>
+                <button type="button" class="btn btn-tehlike" title="Sil"><i class="fas fa-times"></i></button>
+            `;
+            div.querySelector(".btn-tehlike").addEventListener("click", () => {
+                div.remove();
+                degisiklikIsaretle();
+            });
+            kapsayici.appendChild(div);
+            if (kullaniciEtkilesimi) degisiklikIsaretle();
+        }
+
+        function deneyimSatiriEkle(d = { pozisyon: "", kurum: "", tarih: "", aciklama: "" }, kullaniciEtkilesimi = false) {
+            const kapsayici = document.getElementById("deneyimDuzenleListesi");
+            const div = document.createElement("div");
+            div.className = "gonullu-kart";
+            div.innerHTML = `
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" class="deneyim-pozisyon" placeholder="Pozisyon / Unvan (Örn: BT Stajyeri)" value="${d.pozisyon}" required>
+                    <button type="button" class="btn btn-tehlike" title="Sil"><i class="fas fa-trash"></i></button>
+                </div>
+                <input type="text" class="deneyim-kurum" placeholder="Şirket / Kurum ve Çalışma Türü" value="${d.kurum}" required>
+                <input type="text" class="deneyim-tarih" placeholder="Tarih (Örn: Eyl 2025 – Haz 2026)" value="${d.tarih}" required>
+                <textarea class="deneyim-aciklama" rows="2" placeholder="Görev tanımı / Açıklama (isteğe bağlı)">${d.aciklama || ""}</textarea>
+            `;
+            div.querySelector(".btn-tehlike").addEventListener("click", () => {
+                div.remove();
+                degisiklikIsaretle();
+            });
+            kapsayici.appendChild(div);
+            if (kullaniciEtkilesimi) degisiklikIsaretle();
+        }
+
+        function gonulluSatiriEkle(g = { rol: "", kurum: "", tarih: "", aciklama: "" }, kullaniciEtkilesimi = false) {
+            const kapsayici = document.getElementById("gonulluDuzenleListesi");
+            const div = document.createElement("div");
+            div.className = "gonullu-kart";
+            div.innerHTML = `
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <input type="text" class="gonullu-rol" placeholder="Rol (Örn: Beta Tester)" value="${g.rol}" required>
+                    <button type="button" class="btn btn-tehlike" title="Sil"><i class="fas fa-trash"></i></button>
+                </div>
+                <input type="text" class="gonullu-kurum" placeholder="Kurum / Alan" value="${g.kurum}" required>
+                <input type="text" class="gonullu-tarih" placeholder="Tarih (Örn: Oca 2026 · 1 ay)" value="${g.tarih}" required>
+                <textarea class="gonullu-aciklama" rows="2" placeholder="Açıklama (isteğe bağlı)">${g.aciklama || ""}</textarea>
+            `;
+            div.querySelector(".btn-tehlike").addEventListener("click", () => {
+                div.remove();
+                degisiklikIsaretle();
+            });
+            kapsayici.appendChild(div);
+            if (kullaniciEtkilesimi) degisiklikIsaretle();
+        }
+
+        document.getElementById("yetenekEkleBtn").addEventListener("click", () => yetenekSatiriEkle("", 50, true));
+        document.getElementById("deneyimEkleBtn").addEventListener("click", () => deneyimSatiriEkle(undefined, true));
+        document.getElementById("gonulluEkleBtn").addEventListener("click", () => gonulluSatiriEkle(undefined, true));
+
+        async function hakkimdaYukle() {
+            const docSnap = await getDoc(doc(db, "ayarlar", "hakkimda"));
+            document.getElementById("yetenekDuzenleListesi").innerHTML = "";
+            document.getElementById("deneyimDuzenleListesi").innerHTML = "";
+            document.getElementById("gonulluDuzenleListesi").innerHTML = "";
+
+            if (docSnap.exists()) {
+                const h = docSnap.data();
+                if (h.yazi) document.getElementById("hakkimdaYaziInput").value = h.yazi;
+                const yListe = (h.yetenekler && h.yetenekler.length > 0) ? h.yetenekler : varsayilanYetenekler;
+                yListe.forEach(y => yetenekSatiriEkle(y.ad, y.yuzde, false));
+
+                const dListe = (h.deneyimler && h.deneyimler.length > 0) ? h.deneyimler : varsayilanDeneyimler;
+                dListe.forEach(d => deneyimSatiriEkle(d, false));
+
+                const gListe = (h.gonullu && h.gonullu.length > 0) ? h.gonullu : varsayilanGonullu;
+                gListe.forEach(g => gonulluSatiriEkle(g, false));
+            } else {
+                varsayilanYetenekler.forEach(y => yetenekSatiriEkle(y.ad, y.yuzde, false));
+                varsayilanDeneyimler.forEach(d => deneyimSatiriEkle(d, false));
+                varsayilanGonullu.forEach(g => gonulluSatiriEkle(g, false));
+            }
+            degisiklikTemizle();
+        }
+
+        document.getElementById("hakkimdaFormu").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const yetenekler = [];
+            document.querySelectorAll("#yetenekDuzenleListesi .dinamik-satir").forEach(satir => {
+                const ad = satir.querySelector(".yetenek-ad").value.trim();
+                const yuzde = Number(satir.querySelector(".yetenek-yuzde").value);
+                if (ad) yetenekler.push({ ad, yuzde });
+            });
+
+            const deneyimler = [];
+            document.querySelectorAll("#deneyimDuzenleListesi .gonullu-kart").forEach(kart => {
+                const pozisyon = kart.querySelector(".deneyim-pozisyon").value.trim();
+                const kurum = kart.querySelector(".deneyim-kurum").value.trim();
+                const tarih = kart.querySelector(".deneyim-tarih").value.trim();
+                const aciklama = kart.querySelector(".deneyim-aciklama").value.trim();
+                if (pozisyon) deneyimler.push({ pozisyon, kurum, tarih, aciklama });
+            });
+
+            const gonullu = [];
+            document.querySelectorAll("#gonulluDuzenleListesi .gonullu-kart").forEach(kart => {
+                const rol = kart.querySelector(".gonullu-rol").value.trim();
+                const kurum = kart.querySelector(".gonullu-kurum").value.trim();
+                const tarih = kart.querySelector(".gonullu-tarih").value.trim();
+                const aciklama = kart.querySelector(".gonullu-aciklama").value.trim();
+                if (rol) gonullu.push({ rol, kurum, tarih, aciklama });
+            });
+
+            await setDoc(doc(db, "ayarlar", "hakkimda"), {
+                yazi: document.getElementById("hakkimdaYaziInput").value,
+                yetenekler,
+                deneyimler,
+                gonullu
+            });
+            degisiklikTemizle();
+            bildirimGoster("Hakkımda, yetenekler, deneyimler ve gönüllü çalışmalar güncellendi!");
+        });
+
+        async function mesajlariYukle() {
+            const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
+            const snapshot = await getDocs(q);
+            const listeEl = document.getElementById("gelenMesajListesi");
+            const mesajlar = [];
+            snapshot.forEach(d => mesajlar.push({ id: d.id, ...d.data() }));
+
+            document.getElementById("mesajSayisi").textContent = mesajlar.length;
+
+            if (mesajlar.length === 0) {
+                listeEl.innerHTML = "<p>Henüz iletişim formundan gelen mesaj bulunmuyor.</p>";
                 return;
             }
 
-            btn.disabled = true;
-            metinEl.textContent = t.pdfHazirlaniyor;
+            listeEl.innerHTML = mesajlar.map(m => {
+                const konuEtiketi = m.konu || "Genel";
+                return `
+                    <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
+                        <div class="mesaj-ust">
+                            <div>
+                                <div class="mesaj-gonderen">${m.ad} <span style="font-weight:normal; font-size:13px; color:#1f5fd1;">(${m.email})</span></div>
+                                <div class="mesaj-tarih">${m.tarih || ''} ${m.okundu ? '· Okundu' : '· 🟢 Yeni Mesaj'}</div>
+                                <span class="mesaj-konu-rozet"><i class="fas fa-tag"></i> ${konuEtiketi}</span>
+                            </div>
+                            <div class="satir-islemler">
+                                ${!m.okundu ? `<button class="btn btn-duzenle" onclick="mesajOkunduYap('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
+                                <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="mesaj-icerik">${m.mesaj}</div>
+                    </div>
+                `;
+            }).join("");
+        }
 
-            try {
-                const hedef = document.getElementById("cvDokuman");
-                await window.html2pdf().set({
-                    margin: [10, 10, 10, 10],
-                    filename: t.dosyaAdi,
-                    image: { type: "jpeg", quality: 0.96 },
-                    html2canvas: { scale: 2, useCORS: true, logging: false },
-                    jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-                }).from(hedef).save();
-            } catch (err) {
-                console.error("PDF oluşturma hatası:", err);
-                window.print();
-            } finally {
-                btn.disabled = false;
-                metinEl.textContent = t.pdfButon;
+        window.mesajOkunduYap = async (id) => {
+            await updateDoc(doc(db, "mesajlar", id), { okundu: true });
+            bildirimGoster("Mesaj okundu olarak işaretlendi.");
+            mesajlariYukle();
+        };
+
+        window.mesajSil = (id) => {
+            silinecekHedef = { tur: "mesaj", id };
+            document.getElementById("silModalBaslik").textContent = "Mesajı Sil";
+            document.getElementById("silModalMetin").textContent = "Bu mesajı kalıcı olarak silmek istediğine emin misin?";
+            document.getElementById("silmeModal").classList.add("acik");
+        };
+
+        document.getElementById("silVazgecBtn").addEventListener("click", () => {
+            silinecekHedef = null;
+            document.getElementById("silmeModal").classList.remove("acik");
+        });
+
+        document.getElementById("silOnaylaBtn").addEventListener("click", async () => {
+            if (!silinecekHedef) return;
+            const { tur, id } = silinecekHedef;
+            silinecekHedef = null;
+            document.getElementById("silmeModal").classList.remove("acik");
+
+            if (tur === "sertifika") {
+                await deleteDoc(doc(db, "sertifikalar", id));
+                bildirimGoster("Sertifika silindi.");
+                sertifikalariYukle();
+            } else if (tur === "mesaj") {
+                await deleteDoc(doc(db, "mesajlar", id));
+                bildirimGoster("Mesaj silindi.");
+                mesajlariYukle();
             }
         });
 
-        // Arka planda Firestore verilerini senkronize et
-        async function verileriSenkronizeEt() {
-            try {
-                const profilSnap = await getDoc(doc(db, "ayarlar", "profil"));
-                if (profilSnap.exists()) {
-                    const p = profilSnap.data();
-                    if (p.ad) document.getElementById("cvAd").textContent = p.ad;
-                    if (p.email) {
-                        document.getElementById("cvMailText").textContent = p.email;
-                        document.getElementById("cvMailLink").href = `mailto:${p.email}`;
-                        document.getElementById("footerMailText").textContent = p.email;
-                        document.getElementById("footerMailLink").href = `mailto:${p.email}`;
-                    }
-                    if (p.github) document.getElementById("cvGithubLink").href = p.github;
-                    if (p.linkedin) document.getElementById("cvLinkedinLink").href = p.linkedin;
-                }
-
-                const hakkimdaSnap = await getDoc(doc(db, "ayarlar", "hakkimda"));
-                if (hakkimdaSnap.exists()) {
-                    const h = hakkimdaSnap.data();
-                    if (h.yazi) ozelOzetTr = h.yazi;
-                    if (Array.isArray(h.yetenekler) && h.yetenekler.length > 0) yetenekler = h.yetenekler;
-                    if (Array.isArray(h.deneyimler) && h.deneyimler.length > 0) deneyimlerTr = h.deneyimler;
-                    if (Array.isArray(h.gonullu) && h.gonullu.length > 0) gonulluTr = h.gonullu;
-                }
-
-                const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
-                const certSnap = await getDocs(q);
-                const gelenSertifikalar = [];
-                const gorulen = new Set();
-                certSnap.forEach(d => {
-                    const veri = d.data();
-                    if (!veri || !veri.ad) return;
-                    const anahtar = veri.ad.trim().toLocaleLowerCase("tr");
-                    if (!gorulen.has(anahtar)) {
-                        gorulen.add(anahtar);
-                        gelenSertifikalar.push(veri);
-                    }
-                });
-                if (gelenSertifikalar.length > 0) {
-                    sertifikalar = gelenSertifikalar;
-                }
-
-                cvCiz();
-            } catch (err) {
-                console.error("CV verileri senkronize edilemedi:", err);
+        document.getElementById("topluAktarBtn").addEventListener("click", async () => {
+            const mevcutlar = [
+                { ad: "Web Development Fundamentals", kurum: "IBM · Eki 2026", gorsel: "images/sertifikalar/ıbm_web.jpg" },
+                { ad: "GitHub'a Giriş", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/github.jpg" },
+                { ad: "İlk C# kodunuzu yazma", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/ilk_csharp_kodunu_yazma.jpg" },
+                { ad: "Visual Studio Code kullanarak web geliştirmeyi kullanmaya başlama", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/VisualStudioCode_kullanarak_web_geliştirmeyi_kullanmaya_başlama.jpg" },
+                { ad: "İlk HTML web sayfanızı oluşturma", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/İlk_HTML_web_sayfanızı_oluşturma.jpg" },
+                { ad: "Web sayfasında CSS stillerini kullanma", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/Web_sayfasında_CSS_stillerini_kullanma.jpg" },
+                { ad: "Claude Academy: Claude 101", kurum: "Claude AI · Eki 2026", gorsel: "images/sertifikalar/claude_101.jpg" },
+                { ad: "Anthropic Claude", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/btk_cloud.jpg" },
+                { ad: "İkna Becerileri", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/İkna_Becerileri_Sertifika.jpg" },
+                { ad: "Etkili İletişim Stratejileri", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Etkili_İletişim_Stratejileri_Sertifika.jpg" },
+                { ad: "İletişim ve Ağ Yönetimi", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/İletişim_ve_Network_Yönetimi_Sertifika.jpg" },
+                { ad: "Kariyer Hedefi Belirleme", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Kariyerde_Hedef_Belirleme_Sertifika.jpg" },
+                { ad: "Microsoft 365 Copilot ve Office Uygulamaları", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Microsoft_365_Copilot_ve_Office_Uygulamaları_Sertifika.jpg" },
+                { ad: "LinkedIn'de Etkili Profil Oluşturma", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/LinkedIn'de_Etkili_Profil_Oluşturma_Sertifika.jpg" },
+                { ad: "Bilgi Teknolojilerine Giriş", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Bilgi_Teknolojilerine_Giriş_Sertifika.jpg" },
+                { ad: "Microsoft Word Temelleri", kurum: "BTK Akademi · Eki 2026", gorsel: "images/sertifikalar/Microsoft_Word_Temelleri_Sertifika.jpg" },
+                { ad: "Kuran'ı Kerim Tecvidli Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Ağu 2022", gorsel: "images/sertifikalar/kuran-tecvidli-okuma.jpeg" },
+                { ad: "Kuran'ı Kerim (ElifBa) Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Tem 2022", gorsel: "images/sertifikalar/elifba.jpg" }
+            ];
+            let sayac = 1;
+            for (const item of mevcutlar.reverse()) {
+                await addDoc(collection(db, "sertifikalar"), { ...item, sira: Date.now() + sayac++ });
             }
-        }
-        verileriSenkronizeEt();
+            bildirimGoster("18 sertifikanın tamamı veritabanına aktarıldı!");
+            sertifikalariYukle();
+        });
     </script>
 </body>
 </html>
