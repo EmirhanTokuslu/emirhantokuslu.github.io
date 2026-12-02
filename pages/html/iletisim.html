@@ -30,6 +30,11 @@
             color: #0d1f3c;
         }
 
+        /* İletişim bilgileri kutusunu olduğu gibi koruyup mesaj kutusunun soluna dikey ortala */
+        .bilgi-karti {
+            align-self: center;
+        }
+
         .bilgi-karti h2, .form-karti h2 {
             font-size: 19px;
             margin-bottom: 14px;
@@ -259,7 +264,7 @@
             border: 1.5px solid #ef4444;
         }
 
-        /* 4. SIKÇA SORULAN SORULAR (SSS / ACCORDION) */
+        /* SIKÇA SORULAN SORULAR (SSS / ACCORDION) */
         .sss-kapsayici {
             max-width: 960px;
             margin: 26px auto 38px;
@@ -389,6 +394,9 @@
                 grid-template-columns: 1fr;
                 margin: 20px auto 0;
             }
+            .bilgi-karti {
+                align-self: stretch;
+            }
             .hizli-sosyal {
                 grid-template-columns: 1fr;
             }
@@ -499,7 +507,7 @@
             </section>
         </div>
 
-        <!-- SIKÇA SORULAN SORULAR (1, 2, 3, 5) -->
+        <!-- SIKÇA SORULAN SORULAR -->
         <section class="sss-kapsayici" aria-label="Sıkça Sorulan Sorular">
             <div class="sss-karti">
                 <div class="sss-baslik-alani">
@@ -563,6 +571,20 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" aria-expanded="false">
+                            <span>Emirhan Tokuşlu kimdir?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Bilgisayar Programcılığı öğrencisi; web geliştirme, BT envanter ve teknik destek deneyimiyle projeler üreten yazılım meraklısıdır.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -573,7 +595,6 @@
     </footer>
 
     <script>
-        // SSS Açılır-Kapanır Akordiyon Kontrolü
         document.querySelectorAll(".sss-soru-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
                 const mevcutOge = btn.closest(".sss-oge");
