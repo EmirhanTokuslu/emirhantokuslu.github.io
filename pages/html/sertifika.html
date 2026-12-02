@@ -424,6 +424,10 @@
         const aramaEl = document.getElementById("aramaKutusu");
         const modal = document.getElementById("modalArka");
 
+        function trKucult(metin) {
+            return String(metin || "").toLocaleLowerCase("tr");
+        }
+
         function gorselYolunuBirlestir(yol) {
             if (!yol) return "../../images/logom.jpg";
             if (yol.startsWith("http") || yol.startsWith("../../") || yol.startsWith("/")) return yol;
@@ -496,11 +500,12 @@
         }
 
         function kartlariCiz() {
+            const aranan = trKucult(aramaMetni);
             const filtreli = sertifikalar.filter(s => {
-                const kurumUygun = seciliKurum === "Tümü" || (s.kurum || "").toLowerCase().includes(seciliKurum.toLowerCase());
-                const aramaUygun = !aramaMetni ||
-                    (s.ad || "").toLowerCase().includes(aramaMetni) ||
-                    (s.kurum || "").toLowerCase().includes(aramaMetni);
+                const kurumKucuk = trKucult(s.kurum);
+                const adKucuk = trKucult(s.ad);
+                const kurumUygun = seciliKurum === "Tümü" || kurumKucuk.includes(trKucult(seciliKurum));
+                const aramaUygun = !aranan || adKucuk.includes(aranan) || kurumKucuk.includes(aranan);
                 return kurumUygun && aramaUygun;
             });
 
@@ -549,7 +554,7 @@
                 snap.forEach(doc => {
                     const d = doc.data();
                     if (!d || !d.ad) return;
-                    const anahtar = d.ad.trim().toLowerCase();
+                    const anahtar = trKucult(d.ad.trim());
                     if (!gorulen.has(anahtar)) {
                         gorulen.add(anahtar);
                         liste.push(d);
@@ -570,7 +575,7 @@
         verileriSenkronizeEt();
 
         aramaEl.addEventListener("input", (e) => {
-            aramaMetni = e.target.value.trim().toLowerCase();
+            aramaMetni = trKucult(e.target.value.trim());
             kartlariCiz();
         });
 
