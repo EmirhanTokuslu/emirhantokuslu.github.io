@@ -22,26 +22,29 @@
             font-family: "Trebuchet MS", Verdana, sans-serif;
             background-color: #071a3a;
             color: #0d1f3c;
+            overflow-x: hidden;
         }
 
         header {
             min-height: 60px;
             display: flex;
             justify-content: space-between;
-            padding: 10px 28px;
+            padding: 10px 24px;
             background: #dde8f6;
             align-items: center;
             border-bottom: 2.5px solid #3b8cff;
             gap: 12px;
+            flex-wrap: wrap;
         }
 
         .panel-baslik {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: bold;
             color: #0d1f3c;
             display: flex;
             align-items: center;
             gap: 10px;
+            min-width: 0;
         }
 
         .durum-nokta {
@@ -58,6 +61,7 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         main {
@@ -66,6 +70,7 @@
             justify-content: center;
             align-items: flex-start;
             padding: 28px 16px;
+            width: 100%;
         }
 
         .kart {
@@ -74,6 +79,7 @@
             border: 2px solid #3b8cff;
             padding: 26px 24px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            width: 100%;
         }
 
         .giris-karti {
@@ -179,11 +185,11 @@
         }
 
         .btn {
-            padding: 11px 18px;
+            padding: 9px 14px;
             border-radius: 8px;
             border: none;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13.5px;
             cursor: pointer;
             font-family: inherit;
             transition: transform 0.2s, background 0.2s;
@@ -192,12 +198,13 @@
             justify-content: center;
             gap: 7px;
             text-decoration: none;
+            white-space: nowrap;
         }
 
         .btn:hover { transform: translateY(-2px); }
-        .btn-birincil { background: #1f5fd1; color: white; width: 100%; }
+        .btn-birincil { background: #1f5fd1; color: white; width: 100%; padding: 11px 18px; font-size: 14px; }
         .btn-birincil:hover { background: #1649a8; }
-        .btn-ikincil { background: #ffffff; color: #0d1f3c; border: 2px solid #3b8cff; padding: 7px 13px; font-size: 13.5px; }
+        .btn-ikincil { background: #ffffff; color: #0d1f3c; border: 2px solid #3b8cff; padding: 7px 12px; font-size: 13px; }
         .btn-tehlike { background: #dc2626; color: white; padding: 7px 12px; font-size: 13px; }
         .btn-duzenle { background: #0284c7; color: white; padding: 7px 12px; font-size: 13px; }
         .btn-aktar { background: #059669; color: white; margin-bottom: 14px; width: 100%; }
@@ -248,7 +255,6 @@
 
         .tam-genislik { grid-column: 1 / -1; }
 
-        /* YETENEK & GÖNÜLLÜ DÜZENLEME SATIRLARI */
         .dinamik-satir {
             display: grid;
             grid-template-columns: 1fr 90px 42px;
@@ -271,7 +277,6 @@
             gap: 8px;
         }
 
-        /* GELEN MESAJ KARTLARI */
         .mesaj-kart {
             background: #ffffff;
             border: 1.5px solid #b8cfea;
@@ -300,20 +305,17 @@
             font-size: 12px;
             color: #64748b;
         }
-
         .mesaj-konu-rozet {
-    display: inline-block;
-    background: #dbeafe;
-    color: #1e40af;
-    border: 1px solid #93c5fd;
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-top: 5px;
-}
-
-        
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
         .mesaj-icerik {
             font-size: 14px;
             color: #1e293b;
@@ -334,7 +336,6 @@
         .bildirim.basari { background: #d1fae5; color: #065f46; border: 1.5px solid #10b981; }
         .bildirim.hata { background: #fee2e2; color: #991b1b; border: 1.5px solid #ef4444; }
 
-        /* ONAY MODALI */
         .modal-arka {
             position: fixed;
             inset: 0;
@@ -398,7 +399,7 @@
                 gap: 10px;
             }
             .panel-baslik {
-                font-size: 15px;
+                font-size: 14px;
                 justify-content: center;
                 text-align: center;
             }
@@ -411,7 +412,7 @@
             .ust-butonlar .btn {
                 width: 100%;
                 padding: 9px 10px;
-                font-size: 13px;
+                font-size: 12.5px;
             }
             #cikisBtn {
                 grid-column: 1 / -1;
@@ -458,7 +459,6 @@
     </header>
 
     <main>
-        <!-- 0. ÇOKLU SEKME UYARI KUTUSU -->
         <section id="cokluSekmeUyarisi" class="kart giris-karti" style="display:none; border-color: #dc2626;">
             <h2 style="color: #dc2626; border-bottom-color: #fecaca; justify-content: center;"><i class="fas fa-exclamation-triangle"></i> Aktif Oturum Algılandı</h2>
             <p style="margin-bottom: 20px; font-size: 15px; color: #1e293b; line-height: 1.5;">
@@ -470,7 +470,6 @@
             </div>
         </section>
 
-        <!-- 1. GİRİŞ EKRANI -->
         <section id="girisEkrani" class="kart giris-karti" style="display:none;">
             <h2 style="justify-content: center;"><i class="fas fa-shield-alt"></i> Yönetici Girişi</h2>
             <p style="margin-bottom: 20px; font-size: 14px; color: #334155;">Devam etmek için yönetici kimlik bilgilerinizi doğrulayın.</p>
@@ -488,7 +487,6 @@
             </form>
         </section>
 
-        <!-- 2. YÖNETİM PANELİ EKRANI -->
         <div id="yonetimAlani" class="yonetim-alani">
             <div id="genelBildirim" class="bildirim"></div>
 
@@ -499,7 +497,6 @@
                 <button class="sekme-btn" data-sekme="mesajlarSekmesi"><i class="fas fa-envelope"></i> <span>Gelen Mesajlar (<span id="mesajSayisi">0</span>)</span></button>
             </div>
 
-            <!-- SEKME 1: SERTİFİKA YÖNETİMİ -->
             <section id="sertifikalarSekmesi" class="iki-sutun">
                 <div class="kart">
                     <h2 id="formBaslik"><i class="fas fa-plus-circle"></i> Yeni Sertifika Ekle</h2>
@@ -525,22 +522,18 @@
 
                 <div class="kart">
                     <h2><i class="fas fa-list"></i> Kayıtlı Sertifikalar</h2>
-                    
                     <button id="topluAktarBtn" class="btn btn-aktar" style="display:none;">
                         <i class="fas fa-magic"></i> Mevcut 18 Sertifikamı Tek Tıkla Veritabanına Aktar
                     </button>
-
                     <div class="form-grup">
                         <input type="text" id="aramaInput" placeholder="Sertifika veya kurum ara...">
                     </div>
-
                     <div id="sertifikaListesi" class="sertifika-listesi">
                         <p>Yükleniyor...</p>
                     </div>
                 </div>
             </section>
 
-            <!-- SEKME 2: PROFİL & KİMLİK BİLGİLERİ -->
             <section id="profilSekmesi" class="kart" style="display:none;">
                 <h2><i class="fas fa-id-card"></i> Profil & Kimlik Bilgilerini Güncelle</h2>
                 <form id="profilFormu" class="profil-izgara">
@@ -586,14 +579,10 @@
                 </form>
             </section>
 
-            <!-- SEKME 3: HAKKIMDA & YETENEKLER -->
             <section id="hakkimdaSekmesi" style="display:none;">
                 <form id="hakkimdaFormu">
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; align-items: start; margin-bottom: 20px;">
-                        
-                        <!-- SOL SÜTUN: HAKKIMDA & YETENEKLER -->
                         <div style="display: flex; flex-direction: column; gap: 22px;">
-                            <!-- KUTU 1: HAKKIMDA YAZISI -->
                             <div class="kart">
                                 <h2><i class="fas fa-user-alt"></i> Hakkımda Yazısı</h2>
                                 <div class="form-grup" style="margin-bottom: 0;">
@@ -604,7 +593,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                                 </div>
                             </div>
 
-                            <!-- KUTU 2: TEKNİK YETENEKLER -->
                             <div class="kart">
                                 <h2><i class="fas fa-chart-bar"></i> Teknik Yetenekler ve Yüzdeleri</h2>
                                 <div id="yetenekDuzenleListesi"></div>
@@ -614,9 +602,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                             </div>
                         </div>
 
-                        <!-- SAĞ SÜTUN: DENEYİMLER & GÖNÜLLÜ ÇALIŞMALAR -->
                         <div style="display: flex; flex-direction: column; gap: 22px;">
-                            <!-- KUTU 3: DENEYİMLERİM -->
                             <div class="kart">
                                 <h2><i class="fas fa-briefcase"></i> Deneyimlerim (İş / Staj)</h2>
                                 <div id="deneyimDuzenleListesi"></div>
@@ -625,7 +611,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                                 </button>
                             </div>
 
-                            <!-- KUTU 4: GÖNÜLLÜ ÇALIŞMALAR -->
                             <div class="kart">
                                 <h2><i class="fas fa-hands-helping"></i> Gönüllü Çalışmalar</h2>
                                 <div id="gonulluDuzenleListesi"></div>
@@ -634,7 +619,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                                 </button>
                             </div>
                         </div>
-
                     </div>
 
                     <button type="submit" class="btn btn-birincil" style="padding: 14px; font-size: 16px;">
@@ -643,7 +627,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 </form>
             </section>
 
-            <!-- SEKME 4: GELEN MESAJLAR -->
             <section id="mesajlarSekmesi" class="kart" style="display:none;">
                 <h2><i class="fas fa-inbox"></i> İletişim Formundan Gelen Mesajlar</h2>
                 <div id="gelenMesajListesi" class="mesaj-listesi">
@@ -653,7 +636,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         </div>
     </main>
 
-    <!-- SİLME ONAY PENCERESİ -->
     <div id="silmeModal" class="modal-arka">
         <div class="modal-kutu">
             <h3 id="silModalBaslik">Kaydı Sil</h3>
@@ -687,10 +669,8 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Oturum yalnızca sayfa açık olduğu sürece RAM'de tutulur (yenileme veya çıkışta sıfırlanır)
         setPersistence(auth, inMemoryPersistence).catch(() => {});
 
-        // Sayfadan ayrılınca, sekme kapanınca veya geri tuşuna basılınca oturumu anında kapat
         function oturumuAnindaKapat() {
             if (auth.currentUser) {
                 signOut(auth).catch(() => {});
@@ -698,13 +678,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         }
         window.addEventListener("pagehide", oturumuAnindaKapat);
         window.addEventListener("beforeunload", oturumuAnindaKapat);
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "hidden") {
-                oturumuAnindaKapat();
-            }
-        });
 
-        // 10 dakika işlem yapılmazsa otomatik oturumu kapatır
         const HAREKETSIZLIK_SURESI_MS = 10 * 60 * 1000;
         let hareketsizlikSayaci = null;
 
@@ -734,7 +708,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         let sekmeKilitliMi = false;
         let silinecekHedef = null;
 
-        // --- TEK SEKME KORUMASI ---
         const sekmeId = Date.now() + "-" + Math.random().toString(36).slice(2);
         const kanal = new BroadcastChannel("emirhan_admin_tek_sekme");
         let kalpAtisi;
@@ -838,7 +811,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
         cikisBtn.addEventListener("click", () => signOut(auth));
 
-        // SEKME GEÇİŞLERİ
         const sekmeHaritasi = {
             sertifikalarSekmesi: "grid",
             profilSekmesi: "block",
@@ -856,7 +828,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             });
         });
 
-        // --- SEKME 1: SERTİFİKALAR ---
         async function sertifikalariYukle() {
             const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
             const snapshot = await getDocs(q);
@@ -945,7 +916,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         }
         document.getElementById("iptalBtn").addEventListener("click", formuSifirla);
 
-        // --- SEKME 2: PROFİL ---
         async function profiliYukle() {
             const docSnap = await getDoc(doc(db, "ayarlar", "profil"));
             if (docSnap.exists()) {
@@ -978,7 +948,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             bildirimGoster("Profil ve iletişim bilgileri güncellendi!");
         });
 
-        // --- SEKME 3: HAKKIMDA & YETENEKLER ---
         const varsayilanYetenekler = [
             { ad: "HTML", yuzde: 70 },
             { ad: "CSS", yuzde: 50 },
@@ -1116,57 +1085,39 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             bildirimGoster("Hakkımda, yetenekler, deneyimler ve gönüllü çalışmalar güncellendi!");
         });
 
-        // --- SEKME 4: GELEN MESAJLAR ---
         async function mesajlariYukle() {
-    const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
-    const snapshot = await getDocs(q);
-    const listeEl = document.getElementById("gelenMesajListesi");
-    const mesajlar = [];
-    snapshot.forEach(d => mesajlar.push({ id: d.id, ...d.data() }));
+            const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
+            const snapshot = await getDocs(q);
+            const listeEl = document.getElementById("gelenMesajListesi");
+            const mesajlar = [];
+            snapshot.forEach(d => mesajlar.push({ id: d.id, ...d.data() }));
 
-    document.getElementById("mesajSayisi").textContent = mesajlar.length;
+            document.getElementById("mesajSayisi").textContent = mesajlar.length;
 
-    if (mesajlar.length === 0) {
-        listeEl.innerHTML = "<p>Henüz iletişim formundan gelen mesaj bulunmuyor.</p>";
-        return;
-    }
+            if (mesajlar.length === 0) {
+                listeEl.innerHTML = "<p>Henüz iletişim formundan gelen mesaj bulunmuyor.</p>";
+                return;
+            }
 
-    listeEl.innerHTML = mesajlar.map(m => {
-        const konuEtiketi = m.konu || "Genel";
-        return `
-            <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
-                <div class="mesaj-ust">
-                    <div>
-                        <div class="mesaj-gonderen">${m.ad} <span style="font-weight:normal; font-size:13px; color:#1f5fd1;">(${m.email})</span></div>
-                        <div class="mesaj-tarih">${m.tarih || ''} ${m.okundu ? '· Okundu' : '· 🟢 Yeni Mesaj'}</div>
-                        <span class="mesaj-konu-rozet"><i class="fas fa-tag"></i> ${konuEtiketi}</span>
-                    </div>
-                    <div class="satir-islemler">
-                        ${!m.okundu ? `<button class="btn btn-duzenle" onclick="mesajOkunduYap('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
-                        <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
-                    </div>
-                </div>
-                <div class="mesaj-icerik">${m.mesaj}</div>
-            </div>
-        `;
-    }).join("");
-}
-
-            listeEl.innerHTML = mesajlar.map(m => `
-                <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
-                    <div class="mesaj-ust">
-                        <div>
-                            <div class="mesaj-gonderen">${m.ad} <span style="font-weight:normal; font-size:13px; color:#1f5fd1;">(${m.email})</span></div>
-                            <div class="mesaj-tarih">${m.tarih || ''} ${m.okundu ? '· Okundu' : '· 🟢 Yeni Mesaj'}</div>
+            listeEl.innerHTML = mesajlar.map(m => {
+                const konuEtiketi = m.konu || "Genel";
+                return `
+                    <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
+                        <div class="mesaj-ust">
+                            <div>
+                                <div class="mesaj-gonderen">${m.ad} <span style="font-weight:normal; font-size:13px; color:#1f5fd1;">(${m.email})</span></div>
+                                <div class="mesaj-tarih">${m.tarih || ''} ${m.okundu ? '· Okundu' : '· 🟢 Yeni Mesaj'}</div>
+                                <span class="mesaj-konu-rozet"><i class="fas fa-tag"></i> ${konuEtiketi}</span>
+                            </div>
+                            <div class="satir-islemler">
+                                ${!m.okundu ? `<button class="btn btn-duzenle" onclick="mesajOkunduYap('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
+                                <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
+                            </div>
                         </div>
-                        <div class="satir-islemler">
-                            ${!m.okundu ? `<button class="btn btn-duzenle" onclick="mesajOkunduYap('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
-                            <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
-                        </div>
+                        <div class="mesaj-icerik">${m.mesaj}</div>
                     </div>
-                    <div class="mesaj-icerik">${m.mesaj}</div>
-                </div>
-            `).join("");
+                `;
+            }).join("");
         }
 
         window.mesajOkunduYap = async (id) => {
@@ -1182,7 +1133,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             document.getElementById("silmeModal").classList.add("acik");
         };
 
-        // --- ORTAK SİLME MODALI ---
         document.getElementById("silVazgecBtn").addEventListener("click", () => {
             silinecekHedef = null;
             document.getElementById("silmeModal").classList.remove("acik");
@@ -1205,7 +1155,6 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             }
         });
 
-        // --- TOPLU 18 SERTİFİKA AKTARMA ---
         document.getElementById("topluAktarBtn").addEventListener("click", async () => {
             const mevcutlar = [
                 { ad: "Web Development Fundamentals", kurum: "IBM · Eki 2026", gorsel: "images/sertifikalar/ıbm_web.jpg" },
