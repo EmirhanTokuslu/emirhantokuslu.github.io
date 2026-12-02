@@ -72,7 +72,6 @@ main {
 h1 { margin-bottom: 8px; }
 .kart p { margin-bottom: 24px; }
 
-/* HAKKIMDA MAİN */
 .kart-genis {
     width: 100%;
     max-width: 700px;
@@ -121,22 +120,22 @@ h1 { margin-bottom: 8px; }
     color: #3a4f73;
 }
 
-/* FOOTER: ORTADA TELİF + SAĞDA MAİL VE SOSYAL İKONLAR */
 footer.site-footer,
 footer {
-    min-height: 62px;
+    min-height: 66px;
     background: #dde8f6;
     padding: 12px 24px;
     display: flex;
     align-items: center;
     border-top: 2.5px solid #3b8cff;
     color: #0d1f3c;
+    position: relative;
 }
 
 .footer-ic {
     width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
@@ -149,25 +148,32 @@ footer {
 
 .footer-orta {
     text-align: center;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 400;
     color: #0d1f3c;
 }
 
-#iletisim { font-size: 18px; }
+#iletisim,
+.footer-orta span {
+    font-size: 18px;
+    font-weight: 400;
+    cursor: pointer;
+    user-select: none;
+}
 
 .footer-sag {
+    justify-self: end;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 6px;
+    gap: 7px;
 }
 
 .footer-mail {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
+    gap: 7px;
+    font-size: 14px;
     font-weight: bold;
     color: #1f5fd1;
     text-decoration: none;
@@ -180,18 +186,18 @@ footer {
 .footer-sosyal {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
 .footer-sosyal a {
-    width: 28px;
-    height: 28px;
-    font-size: 13px;
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
     border-radius: 50%;
-    border: 1.5px solid #0d1f3c;
+    border: 1.8px solid #0d1f3c;
     background: #ffffff;
     display: grid;
     place-items: center;
@@ -220,6 +226,7 @@ footer {
     }
 
     .footer-sag {
+        justify-self: center;
         align-items: center;
     }
 }
@@ -246,16 +253,19 @@ footer {
 
     footer {
         height: auto;
-        min-height: 62px;
+        min-height: 66px;
         text-align: center;
         padding: 12px 16px;
     }
 
-    .footer-orta {
-        font-size: 14px;
+    .footer-orta,
+    #iletisim,
+    .footer-orta span {
+        font-size: 15px;
     }
 
     .kart {
         padding: 24px 18px;
     }
 }
+```[cite: 8]
