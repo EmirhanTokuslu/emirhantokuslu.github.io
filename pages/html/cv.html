@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emirhan Tokuşlu — Özgeçmiş (CV)</title>
+    <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #0b192c;
+            font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+            color: #1e293b;
+            padding: 24px 16px;
+        }
+        #siberAgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .ust-kontrol, .cv-sayfa {
+            position: relative;
+            z-index: 1;
+        }
+        .ust-kontrol {
+            max-width: 850px;
+            margin: 0 auto 18px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .kontrol-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-geri { background: #dde8f6; color: #0d1f3c; border: 2px solid #3b8cff; }
+        .btn-indir { background: #1f5fd1; color: #ffffff; }
+        .btn-indir:hover { background: #1649a8; }
+
+        .cv-sayfa {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+        .cv-baslik {
+            background: #0d1f3c;
+            color: #ffffff;
+            padding: 28px 38px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            border-bottom: 4px solid #3b8cff;
+        }
+        .cv-foto {
+            width: 92px;
+            height: 112px;
+            border-radius: 10px;
+            object-fit: cover;
+            object-position: top center;
+            background: #ffffff;
+            border: 2.5px solid #3b8cff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            flex-shrink: 0;
+        }
+        .cv-kimlik h1 {
+            font-size: 28px;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .cv-kimlik .unvan {
+            font-size: 15px;
+            color: #93c5fd;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .cv-iletisim-satir {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            font-size: 12.5px;
+            color: #e2e8f0;
+        }
+        .cv-iletisim-satir span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .cv-iletisim-satir i {
+            color: #60a5fa;
+        }
+
+        .cv-govde {
+            padding: 28px 38px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .cv-bolum h2 {
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #1f5fd1;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-bottom: 11px;
+        }
+        .cv-metin {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #334155;
+        }
+        .cv-iki-sutun {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .cv-madde {
+            margin-bottom: 12px;
+        }
+        .cv-madde h3 {
+            font-size: 14.5px;
+            color: #0d1f3c;
+        }
+        .cv-madde .alt {
+            font-size: 13px;
+            color: #475569;
+        }
+        .cv-madde .tarih {
+            font-size: 12px;
+            color: #1f5fd1;
+            font-weight: bold;
+        }
+
+        .cv-yetenek-izgara {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px 18px;
+        }
+        .cv-yetenek-kutu { font-size: 13px; }
+        .cv-yetenek-ust {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: #0d1f3c;
+        }
+        .cv-bar {
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .cv-bar-ic {
+            height: 100%;
+            background: #1f5fd1;
+        }
+
+        .cv-sertifika-listesi {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 20px;
+            font-size: 12.5px;
+        }
+        .cv-sertifika-item {
+            padding-left: 10px;
+            border-left: 2.5px solid #3b8cff;
+        }
+        .cv-sertifika-item strong {
+            display: block;
+            color: #0d1f3c;
+        }
+        .cv-sertifika-item span {
+            color: #64748b;
+            font-size: 11.5px;
+        }
+
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            #siberAgCanvas { display: none !important; }
+            .ust-kontrol { display: none !important; }
+            .cv-sayfa { box-shadow: none; max-width: 100%; border-radius: 0; }
+        }
+        @media (max-width: 650px) {
+            .cv-baslik { flex-direction: column; text-align: center; }
+            .cv-iletisim-satir { justify-content: center; }
+            .cv-iki-sutun, .cv-yetenek-izgara, .cv-sertifika-listesi { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="siberAgCanvas" aria-hidden="true"></canvas>
+
+    <div class="ust-kontrol">
+        <a href="../../index.html" class="kontrol-btn btn-geri"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
+        <button onclick="window.print()" class="kontrol-btn btn-indir"><i class="fas fa-download"></i> PDF Olarak İndir / Yazdır</button>
+    </div>
+
+    <div class="cv-sayfa">
+        <div class="cv-baslik">
+            <img src="../../images/vesikalik.jpg" alt="Emirhan Tokuşlu" class="cv-foto">
+            <div class="cv-kimlik">
+                <h1 id="cvAd">Emirhan Tokuşlu</h1>
+                <div class="unvan" id="cvSlogan">Öğrenen, Üreten, Keşfeden</div>
+                <div class="cv-iletisim-satir">
+                    <span><i class="fas fa-envelope"></i> <span id="cvEmail">info@emirhantokuslu.tech</span></span>
+                    <span><i class="fas fa-globe"></i> emirhantokuslu.tech</span>
+                    <span><i class="fab fa-github"></i> <span id="cvGithub">github.com/EmirhanTokuslu</span></span>
+                    <span><i class="fab fa-linkedin"></i> <span id="cvLinkedin">linkedin.com/in/emirhantokuslu</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cv-govde">
+            <section class="cv-bolum">
+                <h2>Hakkımda</h2>
+                <p class="cv-metin" id="cvHakkimda">Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.</p>
+            </section>
+
+            <div class="cv-iki-sutun">
+                <section class="cv-bolum">
+                    <h2>Deneyim & Gönüllü Çalışma</h2>
+                    <div
