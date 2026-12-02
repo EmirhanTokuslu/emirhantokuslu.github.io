@@ -627,7 +627,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -642,6 +642,30 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        // Sekme veya tarayıcı kapatıldığında oturumu otomatik sonlandırır
+        setPersistence(auth, browserSessionPersistence).catch(() => {});
+
+        // 10 dakika işlem yapılmazsa otomatik oturumu kapatır
+        const HAREKETSIZLIK_SURESI_MS = 10 * 60 * 1000;
+        let hareketsizlikSayaci = null;
+
+        function hareketsizlikSayaciniSifirla() {
+            clearTimeout(hareketsizlikSayaci);
+            if (!auth.currentUser) return;
+            hareketsizlikSayaci = setTimeout(async () => {
+                await signOut(auth);
+                const hataEl = document.getElementById("girisHata");
+                if (hataEl) {
+                    hataEl.textContent = "10 dakika işlem yapılmadığı için oturumunuz güvenlik amacıyla kapatıldı.";
+                    hataEl.style.display = "block";
+                }
+            }, HAREKETSIZLIK_SURESI_MS);
+        }
+
+        ["mousemove", "keydown", "click", "touchstart", "scroll"].forEach(olay => {
+            window.addEventListener(olay, hareketsizlikSayaciniSifirla, { passive: true });
+        });
 
         const girisEkrani = document.getElementById("girisEkrani");
         const yonetimAlani = document.getElementById("yonetimAlani");
@@ -726,11 +750,13 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
                 girisEkrani.style.display = "none";
                 yonetimAlani.style.display = "flex";
                 cikisBtn.style.display = "inline-flex";
+                hareketsizlikSayaciniSifirla();
                 sertifikalariYukle();
                 profiliYukle();
                 hakkimdaYukle();
                 mesajlariYukle();
             } else {
+                clearTimeout(hareketsizlikSayaci);
                 girisEkrani.style.display = "block";
                 yonetimAlani.style.display = "none";
                 cikisBtn.style.display = "none";
@@ -742,6 +768,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             const email = document.getElementById("emailInput").value;
             const sifre = document.getElementById("sifreInput").value;
             try {
+                await setPersistence(auth, browserSessionPersistence);
                 await signInWithEmailAndPassword(auth, email, sifre);
             } catch (err) {
                 const hataEl = document.getElementById("girisHata");
