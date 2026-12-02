@@ -210,6 +210,66 @@ footer {
     transform: translateY(-2px);
 }
 
+.mikro-gorun {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+
+.mikro-gorun.gorunur {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.kart,
+.kutu,
+.sertifika,
+.sertifika-kart {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kart:hover,
+.kutu:hover,
+.sertifika:hover,
+.sertifika-kart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(7, 26, 58, 0.22);
+}
+
+.sertifika,
+.sertifika-kart,
+.belge-cerceve {
+    overflow: hidden;
+}
+
+.sertifika img,
+.sertifika-kart img,
+.belge-cerceve img {
+    transition: transform 0.3s ease;
+}
+
+.sertifika:hover img,
+.sertifika-kart:hover img,
+.belge-cerceve:hover img {
+    transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mikro-gorun,
+    .mikro-gorun.gorunur,
+    .kart,
+    .kutu,
+    .sertifika,
+    .sertifika-kart,
+    .sertifika img,
+    .sertifika-kart img,
+    .belge-cerceve img {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
 @media (max-width: 780px) {
     .footer-ic {
         grid-template-columns: 1fr;
