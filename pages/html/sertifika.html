@@ -126,11 +126,12 @@
             gap: 10px;
             min-width: 0;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .sertifika-kart:hover {
             transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(7, 26, 58, 0.22);
         }
 
         .belge-cerceve {
@@ -152,6 +153,11 @@
             object-fit: contain;
             display: block;
             border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .sertifika-kart:hover .belge-cerceve img {
+            transform: scale(1.03);
         }
 
         .sertifika-metin {
@@ -173,6 +179,18 @@
             color: #1f5fd1;
             font-weight: bold;
             overflow-wrap: anywhere;
+        }
+
+        /* Mikro Scroll Görünme */
+        .mikro-gorun {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+        }
+
+        .mikro-gorun.gorunur {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* Skeleton Yükleme */
@@ -280,6 +298,17 @@
                 height: 170px;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .mikro-gorun,
+            .mikro-gorun.gorunur,
+            .sertifika-kart,
+            .belge-cerceve img {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -328,25 +357,25 @@
     </div>
 
     <footer id="iletisim" class="site-footer">
-    <div class="footer-ic">
-        <div class="footer-sol"></div>
-        <div class="footer-orta">
-            <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+        <div class="footer-ic">
+            <div class="footer-sol"></div>
+            <div class="footer-orta">
+                <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+            </div>
+            <div class="footer-sag">
+                <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
+                    <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
+                </a>
+                <ul class="footer-sosyal" id="footerSosyalListe">
+                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                    <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-sag">
-            <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
-                <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
-            </a>
-            <ul class="footer-sosyal" id="footerSosyalListe">
-                <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-                <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
-                <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
-            </ul>
-        </div>
-    </div>
-</footer>
+    </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -387,15 +416,73 @@
         let sertifikalar = [...statikSertifikalar];
         let seciliKurum = "Tümü";
         let aramaMetni = "";
+        let aktifListe = [];
+        let aktifModalIndex = -1;
 
         const gridEl = document.getElementById("sertifikaGrid");
         const sayacEl = document.getElementById("sertifikaSayisi");
         const aramaEl = document.getElementById("aramaKutusu");
+        const modal = document.getElementById("modalArka");
 
         function gorselYolunuBirlestir(yol) {
             if (!yol) return "../../images/logom.jpg";
             if (yol.startsWith("http") || yol.startsWith("../../") || yol.startsWith("/")) return yol;
             return "../../" + yol.replace(/^\/+/, "");
+        }
+
+        function modalAc(liste, index) {
+            if (!Array.isArray(liste) || liste.length === 0) return;
+            aktifListe = liste;
+            aktifModalIndex = (index + liste.length) % liste.length;
+
+            const secilen = aktifListe[aktifModalIndex];
+            if (!secilen) return;
+
+            document.getElementById("modalImg").src = gorselYolunuBirlestir(secilen.gorsel);
+            document.getElementById("modalAd").textContent = secilen.ad;
+            document.getElementById("modalKurum").textContent = secilen.kurum;
+            modal.classList.add("acik");
+        }
+
+        function modalKapat() {
+            modal.classList.remove("acik");
+            aktifModalIndex = -1;
+        }
+
+        function mikroAnimasyonlariBaslat() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const hedefler = document.querySelectorAll(
+                "main .kart, main .kutu, main .sertifika, main .sertifika-kart, .olay"
+            );
+            if (!hedefler.length) return;
+
+            const ekranYuksekligi = window.innerHeight || 800;
+
+            hedefler.forEach((el) => {
+                if (el.dataset.mikroHazir === "1") return;
+                el.dataset.mikroHazir = "1";
+
+                const rect = el.getBoundingClientRect();
+                if (rect.top < ekranYuksekligi * 0.92) {
+                    el.classList.add("gorunur");
+                } else {
+                    el.classList.add("mikro-gorun");
+                }
+            });
+
+            const gozlemci = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("gorunur");
+                        gozlemci.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".mikro-gorun:not(.gorunur)").forEach((el) => {
+                gozlemci.observe(el);
+            });
         }
 
         function skeletonGoster(adet = 6) {
@@ -441,14 +528,11 @@
 
             gridEl.querySelectorAll(".sertifika-kart").forEach(kart => {
                 kart.addEventListener("click", () => {
-                    const secilen = filtreli[Number(kart.dataset.idx)];
-                    if (!secilen) return;
-                    document.getElementById("modalImg").src = gorselYolunuBirlestir(secilen.gorsel);
-                    document.getElementById("modalAd").textContent = secilen.ad;
-                    document.getElementById("modalKurum").textContent = secilen.kurum;
-                    document.getElementById("modalArka").classList.add("acik");
+                    modalAc(filtreli, Number(kart.dataset.idx));
                 });
             });
+
+            mikroAnimasyonlariBaslat();
         }
 
         // İlk açılışta statik ön yükleme ile anında göster
@@ -499,49 +583,25 @@
             });
         });
 
-        const modal = document.getElementById("modalArka");
-        document.getElementById("modalKapat").addEventListener("click", () => modal.classList.remove("acik"));
+        document.getElementById("modalKapat").addEventListener("click", modalKapat);
         modal.addEventListener("click", (e) => {
-            if (e.target === modal) modal.classList.remove("acik");
+            if (e.target === modal) modalKapat();
         });
 
-        function mikroAnimasyonlariBaslat() {
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Klavye desteği: ESC ile kapatma, Sol/Sağ ok ile gezinme
+        document.addEventListener("keydown", (e) => {
+            if (!modal.classList.contains("acik") || aktifListe.length === 0) return;
 
-            const hedefler = document.querySelectorAll(
-                "main .kart, main .kutu, main .sertifika, main .sertifika-kart, .olay"
-            );
-            if (!hedefler.length) return;
-
-            const ekranYuksekligi = window.innerHeight || 800;
-
-            hedefler.forEach((el) => {
-                if (el.dataset.mikroHazir === "1") return;
-                el.dataset.mikroHazir = "1";
-
-                const rect = el.getBoundingClientRect();
-                if (rect.top < ekranYuksekligi * 0.92) {
-                    el.classList.add("gorunur");
-                } else {
-                    el.classList.add("mikro-gorun");
-                }
-            });
-
-            const gozlemci = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("gorunur");
-                        gozlemci.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12 });
-
-            document.querySelectorAll(".mikro-gorun:not(.gorunur)").forEach((el) => {
-                gozlemci.observe(el);
-            });
-        }
-
-        mikroAnimasyonlariBaslat();
+            if (e.key === "Escape") {
+                modalKapat();
+            } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                modalAc(aktifListe, aktifModalIndex - 1);
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                modalAc(aktifListe, aktifModalIndex + 1);
+            }
+        });
     </script>
 </body>
 </html>
