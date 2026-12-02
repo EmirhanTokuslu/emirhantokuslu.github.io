@@ -13,7 +13,7 @@
     <style>
         .iletisim-kapsayici {
             max-width: 960px;
-            margin: 32px auto;
+            margin: 32px auto 0;
             padding: 0 16px;
             display: grid;
             grid-template-columns: 1fr 1.35fr;
@@ -40,7 +40,6 @@
             gap: 8px;
         }
 
-        /* 3. Yanıt süresi ve çalışma durumu rozeti */
         .durum-kutusu {
             background: #ffffff;
             border: 1.5px solid #9ab8de;
@@ -61,7 +60,6 @@
             margin-bottom: 4px;
         }
 
-        /* 2. Tek tıkla kopyalanabilir iletişim satırı */
         .eposta-kutu {
             background: #ffffff;
             border: 1.5px solid #9ab8de;
@@ -146,7 +144,6 @@
             color: #0d1f3c;
         }
 
-        /* 1. İletişim türü etiketleri */
         .konu-secenekleri {
             display: flex;
             flex-wrap: wrap;
@@ -202,7 +199,6 @@
             border-color: #1f5fd1;
         }
 
-        /* 5. Karakter sayacı */
         .sayac-satiri {
             display: flex;
             justify-content: space-between;
@@ -263,13 +259,142 @@
             border: 1.5px solid #ef4444;
         }
 
+        /* 4. SIKÇA SORULAN SORULAR (SSS / ACCORDION) */
+        .sss-kapsayici {
+            max-width: 960px;
+            margin: 26px auto 38px;
+            padding: 0 16px;
+        }
+
+        .sss-karti {
+            background: #dde8f6;
+            border: 2px solid #3b8cff;
+            border-radius: 12px;
+            padding: 24px 22px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            color: #0d1f3c;
+        }
+
+        .sss-baslik-alani {
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #b8cfea;
+        }
+
+        .sss-baslik-alani h2 {
+            font-size: 20px;
+            color: #0d1f3c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .sss-baslik-alani p {
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        .sss-liste {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sss-oge {
+            background: #ffffff;
+            border: 1.5px solid #9ab8de;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+        }
+
+        .sss-oge.acik {
+            border-color: #1f5fd1;
+            box-shadow: 0 6px 18px rgba(31, 95, 209, 0.14);
+        }
+
+        .sss-soru-btn {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: bold;
+            color: #0d1f3c;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .sss-soru-btn:hover {
+            background: #f3f8ff;
+        }
+
+        .sss-oge.acik .sss-soru-btn {
+            color: #1f5fd1;
+            background: #eef5ff;
+        }
+
+        .sss-ikon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e0ecff;
+            color: #1f5fd1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 13px;
+            transition: transform 0.28s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .sss-oge.acik .sss-ikon {
+            background: #1f5fd1;
+            color: #ffffff;
+            transform: rotate(45deg);
+        }
+
+        .sss-cevap-kapsayici {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease;
+        }
+
+        .sss-oge.acik .sss-cevap-kapsayici {
+            grid-template-rows: 1fr;
+        }
+
+        .sss-cevap-ic {
+            overflow: hidden;
+        }
+
+        .sss-cevap-metin {
+            padding: 0 18px 16px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1e293b;
+            border-top: 1px solid #e2ecf8;
+            padding-top: 12px;
+        }
+
         @media (max-width: 780px) {
             .iletisim-kapsayici {
                 grid-template-columns: 1fr;
-                margin: 20px auto;
+                margin: 20px auto 0;
             }
             .hizli-sosyal {
                 grid-template-columns: 1fr;
+            }
+            .sss-soru-btn {
+                font-size: 14px;
+                padding: 14px 15px;
             }
         }
     </style>
@@ -287,7 +412,6 @@
 
     <main>
         <div class="iletisim-kapsayici">
-            <!-- SOL KART: DURUM, KOPYALANABİLİR E-POSTA VE HIZLI BAĞLANTILAR (2 & 3) -->
             <aside class="bilgi-karti">
                 <h2><i class="fas fa-address-card"></i> İletişim Bilgileri</h2>
 
@@ -319,12 +443,10 @@
                 </div>
             </aside>
 
-            <!-- SAĞ KART: GELİŞMİŞ İLETİŞİM FORMU (1 & 5) -->
             <section class="form-karti">
                 <h2><i class="fas fa-paper-plane"></i> Mesaj Gönder</h2>
 
                 <form id="iletisimFormu">
-                    <!-- Honeypot (bot tuzağı - görünmez alan) -->
                     <input type="text" id="webSiteGizli" name="website" style="display:none;" tabindex="-1" autocomplete="off">
 
                     <div class="form-grup">
@@ -376,11 +498,100 @@
                 </form>
             </section>
         </div>
+
+        <!-- SIKÇA SORULAN SORULAR (1, 2, 3, 5) -->
+        <section class="sss-kapsayici" aria-label="Sıkça Sorulan Sorular">
+            <div class="sss-karti">
+                <div class="sss-baslik-alani">
+                    <h2><i class="fas fa-circle-question"></i> Sıkça Sorulan Sorular</h2>
+                    <p>Yazılım projeleri, staj fırsatları ve iletişim süreciyle ilgili merak edilenler.</p>
+                </div>
+
+                <div class="sss-liste">
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" aria-expanded="false">
+                            <span>Hangi konularda seninle iletişime geçebilirim?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Yazılım geliştirme projeleri, staj veya iş fırsatları, web arayüzü çalışmaları, donanım/teknik destek soruları, iş birlikleri ve genel görüş/öneriler için iletişime geçebilirsin.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" aria-expanded="false">
+                            <span>Mesajlara ne kadar sürede dönüş yapıyorsun?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Gelen mesajlara genellikle <strong>24–48 saat</strong> içinde dönüş yapıyorum. Ders ve proje yoğunluğuna göre nadiren biraz uzayabilse de okunmayan hiçbir mesajı cevapsız bırakmamaya özen gösteriyorum.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" aria-expanded="false">
+                            <span>Şu an yeni projelere, staj veya iş birliklerine açık mısın?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Evet; özellikle yazılım geliştirme, web teknolojileri, teknik destek ve öğrenme/üretme odaklı projelerde yeni fırsatlara ve iş birliklerine açığım.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" aria-expanded="false">
+                            <span>CV'ni, eğitim geçmişini ve sertifikalarını nereden inceleyebilirim?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Eğitim ve deneyim detaylarına <strong>CV</strong> ve <strong>Hakkımda</strong> sayfalarından, aldığım eğitimlere ait belgelere ise <strong>Sertifikalarım</strong> sekmesinden doğrudan ulaşabilirsin.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer>
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
     </footer>
+
+    <script>
+        // SSS Açılır-Kapanır Akordiyon Kontrolü
+        document.querySelectorAll(".sss-soru-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const mevcutOge = btn.closest(".sss-oge");
+                const suAnAcikMi = mevcutOge.classList.contains("acik");
+
+                document.querySelectorAll(".sss-oge").forEach((oge) => {
+                    oge.classList.remove("acik");
+                    const icBtn = oge.querySelector(".sss-soru-btn");
+                    if (icBtn) icBtn.setAttribute("aria-expanded", "false");
+                });
+
+                if (!suAnAcikMi) {
+                    mevcutOge.classList.add("acik");
+                    btn.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+    </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -396,7 +607,6 @@
         });
         const db = getFirestore(app);
 
-        // Profil ayarlarından e-posta ve sosyal bağlantıları güncelle
         async function iletisimBilgileriniYukle() {
             try {
                 const snap = await getDoc(doc(db, "ayarlar", "profil"));
@@ -415,7 +625,6 @@
         }
         iletisimBilgileriniYukle();
 
-        // Tek tıkla e-posta kopyalama
         const kopyalaBtn = document.getElementById("kopyalaBtn");
         const kopyalaYazi = document.getElementById("kopyalaYazi");
         kopyalaBtn.addEventListener("click", async () => {
@@ -433,7 +642,6 @@
             }
         });
 
-        // Karakter sayacı
         const mesajInput = document.getElementById("gonderenMesaj");
         const sayacEl = document.getElementById("karakterSayaci");
         function sayaciGuncelle() {
@@ -441,7 +649,6 @@
         }
         mesajInput.addEventListener("input", sayaciGuncelle);
 
-        // Form gönderimi + spam/bekleme kontrolü
         const form = document.getElementById("iletisimFormu");
         const gonderBtn = document.getElementById("gonderBtn");
         const durumEl = document.getElementById("formDurum");
@@ -455,7 +662,6 @@
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
 
-            // Bot alanı doluysa engelle
             if (document.getElementById("webSiteGizli").value.trim() !== "") return;
 
             const sonGonderim = Number(localStorage.getItem("emirhan_son_mesaj_zaman") || 0);
