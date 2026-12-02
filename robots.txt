@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /pages/html/admin/
+Disallow: /pages/html/admin.html
 
 Sitemap: https://emirhantokuslu.tech/sitemap.xml
