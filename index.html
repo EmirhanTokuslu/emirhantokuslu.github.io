@@ -109,7 +109,6 @@
             background: #1447a6;
             transform: translateY(-2px);
         }
-        /* SİBER TERMINAL İMLEÇ ANİMASYONU */
         .terminal-imlec {
             display: inline-block;
             color: #1f5fd1;
@@ -197,7 +196,6 @@
         <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span> 
     </footer>
 
-    <script src="pages/js/site-ayarlar.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -217,7 +215,7 @@
         document.querySelector("footer span").addEventListener("click", () => {
             tiklamaSayaci++;
             if (tiklamaSayaci === 3) {
-                window.location.href = "admin/index.html";
+                window.location.href = "pages/html/admin/index.html";
             }
             setTimeout(() => { tiklamaSayaci = 0; }, 1500);
         });
@@ -249,12 +247,9 @@
             const snap = await getDoc(doc(db, "ayarlar", "profil"));
             if (snap.exists()) {
                 const p = snap.data();
-                const aktifDil = localStorage.getItem("emirhan_dil") || "tr";
                 if (p.ad) document.querySelector(".kart h1").textContent = p.ad;
-                if (aktifDil === "tr") {
-                    if (p.slogan) daktiloYaz(p.slogan);
-                    if (p.biyo) document.querySelectorAll(".kart p")[1].textContent = p.biyo;
-                }
+                if (p.slogan) daktiloYaz(p.slogan);
+                if (p.biyo) document.querySelectorAll(".kart p")[1].textContent = p.biyo;
                 
                 const linkler = document.querySelectorAll(".sosyal a");
                 if (p.github && linkler[0]) linkler[0].href = p.github;
