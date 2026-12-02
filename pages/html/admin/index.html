@@ -657,7 +657,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -673,8 +673,22 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Sekme veya tarayıcı kapatıldığında oturumu otomatik sonlandırır
-        setPersistence(auth, browserSessionPersistence).catch(() => {});
+        // Oturum yalnızca sayfa açık olduğu sürece RAM'de tutulur (yenileme veya çıkışta sıfırlanır)
+        setPersistence(auth, inMemoryPersistence).catch(() => {});
+
+        // Sayfadan ayrılınca, sekme kapanınca veya geri tuşuna basılınca oturumu anında kapat
+        function oturumuAnindaKapat() {
+            if (auth.currentUser) {
+                signOut(auth).catch(() => {});
+            }
+        }
+        window.addEventListener("pagehide", oturumuAnindaKapat);
+        window.addEventListener("beforeunload", oturumuAnindaKapat);
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "hidden") {
+                oturumuAnindaKapat();
+            }
+        });
 
         // 10 dakika işlem yapılmazsa otomatik oturumu kapatır
         const HAREKETSIZLIK_SURESI_MS = 10 * 60 * 1000;
@@ -798,8 +812,9 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             const email = document.getElementById("emailInput").value;
             const sifre = document.getElementById("sifreInput").value;
             try {
-                await setPersistence(auth, browserSessionPersistence);
+                await setPersistence(auth, inMemoryPersistence);
                 await signInWithEmailAndPassword(auth, email, sifre);
+                document.getElementById("girisFormu").reset();
             } catch (err) {
                 const hataEl = document.getElementById("girisHata");
                 hataEl.textContent = "Hatalı e-posta veya şifre!";
