@@ -18,6 +18,7 @@
             color: #1e293b;
             padding: 28px 18px;
             min-height: 100vh;
+            overflow-x: hidden;
         }
         .ust-kontrol {
             max-width: 820px;
@@ -78,16 +79,22 @@
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
             flex-shrink: 0;
         }
+        .cv-kimlik {
+            min-width: 0;
+            flex: 1;
+        }
         .cv-kimlik h1 {
             font-size: 28px;
             letter-spacing: 0.5px;
             margin-bottom: 4px;
+            overflow-wrap: anywhere;
         }
         .cv-kimlik .unvan {
             font-size: 15px;
             color: #93c5fd;
             font-weight: bold;
             margin-bottom: 12px;
+            overflow-wrap: anywhere;
         }
         .cv-iletisim-satir {
             display: flex;
@@ -100,9 +107,11 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            overflow-wrap: anywhere;
         }
         .cv-iletisim-satir i {
             color: #60a5fa;
+            flex-shrink: 0;
         }
 
         .cv-govde {
@@ -110,6 +119,9 @@
             display: flex;
             flex-direction: column;
             gap: 22px;
+        }
+        .cv-bolum {
+            min-width: 0;
         }
         .cv-bolum h2 {
             font-size: 15px;
@@ -124,29 +136,40 @@
             font-size: 13.5px;
             line-height: 1.55;
             color: #334155;
+            overflow-wrap: anywhere;
         }
         .cv-iki-sutun {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 24px;
+            align-items: start;
+        }
+        .cv-liste-grubu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
         .cv-madde {
-            margin-bottom: 12px;
             padding-left: 10px;
             border-left: 3px solid #3b8cff;
+            min-width: 0;
+            break-inside: avoid;
         }
         .cv-madde h3 {
             font-size: 14.5px;
             color: #0d1f3c;
+            overflow-wrap: anywhere;
         }
         .cv-madde .alt {
             font-size: 13px;
             color: #475569;
+            overflow-wrap: anywhere;
         }
         .cv-madde .tarih {
             font-size: 12px;
             color: #1f5fd1;
             font-weight: bold;
+            margin-top: 2px;
         }
 
         .cv-yetenek-izgara {
@@ -154,13 +177,17 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 12px 22px;
         }
-        .cv-yetenek-kutu { font-size: 13px; }
+        .cv-yetenek-kutu { font-size: 13px; min-width: 0; break-inside: avoid; }
         .cv-yetenek-ust {
             display: flex;
             justify-content: space-between;
+            gap: 8px;
             font-weight: bold;
             margin-bottom: 4px;
             color: #0d1f3c;
+        }
+        .cv-yetenek-ust span:first-child {
+            overflow-wrap: anywhere;
         }
         .cv-bar {
             height: 6px;
@@ -182,14 +209,18 @@
         .cv-sertifika-item {
             padding-left: 10px;
             border-left: 2.5px solid #3b8cff;
+            min-width: 0;
+            break-inside: avoid;
         }
         .cv-sertifika-item strong {
             display: block;
             color: #0d1f3c;
+            overflow-wrap: anywhere;
         }
         .cv-sertifika-item span {
             color: #64748b;
             font-size: 11.5px;
+            overflow-wrap: anywhere;
         }
 
         @media print {
@@ -237,14 +268,14 @@
             <div class="cv-iki-sutun">
                 <section class="cv-bolum">
                     <h2>Deneyim & Gönüllü Çalışma</h2>
-                    <div id="cvDeneyimListe">
+                    <div class="cv-liste-grubu" id="cvDeneyimListe">
                         <div class="cv-madde">
                             <h3>BT Envanter Yönetimi Stajyeri</h3>
                             <div class="alt">LC Waikiki · Stajyer (İstanbul · Ofiste)</div>
                             <div class="tarih">Eyl 2025 – Haz 2026</div>
                         </div>
                     </div>
-                    <div id="cvGonulluListe">
+                    <div class="cv-liste-grubu" id="cvGonulluListe" style="margin-top: 10px;">
                         <div class="cv-madde">
                             <h3>Mobile App Beta Tester (Gönüllü Çalışma)</h3>
                             <div class="alt">GoDork (Tuncay Erol) · Bilim ve Teknoloji</div>
@@ -256,15 +287,17 @@
 
                 <section class="cv-bolum">
                     <h2>Eğitim</h2>
-                    <div class="cv-madde">
-                        <h3>Mehmet Akif Ersoy Üniversitesi</h3>
-                        <div class="alt">Bilgisayar Programcılığı (Computer Programming)</div>
-                        <div class="tarih">Eyl 2026 – Haz 2028</div>
-                    </div>
-                    <div class="cv-madde">
-                        <h3>Dündar Uçar Mesleki ve Teknik Anadolu Lisesi</h3>
-                        <div class="alt">Bilişim Teknolojileri (Information Technologies)</div>
-                        <div class="tarih">Eyl 2022 – Haz 2026</div>
+                    <div class="cv-liste-grubu">
+                        <div class="cv-madde">
+                            <h3>Mehmet Akif Ersoy Üniversitesi</h3>
+                            <div class="alt">Bilgisayar Programcılığı (Computer Programming)</div>
+                            <div class="tarih">Eyl 2026 – Haz 2028</div>
+                        </div>
+                        <div class="cv-madde">
+                            <h3>Dündar Uçar Mesleki ve Teknik Anadolu Lisesi</h3>
+                            <div class="alt">Bilişim Teknolojileri (Information Technologies)</div>
+                            <div class="tarih">Eyl 2022 – Haz 2026</div>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -317,13 +350,24 @@
             { ad: "Donanım ve Teknik Destek", yuzde: 90 }
         ];
 
+        function metniGuvenliSatirYap(metin) {
+            return String(metin || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\n/g, "<br>");
+        }
+
         function yetenekleriCiz(liste) {
-            document.getElementById("cvYetenekler").innerHTML = liste.map(y => `
-                <div class="cv-yetenek-kutu">
-                    <div class="cv-yetenek-ust"><span>${y.ad}</span><span>%${y.yuzde}</span></div>
-                    <div class="cv-bar"><div class="cv-bar-ic" style="width:${y.yuzde}%"></div></div>
-                </div>
-            `).join("");
+            document.getElementById("cvYetenekler").innerHTML = liste.map(y => {
+                const oran = Math.max(0, Math.min(100, Number(y.yuzde) || 0));
+                return `
+                    <div class="cv-yetenek-kutu">
+                        <div class="cv-yetenek-ust"><span>${metniGuvenliSatirYap(y.ad)}</span><span>%${oran}</span></div>
+                        <div class="cv-bar"><div class="cv-bar-ic" style="width:${oran}%"></div></div>
+                    </div>
+                `;
+            }).join("");
         }
 
         async function cvVerileriniDoldur() {
@@ -336,34 +380,34 @@
                     if (p.ad) document.getElementById("cvAd").textContent = p.ad;
                     if (p.slogan) document.getElementById("cvSlogan").textContent = p.slogan;
                     if (p.email) document.getElementById("cvEmail").textContent = p.email;
-                    if (p.github) document.getElementById("cvGithub").textContent = p.github.replace("https://", "");
-                    if (p.linkedin) document.getElementById("cvLinkedin").textContent = p.linkedin.replace("https://www.", "").replace("https://", "");
+                    if (p.github) document.getElementById("cvGithub").textContent = p.github.replace(/^https?:\/\//, "");
+                    if (p.linkedin) document.getElementById("cvLinkedin").textContent = p.linkedin.replace(/^https?:\/\/(www\.)?/, "");
                 }
 
                 const hakSnap = await getDoc(doc(db, "ayarlar", "hakkimda"));
                 if (hakSnap.exists()) {
                     const h = hakSnap.data();
-                    if (h.yazi) document.getElementById("cvHakkimda").innerHTML = h.yazi.replace(/\n/g, "<br>");
+                    if (h.yazi) document.getElementById("cvHakkimda").innerHTML = metniGuvenliSatirYap(h.yazi);
                     if (h.yetenekler && h.yetenekler.length > 0) {
                         yetenekleriCiz(h.yetenekler);
                     }
                     if (h.deneyimler && h.deneyimler.length > 0) {
                         document.getElementById("cvDeneyimListe").innerHTML = h.deneyimler.map(d => `
                             <div class="cv-madde">
-                                <h3>${d.pozisyon}</h3>
-                                <div class="alt">${d.kurum}</div>
-                                <div class="tarih">${d.tarih}</div>
-                                ${d.aciklama ? `<div class="alt" style="margin-top:3px; font-size:12px;">${d.aciklama}</div>` : ''}
+                                <h3>${metniGuvenliSatirYap(d.pozisyon)}</h3>
+                                <div class="alt">${metniGuvenliSatirYap(d.kurum)}</div>
+                                <div class="tarih">${metniGuvenliSatirYap(d.tarih)}</div>
+                                ${d.aciklama ? `<div class="alt" style="margin-top:3px; font-size:12px;">${metniGuvenliSatirYap(d.aciklama)}</div>` : ''}
                             </div>
                         `).join("");
                     }
                     if (h.gonullu && h.gonullu.length > 0) {
                         document.getElementById("cvGonulluListe").innerHTML = h.gonullu.map(g => `
                             <div class="cv-madde">
-                                <h3>${g.rol} (Gönüllü Çalışma)</h3>
-                                <div class="alt">${g.kurum}</div>
-                                <div class="tarih">${g.tarih}</div>
-                                ${g.aciklama ? `<div class="alt" style="margin-top:3px; font-size:12px;">${g.aciklama}</div>` : ''}
+                                <h3>${metniGuvenliSatirYap(g.rol)} (Gönüllü Çalışma)</h3>
+                                <div class="alt">${metniGuvenliSatirYap(g.kurum)}</div>
+                                <div class="tarih">${metniGuvenliSatirYap(g.tarih)}</div>
+                                ${g.aciklama ? `<div class="alt" style="margin-top:3px; font-size:12px;">${metniGuvenliSatirYap(g.aciklama)}</div>` : ''}
                             </div>
                         `).join("");
                     }
@@ -376,6 +420,7 @@
 
                 sertSnap.forEach(d => {
                     const veri = d.data();
+                    if (!veri || !veri.ad) return;
                     const anahtar = veri.ad.trim().toLowerCase();
                     if (!gorulenAdlar.has(anahtar)) {
                         gorulenAdlar.add(anahtar);
@@ -386,8 +431,8 @@
                 document.getElementById("cvSertifikaSayisi").textContent = sertListe.length;
                 document.getElementById("cvSertifikalar").innerHTML = sertListe.map(s => `
                     <div class="cv-sertifika-item">
-                        <strong>${s.ad}</strong>
-                        <span>${s.kurum}</span>
+                        <strong>${metniGuvenliSatirYap(s.ad)}</strong>
+                        <span>${metniGuvenliSatirYap(s.kurum)}</span>
                     </div>
                 `).join("");
             } catch (err) {
