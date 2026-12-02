@@ -300,6 +300,20 @@
             font-size: 12px;
             color: #64748b;
         }
+
+        .mesaj-konu-rozet {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+        
         .mesaj-icerik {
             font-size: 14px;
             color: #1e293b;
@@ -1104,18 +1118,39 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
         // --- SEKME 4: GELEN MESAJLAR ---
         async function mesajlariYukle() {
-            const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
-            const snapshot = await getDocs(q);
-            const listeEl = document.getElementById("gelenMesajListesi");
-            const mesajlar = [];
-            snapshot.forEach(d => mesajlar.push({ id: d.id, ...d.data() }));
+    const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
+    const snapshot = await getDocs(q);
+    const listeEl = document.getElementById("gelenMesajListesi");
+    const mesajlar = [];
+    snapshot.forEach(d => mesajlar.push({ id: d.id, ...d.data() }));
 
-            document.getElementById("mesajSayisi").textContent = mesajlar.length;
+    document.getElementById("mesajSayisi").textContent = mesajlar.length;
 
-            if (mesajlar.length === 0) {
-                listeEl.innerHTML = "<p>Henüz iletişim formundan gelen mesaj bulunmuyor.</p>";
-                return;
-            }
+    if (mesajlar.length === 0) {
+        listeEl.innerHTML = "<p>Henüz iletişim formundan gelen mesaj bulunmuyor.</p>";
+        return;
+    }
+
+    listeEl.innerHTML = mesajlar.map(m => {
+        const konuEtiketi = m.konu || "Genel";
+        return `
+            <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
+                <div class="mesaj-ust">
+                    <div>
+                        <div class="mesaj-gonderen">${m.ad} <span style="font-weight:normal; font-size:13px; color:#1f5fd1;">(${m.email})</span></div>
+                        <div class="mesaj-tarih">${m.tarih || ''} ${m.okundu ? '· Okundu' : '· 🟢 Yeni Mesaj'}</div>
+                        <span class="mesaj-konu-rozet"><i class="fas fa-tag"></i> ${konuEtiketi}</span>
+                    </div>
+                    <div class="satir-islemler">
+                        ${!m.okundu ? `<button class="btn btn-duzenle" onclick="mesajOkunduYap('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
+                        <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="mesaj-icerik">${m.mesaj}</div>
+            </div>
+        `;
+    }).join("");
+}
 
             listeEl.innerHTML = mesajlar.map(m => `
                 <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
