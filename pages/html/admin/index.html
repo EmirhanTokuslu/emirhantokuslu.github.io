@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
     <title>Yönetim Paneli | Emirhan Tokuşlu</title>
     <link rel="icon" type="image/jpeg" href="../../../images/logom.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -45,6 +47,8 @@
             align-items: center;
             gap: 10px;
             min-width: 0;
+            cursor: pointer;
+            user-select: none;
         }
 
         .durum-nokta {
@@ -369,6 +373,7 @@
             border-top: 2.5px solid #3b8cff;
             font-size: 14px;
             text-align: center;
+            user-select: none;
         }
 
         @media (max-width: 900px) {
@@ -439,7 +444,7 @@
 <body>
 
     <header>
-        <div class="panel-baslik">
+        <div class="panel-baslik" id="panelBaslikTetik" title="Gizli panel kısayolu">
             <span class="durum-nokta"></span>
             <span>EMIRHANTOKUSLU.TECH // YÖNETİM PANELİ</span>
         </div>
@@ -475,7 +480,15 @@
                     <label>Şifre</label>
                     <input type="password" id="sifreInput" placeholder="••••••••" required>
                 </div>
-                <button type="submit" class="btn btn-birincil"><i class="fas fa-sign-in-alt"></i> Sisteme Giriş Yap</button>
+                <button type="submit" id="girisSubmitBtn" class="btn btn-birincil"><i class="fas fa-sign-in-alt"></i> Sisteme Giriş Yap</button>
+            </form>
+
+            <form id="mfaDogrulamaFormu" style="display:none; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid #b8cfea;">
+                <div class="form-grup">
+                    <label><i class="fas fa-key"></i> 2FA Doğrulama Kodu</label>
+                    <input type="text" id="mfaKodInput" inputmode="numeric" maxlength="8" placeholder="6 haneli kod" required>
+                </div>
+                <button type="submit" class="btn btn-birincil"><i class="fas fa-check-double"></i> 2FA Kodunu Doğrula</button>
             </form>
         </section>
 
@@ -639,14 +652,39 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         </div>
     </div>
 
-    <footer>
+    <footer id="adminFooterTetik">
         <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU — Admin CMS</span>
     </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            onAuthStateChanged,
+            signOut,
+            setPersistence,
+            inMemoryPersistence,
+            getMultiFactorResolver,
+            TotpMultiFactorGenerator
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            getDocs,
+            doc,
+            updateDoc,
+            deleteDoc,
+            setDoc,
+            getDoc,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import {
+            initializeAppCheck,
+            ReCaptchaV3Provider
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
@@ -657,15 +695,59 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
         };
 
+        // Firebase App Check reCAPTCHA v3 site anahtarını tanımlarsanız otomatik etkinleşir
+        const APP_CHECK_SITE_KEY = "";
+
         const girisEkrani = document.getElementById("girisEkrani");
         const yonetimAlani = document.getElementById("yonetimAlani");
         const cikisBtn = document.getElementById("cikisBtn");
         const cokluSekmeUyarisi = document.getElementById("cokluSekmeUyarisi");
         const oturumuDevralBtn = document.getElementById("oturumuDevralBtn");
+        const mfaForm = document.getElementById("mfaDogrulamaFormu");
+        let mfaResolver = null;
         let tumSertifikalar = [];
         let sekmeKilitliMi = false;
         let silinecekHedef = null;
         let kaydedilmemisDegisiklikVar = false;
+
+        // 3 tıklama tetikleyici (gizlilik katmanı korunur; asıl güvenlik Firebase Auth + Firestore kurallarındadır)
+        let gizliTikSayaci = 0;
+        let gizliTikZamanlayici = null;
+        function ucTikTetikle() {
+            gizliTikSayaci += 1;
+            clearTimeout(gizliTikZamanlayici);
+            gizliTikZamanlayici = setTimeout(() => { gizliTikSayaci = 0; }, 1200);
+            if (gizliTikSayaci >= 3) {
+                gizliTikSayaci = 0;
+                const emailEl = document.getElementById("emailInput");
+                if (emailEl && girisEkrani.style.display !== "none") {
+                    emailEl.focus();
+                }
+            }
+        }
+        document.getElementById("adminFooterTetik").addEventListener("click", ucTikTetikle);
+        document.getElementById("panelBaslikTetik").addEventListener("click", ucTikTetikle);
+
+        // Brute-force / hızlı tekrar deneme koruması (istemci tarafı ek önlemi)
+        const MAX_HATALI_GIRIS = 5;
+        const KİLİT_SURESI_MS = 60 * 1000;
+        function girisKilidiKalanSn() {
+            const kilitBitis = Number(sessionStorage.getItem("emirhan_giris_kilit_bitis") || 0);
+            const kalan = kilitBitis - Date.now();
+            return kalan > 0 ? Math.ceil(kalan / 1000) : 0;
+        }
+        function hataliGirisKaydet() {
+            const mevcut = Number(sessionStorage.getItem("emirhan_hatali_giris") || 0) + 1;
+            sessionStorage.setItem("emirhan_hatali_giris", String(meviet = mevcut));
+            if (mevcut >= MAX_HATALI_GIRIS) {
+                sessionStorage.setItem("emirhan_giris_kilit_bitis", String(Date.now() + KİLİT_SURESI_MS));
+                sessionStorage.setItem("emirhan_hatali_giris", "0");
+            }
+        }
+        function basariliGirisTemizle() {
+            sessionStorage.removeItem("emirhan_hatali_giris");
+            sessionStorage.removeItem("emirhan_giris_kilit_bitis");
+        }
 
         const sekmeId = Date.now() + "-" + Math.random().toString(36).slice(2);
         let kanal = null;
@@ -677,6 +759,17 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         let kalpAtisi;
 
         const app = initializeApp(firebaseConfig);
+        if (APP_CHECK_SITE_KEY) {
+            try {
+                initializeAppCheck(app, {
+                    provider: new ReCaptchaV3Provider(APP_CHECK_SITE_KEY),
+                    isTokenAutoRefreshEnabled: true
+                });
+            } catch (e) {
+                console.warn("App Check başlatılamadı:", e);
+            }
+        }
+
         const auth = getAuth(app);
         const db = getFirestore(app);
 
@@ -817,6 +910,9 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         onAuthStateChanged(auth, (user) => {
             if (sekmeKilitliMi) return;
             if (user) {
+                basariliGirisTemizle();
+                mfaForm.style.display = "none";
+                mfaResolver = null;
                 girisEkrani.style.display = "none";
                 yonetimAlani.style.display = "flex";
                 cikisBtn.style.display = "inline-flex";
@@ -835,15 +931,61 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
         document.getElementById("girisFormu").addEventListener("submit", async (e) => {
             e.preventDefault();
-            const email = document.getElementById("emailInput").value;
+            const hataEl = document.getElementById("girisHata");
+            const kalanSn = girisKilidiKalanSn();
+            if (kalanSn > 0) {
+                hataEl.textContent = `Çok fazla hatalı deneme yapıldı. Lütfen ${kalanSn} saniye bekleyin.`;
+                hataEl.style.display = "block";
+                return;
+            }
+
+            const email = document.getElementById("emailInput").value.trim();
             const sifre = document.getElementById("sifreInput").value;
             try {
                 await setPersistence(auth, inMemoryPersistence);
                 await signInWithEmailAndPassword(auth, email, sifre);
+                hataEl.style.display = "none";
                 document.getElementById("girisFormu").reset();
             } catch (err) {
-                const hataEl = document.getElementById("girisHata");
+                if (err?.code === "auth/multi-factor-auth-required") {
+                    mfaResolver = getMultiFactorResolver(auth, err);
+                    mfaForm.style.display = "block";
+                    hataEl.textContent = "2FA etkin: Lütfen doğrulayıcı uygulamanızdaki kodu girin.";
+                    hataEl.className = "bildirim basari";
+                    hataEl.style.display = "block";
+                    document.getElementById("mfaKodInput").focus();
+                    return;
+                }
+                hataliGirisKaydet();
+                hataEl.className = "bildirim hata";
                 hataEl.textContent = "Hatalı e-posta veya şifre!";
+                hataEl.style.display = "block";
+            }
+        });
+
+        mfaForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const hataEl = document.getElementById("girisHata");
+            if (!mfaResolver) return;
+
+            const kod = document.getElementById("mfaKodInput").value.trim();
+            const totpHint = mfaResolver.hints.find(
+                h => h.factorId === TotpMultiFactorGenerator.FACTOR_ID
+            );
+
+            try {
+                if (!totpHint) {
+                    throw new Error("Desteklenmeyen 2FA yöntemi");
+                }
+                const assertion = TotpMultiFactorGenerator.assertionForSignIn(totpHint.uid, kod);
+                await mfaResolver.resolveSignIn(assertion);
+                mfaResolver = null;
+                mfaForm.reset();
+                mfaForm.style.display = "none";
+                document.getElementById("girisFormu").reset();
+            } catch (err) {
+                hataEl.className = "bildirim hata";
+                hataEl.textContent = "2FA doğrulama kodu geçersiz!";
                 hataEl.style.display = "block";
             }
         });
@@ -906,6 +1048,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
         document.getElementById("sertifikaFormu").addEventListener("submit", async (e) => {
             e.preventDefault();
+            if (!auth.currentUser) return;
             const id = document.getElementById("duzenleId").value;
             const veri = {
                 ad: document.getElementById("sertifikaAdi").value,
@@ -974,6 +1117,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
         document.getElementById("profilFormu").addEventListener("submit", async (e) => {
             e.preventDefault();
+            if (!auth.currentUser) return;
             await setDoc(doc(db, "ayarlar", "profil"), {
                 ad: document.getElementById("profilAd").value,
                 slogan: document.getElementById("profilSlogan").value,
@@ -1108,6 +1252,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
 
         document.getElementById("hakkimdaFormu").addEventListener("submit", async (e) => {
             e.preventDefault();
+            if (!auth.currentUser) return;
             const yetenekler = [];
             document.querySelectorAll("#yetenekDuzenleListesi .dinamik-satir").forEach(satir => {
                 const ad = satir.querySelector(".yetenek-ad").value.trim();
@@ -1144,41 +1289,52 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         });
 
         async function mesajlariYukle() {
-            const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
-            const snapshot = await getDocs(q);
             const listeEl = document.getElementById("gelenMesajListesi");
-            const mesajlar = [];
-            snapshot.forEach(d => mesajlar.push({ id: d.id, ...d.data() }));
-
-            document.getElementById("mesajSayisi").textContent = mesajlar.length;
-
-            if (mesajlar.length === 0) {
-                listeEl.innerHTML = "<p>Henüz iletişim formundan gelen mesaj bulunmuyor.</p>";
+            if (!auth.currentUser) {
+                listeEl.innerHTML = "<p>Mesajları görüntülemek için yetkili girişi gereklidir.</p>";
                 return;
             }
 
-            listeEl.innerHTML = mesajlar.map(m => {
-                const konuEtiketi = m.konu || "Genel";
-                return `
-                    <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
-                        <div class="mesaj-ust">
-                            <div>
-                                <div class="mesaj-gonderen">${m.ad} <span style="font-weight:normal; font-size:13px; color:#1f5fd1;">(${m.email})</span></div>
-                                <div class="mesaj-tarih">${m.tarih || ''} ${m.okundu ? '· Okundu' : '· 🟢 Yeni Mesaj'}</div>
-                                <span class="mesaj-konu-rozet"><i class="fas fa-tag"></i> ${konuEtiketi}</span>
+            try {
+                const q = query(collection(db, "mesajlar"), orderBy("zaman", "desc"));
+                const snapshot = await getDocs(q);
+                const mesajlar = [];
+                snapshot.forEach(d => mesajlar.push({ id: d.id, ...d.data() }));
+
+                document.getElementById("mesajSayisi").textContent = mesajlar.length;
+
+                if (mesajlar.length === 0) {
+                    listeEl.innerHTML = "<p>Henüz iletişim formundan gelen mesaj bulunmuyor.</p>";
+                    return;
+                }
+
+                listeEl.innerHTML = mesajlar.map(m => {
+                    const konuEtiketi = m.konu || "Genel";
+                    return `
+                        <div class="mesaj-kart ${m.okundu ? '' : 'okunmamis'}">
+                            <div class="mesaj-ust">
+                                <div>
+                                    <div class="mesaj-gonderen">${m.ad} <span style="font-weight:normal; font-size:13px; color:#1f5fd1;">(${m.email})</span></div>
+                                    <div class="mesaj-tarih">${m.tarih || ''} ${m.okundu ? '· Okundu' : '· 🟢 Yeni Mesaj'}</div>
+                                    <span class="mesaj-konu-rozet"><i class="fas fa-tag"></i> ${konuEtiketi}</span>
+                                </div>
+                                <div class="satir-islemler">
+                                    ${!m.okundu ? `<button class="btn btn-duzenle" onclick="mesajOkunduYap('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
+                                    <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
+                                </div>
                             </div>
-                            <div class="satir-islemler">
-                                ${!m.okundu ? `<button class="btn btn-duzenle" onclick="mesajOkunduYap('${m.id}')"><i class="fas fa-check"></i> Okundu</button>` : ''}
-                                <button class="btn btn-tehlike" onclick="mesajSil('${m.id}')"><i class="fas fa-trash"></i></button>
-                            </div>
+                            <div class="mesaj-icerik">${m.mesaj}</div>
                         </div>
-                        <div class="mesaj-icerik">${m.mesaj}</div>
-                    </div>
-                `;
-            }).join("");
+                    `;
+                }).join("");
+            } catch (err) {
+                console.error("Mesaj okuma hatası:", err);
+                listeEl.innerHTML = "<p>Mesajlar okunamadı (Firestore read izni doğrulanamadı).</p>";
+            }
         }
 
         window.mesajOkunduYap = async (id) => {
+            if (!auth.currentUser) return;
             await updateDoc(doc(db, "mesajlar", id), { okundu: true });
             bildirimGoster("Mesaj okundu olarak işaretlendi.");
             mesajlariYukle();
@@ -1197,7 +1353,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         });
 
         document.getElementById("silOnaylaBtn").addEventListener("click", async () => {
-            if (!silinecekHedef) return;
+            if (!silinecekHedef || !auth.currentUser) return;
             const { tur, id } = silinecekHedef;
             silinecekHedef = null;
             document.getElementById("silmeModal").classList.remove("acik");
@@ -1214,6 +1370,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         });
 
         document.getElementById("topluAktarBtn").addEventListener("click", async () => {
+            if (!auth.currentUser) return;
             const mevcutlar = [
                 { ad: "Web Development Fundamentals", kurum: "IBM · Eki 2026", gorsel: "images/sertifikalar/ıbm_web.jpg" },
                 { ad: "GitHub'a Giriş", kurum: "Microsoft · Eki 2026", gorsel: "images/sertifikalar/github.jpg" },
