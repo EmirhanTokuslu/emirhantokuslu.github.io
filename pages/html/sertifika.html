@@ -11,97 +11,97 @@
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/sertifika.html">
 
     <style>
-        .sertifika-sayfa-kapsayici {
-            max-width: 1060px;
-            margin: 28px auto 40px;
+        .sertifika-alani {
+            max-width: 1020px;
+            margin: 26px auto 40px;
             padding: 0 16px;
             width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
         }
 
-        .sertifika-ust-kart {
+        .filtre-kart {
             background: #dde8f6;
             border: 2px solid #3b8cff;
             border-radius: 12px;
-            padding: 22px 20px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            padding: 18px 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
             color: #0d1f3c;
-            margin-bottom: 20px;
+            width: 100%;
         }
 
-        .sertifika-baslik-satiri {
+        .filtre-ust {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #b8cfea;
+            margin-bottom: 12px;
         }
 
-        .sertifika-baslik-satiri h1 {
-            font-size: 22px;
+        .filtre-ust h1 {
+            font-size: 20px;
             color: #0d1f3c;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
-        .sertifika-rozet {
+        .sertifika-adet {
             background: #1f5fd1;
             color: #ffffff;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: bold;
-            padding: 5px 12px;
+            padding: 4px 11px;
             border-radius: 999px;
         }
 
-        .filtre-bar {
+        .filtre-satir {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             align-items: center;
-            justify-content: space-between;
             flex-wrap: wrap;
         }
 
-        .arama-kutu {
+        .arama-input {
             flex: 1;
-            min-width: 220px;
-            padding: 9px 13px;
+            min-width: 210px;
+            padding: 8px 12px;
             border-radius: 8px;
-            border: 2px solid #9ab8de;
+            border: 1.5px solid #9ab8de;
             background: #ffffff;
             color: #0d1f3c;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13.5px;
         }
 
-        .arama-kutu:focus {
+        .arama-input:focus {
             outline: none;
             border-color: #1f5fd1;
         }
 
-        .kurum-filtreleri {
+        .kurum-butonlar {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
-        .filtre-btn {
+        .kurum-btn {
             background: #ffffff;
             color: #0d1f3c;
             border: 1.5px solid #9ab8de;
             border-radius: 999px;
-            padding: 7px 13px;
+            padding: 6px 12px;
             font-family: inherit;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.2s;
         }
 
-        .filtre-btn:hover,
-        .filtre-btn.aktif {
+        .kurum-btn:hover,
+        .kurum-btn.aktif {
             background: #1f5fd1;
             border-color: #1f5fd1;
             color: #ffffff;
@@ -110,7 +110,8 @@
         .sertifika-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            gap: 16px;
+            width: 100%;
             align-items: stretch;
         }
 
@@ -118,126 +119,100 @@
             background: #dde8f6;
             border: 2px solid #3b8cff;
             border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+            padding: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
+            gap: 10px;
+            min-width: 0;
+            cursor: pointer;
+            transition: transform 0.2s;
         }
 
         .sertifika-kart:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+            transform: translateY(-3px);
         }
 
-        .sertifika-gorsel-kutu {
+        .belge-cerceve {
             width: 100%;
-            aspect-ratio: 16 / 10;
+            height: 185px;
             background: #ffffff;
-            border-bottom: 2px solid #b8cfea;
+            border-radius: 8px;
+            border: 1.5px solid #b8cfea;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
-            cursor: pointer;
-            position: relative;
         }
 
-        .sertifika-gorsel-kutu img {
+        .belge-cerceve img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
+            border-radius: 4px;
         }
 
-        .sertifika-icerik {
-            padding: 14px 15px;
+        .sertifika-metin {
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            flex: 1;
-            justify-content: space-between;
+            gap: 3px;
             color: #0d1f3c;
         }
 
-        .sertifika-icerik h2 {
-            font-size: 15.5px;
+        .sertifika-metin h2 {
+            font-size: 14.5px;
             line-height: 1.35;
             color: #0d1f3c;
             overflow-wrap: anywhere;
         }
 
-        .sertifika-kurum {
-            font-size: 13px;
+        .sertifika-metin p {
+            font-size: 12.5px;
             color: #1f5fd1;
             font-weight: bold;
             overflow-wrap: anywhere;
         }
 
-        .gorsel-ac-btn {
-            margin-top: 8px;
-            align-self: flex-start;
-            background: #ffffff;
-            color: #0d1f3c;
-            border: 1.5px solid #3b8cff;
-            border-radius: 7px;
-            padding: 6px 11px;
-            font-family: inherit;
-            font-size: 12.5px;
-            font-weight: bold;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
-
-        .gorsel-ac-btn:hover {
-            background: #1f5fd1;
-            color: #ffffff;
-        }
-
-        /* Skeleton Yükleme Kartları */
+        /* Skeleton Yükleme */
         .skeleton-kart {
             background: #dde8f6;
             border: 2px solid #9ab8de;
             border-radius: 12px;
-            overflow: hidden;
+            padding: 12px;
             display: flex;
             flex-direction: column;
+            gap: 10px;
         }
 
-        .skeleton-blok {
+        .skeleton-parca {
             background: linear-gradient(90deg, #e2ecf8 25%, #f4f8fe 50%, #e2ecf8 75%);
             background-size: 200% 100%;
-            animation: skeletonParla 1.3s infinite linear;
+            animation: skeletonAkis 1.3s infinite linear;
+            border-radius: 8px;
         }
 
-        .skeleton-gorsel {
+        .skeleton-resim {
             width: 100%;
-            aspect-ratio: 16 / 10;
-        }
-
-        .skeleton-govde {
-            padding: 14px 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            height: 185px;
         }
 
         .skeleton-satir {
             height: 14px;
-            border-radius: 6px;
         }
 
-        .skeleton-satir.kisa {
-            width: 55%;
+        .skeleton-satir.yarim {
+            width: 60%;
         }
 
-        @keyframes skeletonParla {
+        @keyframes skeletonAkis {
             0% { background-position: 200% 0; }
             100% { background-position: -200% 0; }
         }
 
-        /* Görsel Önizleme Modalı */
-        .onizleme-modal {
+        /* Büyütme Modalı */
+        .modal-arka {
             position: fixed;
             inset: 0;
             background: rgba(5, 13, 28, 0.85);
@@ -248,29 +223,29 @@
             z-index: 9999;
         }
 
-        .onizleme-modal.acik {
+        .modal-arka.acik {
             display: flex;
         }
 
-        .onizleme-kutu {
+        .modal-ic {
             background: #dde8f6;
             border: 2px solid #3b8cff;
             border-radius: 12px;
-            max-width: 760px;
+            max-width: 780px;
             width: 100%;
             padding: 16px;
             text-align: center;
         }
 
-        .onizleme-kutu img {
+        .modal-ic img {
             max-width: 100%;
-            max-height: 72vh;
-            border-radius: 8px;
+            max-height: 74vh;
             object-fit: contain;
             background: #ffffff;
+            border-radius: 8px;
         }
 
-        .onizleme-alt {
+        .modal-alt {
             margin-top: 12px;
             display: flex;
             justify-content: space-between;
@@ -280,14 +255,13 @@
             text-align: left;
         }
 
-        .kapat-btn {
+        .modal-kapat {
             background: #1f5fd1;
             color: #ffffff;
             border: none;
             border-radius: 8px;
-            padding: 8px 14px;
+            padding: 7px 14px;
             font-family: inherit;
-            font-size: 13.5px;
             font-weight: bold;
             cursor: pointer;
         }
@@ -301,6 +275,9 @@
         @media (max-width: 600px) {
             .sertifika-grid {
                 grid-template-columns: 1fr;
+            }
+            .belge-cerceve {
+                height: 170px;
             }
         }
     </style>
@@ -316,20 +293,19 @@
         </nav>
     </header>
 
-    <main class="sertifika-sayfa-kapsayici">
-        <section class="sertifika-ust-kart">
-            <div class="sertifika-baslik-satiri">
-                <h1><i class="fas fa-certificate"></i> Sertifikalarım ve Eğitimler</h1>
-                <span class="sertifika-rozet"><span id="toplamSertifikaSayisi">18</span> Sertifika</span>
+    <main class="sertifika-alani">
+        <section class="filtre-kart">
+            <div class="filtre-ust">
+                <h1><i class="fas fa-certificate"></i> Sertifikalarım</h1>
+                <span class="sertifika-adet"><span id="sertifikaSayisi">18</span> Sertifika</span>
             </div>
-
-            <div class="filtre-bar">
-                <input type="text" id="sertifikaAra" class="arama-kutu" placeholder="Sertifika adı veya kurum ara...">
-                <div class="kurum-filtreleri" id="kurumFiltreleri">
-                    <button type="button" class="filtre-btn aktif" data-kurum="Tümü">Tümü</button>
-                    <button type="button" class="filtre-btn" data-kurum="BTK Akademi">BTK Akademi</button>
-                    <button type="button" class="filtre-btn" data-kurum="Microsoft">Microsoft</button>
-                    <button type="button" class="filtre-btn" data-kurum="IBM">IBM</button>
+            <div class="filtre-satir">
+                <input type="text" id="aramaKutusu" class="arama-input" placeholder="Sertifika veya kurum ara...">
+                <div class="kurum-butonlar">
+                    <button type="button" class="kurum-btn aktif" data-kurum="Tümü">Tümü</button>
+                    <button type="button" class="kurum-btn" data-kurum="BTK Akademi">BTK Akademi</button>
+                    <button type="button" class="kurum-btn" data-kurum="Microsoft">Microsoft</button>
+                    <button type="button" class="kurum-btn" data-kurum="IBM">IBM</button>
                 </div>
             </div>
         </section>
@@ -337,15 +313,15 @@
         <section id="sertifikaGrid" class="sertifika-grid" aria-live="polite"></section>
     </main>
 
-    <div id="onizlemeModal" class="onizleme-modal" role="dialog" aria-modal="true">
-        <div class="onizleme-kutu">
-            <img id="modalGorsel" src="" alt="Sertifika Görseli">
-            <div class="onizleme-alt">
+    <div id="modalArka" class="modal-arka" role="dialog" aria-modal="true">
+        <div class="modal-ic">
+            <img id="modalImg" src="" alt="Sertifika">
+            <div class="modal-alt">
                 <div>
-                    <strong id="modalBaslik" style="display:block; font-size:15px; color:#0d1f3c;"></strong>
-                    <span id="modalKurum" style="font-size:13px; color:#475569;"></span>
+                    <strong id="modalAd" style="display:block; color:#0d1f3c; font-size:15px;"></strong>
+                    <span id="modalKurum" style="color:#475569; font-size:13px;"></span>
                 </div>
-                <button type="button" id="modalKapatBtn" class="kapat-btn"><i class="fas fa-times"></i> Kapat</button>
+                <button type="button" id="modalKapat" class="modal-kapat">Kapat</button>
             </div>
         </div>
     </div>
@@ -368,7 +344,7 @@
         });
         const db = getFirestore(app);
 
-        // Statik ön yükleme listesi (ilk açılışta anında görünür)
+        // Statik ön yükleme listesi
         const statikSertifikalar = [
             { ad: "Web Development Fundamentals", kurum: "IBM · Eki 2026", gorsel: "../../images/sertifikalar/ıbm_web.jpg" },
             { ad: "GitHub'a Giriş", kurum: "Microsoft · Eki 2026", gorsel: "../../images/sertifikalar/github.jpg" },
@@ -390,34 +366,32 @@
             { ad: "Kuran'ı Kerim (ElifBa) Okuma", kurum: "İstanbul/Bağcılar Halk Eğitim Merkezi · Tem 2022", gorsel: "../../images/sertifikalar/elifba.jpg" }
         ];
 
-        let aktifSertifikalar = [...statikSertifikalar];
+        let sertifikalar = [...statikSertifikalar];
         let seciliKurum = "Tümü";
         let aramaMetni = "";
 
         const gridEl = document.getElementById("sertifikaGrid");
-        const sayacEl = document.getElementById("toplamSertifikaSayisi");
-        const araInput = document.getElementById("sertifikaAra");
+        const sayacEl = document.getElementById("sertifikaSayisi");
+        const aramaEl = document.getElementById("aramaKutusu");
 
-        function gorselYoluDuzenle(yol) {
+        function gorselYolunuBirlestir(yol) {
             if (!yol) return "../../images/logom.jpg";
             if (yol.startsWith("http") || yol.startsWith("../../") || yol.startsWith("/")) return yol;
             return "../../" + yol.replace(/^\/+/, "");
         }
 
-        function skeletonCiz(adet = 6) {
+        function skeletonGoster(adet = 6) {
             gridEl.innerHTML = Array.from({ length: adet }).map(() => `
                 <div class="skeleton-kart">
-                    <div class="skeleton-blok skeleton-gorsel"></div>
-                    <div class="skeleton-govde">
-                        <div class="skeleton-blok skeleton-satir"></div>
-                        <div class="skeleton-blok skeleton-satir kisa"></div>
-                    </div>
+                    <div class="skeleton-parca skeleton-resim"></div>
+                    <div class="skeleton-parca skeleton-satir"></div>
+                    <div class="skeleton-parca skeleton-satir yarim"></div>
                 </div>
             `).join("");
         }
 
-        function sertifikalariCiz() {
-            const filtreli = aktifSertifikalar.filter(s => {
+        function kartlariCiz() {
+            const filtreli = sertifikalar.filter(s => {
                 const kurumUygun = seciliKurum === "Tümü" || (s.kurum || "").toLowerCase().includes(seciliKurum.toLowerCase());
                 const aramaUygun = !aramaMetni ||
                     (s.ad || "").toLowerCase().includes(aramaMetni) ||
@@ -428,96 +402,87 @@
             sayacEl.textContent = filtreli.length;
 
             if (filtreli.length === 0) {
-                gridEl.innerHTML = `
-                    <div class="sertifika-ust-kart" style="grid-column: 1 / -1; text-align: center; margin-bottom: 0;">
-                        <p>Arama veya kurum filtresine uygun sertifika bulunamadı.</p>
-                    </div>
-                `;
+                gridEl.innerHTML = `<div class="filtre-kart" style="grid-column: 1 / -1; text-align: center;">Uygun sertifika bulunamadı.</div>`;
                 return;
             }
 
-            gridEl.innerHTML = filtreli.map((s, idx) => {
-                const yol = gorselYoluDuzenle(s.gorsel);
+            gridEl.innerHTML = filtreli.map((s, index) => {
+                const yol = gorselYolunuBirlestir(s.gorsel);
                 return `
-                    <article class="sertifika-kart">
-                        <div class="sertifika-gorsel-kutu" data-index="${idx}">
+                    <article class="sertifika-kart" data-idx="${index}">
+                        <div class="belge-cerceve">
                             <img src="${yol}" alt="${s.ad}" loading="lazy" onerror="this.src='../../images/logom.jpg'">
                         </div>
-                        <div class="sertifika-icerik">
-                            <div>
-                                <h2>${s.ad}</h2>
-                                <div class="sertifika-kurum">${s.kurum}</div>
-                            </div>
-                            <button type="button" class="gorsel-ac-btn" data-index="${idx}">
-                                <i class="fas fa-expand"></i> Belgeyi İncele
-                            </button>
+                        <div class="sertifika-metin">
+                            <h2>${s.ad}</h2>
+                            <p>${s.kurum}</p>
                         </div>
                     </article>
                 `;
             }).join("");
 
-            gridEl.querySelectorAll("[data-index]").forEach(tetikleyici => {
-                tetikleyici.addEventListener("click", () => {
-                    const item = filtreli[Number(tetikleyici.dataset.index)];
-                    if (!item) return;
-                    document.getElementById("modalGorsel").src = gorselYoluDuzenle(item.gorsel);
-                    document.getElementById("modalBaslik").textContent = item.ad;
-                    document.getElementById("modalKurum").textContent = item.kurum;
-                    document.getElementById("onizlemeModal").classList.add("acik");
+            gridEl.querySelectorAll(".sertifika-kart").forEach(kart => {
+                kart.addEventListener("click", () => {
+                    const secilen = filtreli[Number(kart.dataset.idx)];
+                    if (!secilen) return;
+                    document.getElementById("modalImg").src = gorselYolunuBirlestir(secilen.gorsel);
+                    document.getElementById("modalAd").textContent = secilen.ad;
+                    document.getElementById("modalKurum").textContent = secilen.kurum;
+                    document.getElementById("modalArka").classList.add("acik");
                 });
             });
         }
 
-        // Önce statik ön yükleme ile anında göster
-        sertifikalariCiz();
+        // İlk açılışta statik ön yükleme ile anında göster
+        kartlariCiz();
 
-        // Arka planda Firestore verilerini senkronize et
-        async function firestoreSertifikalariYukle() {
+        // Firestore verilerini arka planda senkronize et
+        async function verileriSenkronizeEt() {
             try {
                 const q = query(collection(db, "sertifikalar"), orderBy("sira", "desc"));
-                const snapshot = await getDocs(q);
-                const gelenler = [];
-                const gorulenAdlar = new Set();
+                const snap = await getDocs(q);
+                const liste = [];
+                const gorulen = new Set();
 
-                snapshot.forEach(doc => {
+                snap.forEach(doc => {
                     const d = doc.data();
                     if (!d || !d.ad) return;
                     const anahtar = d.ad.trim().toLowerCase();
-                    if (!gorulenAdlar.has(anahtar)) {
-                        gorulenAdlar.add(anahtar);
-                        gelenler.push(d);
+                    if (!gorulen.has(anahtar)) {
+                        gorulen.add(anahtar);
+                        liste.push(d);
                     }
                 });
 
-                if (gelenler.length > 0) {
-                    skeletonCiz(6);
+                if (liste.length > 0) {
+                    skeletonGoster(6);
                     setTimeout(() => {
-                        aktifSertifikalar = gelenler;
-                        sertifikalariCiz();
-                    }, 180);
+                        sertifikalar = liste;
+                        kartlariCiz();
+                    }, 150);
                 }
             } catch (err) {
-                console.error("Sertifikalar senkronize edilemedi:", err);
+                console.error("Sertifikalar yüklenirken hata:", err);
             }
         }
-        firestoreSertifikalariYukle();
+        verileriSenkronizeEt();
 
-        araInput.addEventListener("input", (e) => {
+        aramaEl.addEventListener("input", (e) => {
             aramaMetni = e.target.value.trim().toLowerCase();
-            sertifikalariCiz();
+            kartlariCiz();
         });
 
-        document.querySelectorAll(".filtre-btn").forEach(btn => {
+        document.querySelectorAll(".kurum-btn").forEach(btn => {
             btn.addEventListener("click", () => {
-                document.querySelectorAll(".filtre-btn").forEach(b => b.classList.remove("aktif"));
+                document.querySelectorAll(".kurum-btn").forEach(b => b.classList.remove("aktif"));
                 btn.classList.add("aktif");
                 seciliKurum = btn.dataset.kurum;
-                sertifikalariCiz();
+                kartlariCiz();
             });
         });
 
-        const modal = document.getElementById("onizlemeModal");
-        document.getElementById("modalKapatBtn").addEventListener("click", () => modal.classList.remove("acik"));
+        const modal = document.getElementById("modalArka");
+        document.getElementById("modalKapat").addEventListener("click", () => modal.classList.remove("acik"));
         modal.addEventListener("click", (e) => {
             if (e.target === modal) modal.classList.remove("acik");
         });
