@@ -237,10 +237,12 @@
             <div class="cv-iki-sutun">
                 <section class="cv-bolum">
                     <h2>Deneyim & Gönüllü Çalışma</h2>
-                    <div class="cv-madde">
-                        <h3>BT Envanter Yönetimi Stajyeri</h3>
-                        <div class="alt">LC Waikiki · Stajyer (İstanbul · Ofiste)</div>
-                        <div class="tarih">Eyl 2025 – Haz 2026</div>
+                    <div id="cvDeneyimListe">
+                        <div class="cv-madde">
+                            <h3>BT Envanter Yönetimi Stajyeri</h3>
+                            <div class="alt">LC Waikiki · Stajyer (İstanbul · Ofiste)</div>
+                            <div class="tarih">Eyl 2025 – Haz 2026</div>
+                        </div>
                     </div>
                     <div id="cvGonulluListe">
                         <div class="cv-madde">
@@ -344,6 +346,16 @@
                     if (h.yazi) document.getElementById("cvHakkimda").innerHTML = h.yazi.replace(/\n/g, "<br>");
                     if (h.yetenekler && h.yetenekler.length > 0) {
                         yetenekleriCiz(h.yetenekler);
+                    }
+                    if (h.deneyimler && h.deneyimler.length > 0) {
+                        document.getElementById("cvDeneyimListe").innerHTML = h.deneyimler.map(d => `
+                            <div class="cv-madde">
+                                <h3>${d.pozisyon}</h3>
+                                <div class="alt">${d.kurum}</div>
+                                <div class="tarih">${d.tarih}</div>
+                                ${d.aciklama ? `<div class="alt" style="margin-top:3px; font-size:12px;">${d.aciklama}</div>` : ''}
+                            </div>
+                        `).join("");
                     }
                     if (h.gonullu && h.gonullu.length > 0) {
                         document.getElementById("cvGonulluListe").innerHTML = h.gonullu.map(g => `
