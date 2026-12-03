@@ -4,263 +4,225 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hakkımda | Emirhan Tokuşlu</title>
-    <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
+    <link rel="stylesheet" href="../css/hakkimda.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
+    <meta name="description" content="Emirhan Tokuşlu hakkında bilgiler, yetenekler, eğitim ve deneyimler.">
+    <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/hakkimda.html">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: "Trebuchet MS", Verdana, sans-serif;
-            background-color: #071a3a;
-            background-image: url("../../images/main_bg.jpg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            color: #0d1f3c;
-        }
-        header {
-            background: #dde8f6;
-            border-bottom: 2.5px solid #3b8cff;
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .marka {
-            font-weight: bold;
-            font-size: 16px;
-            color: #0d1f3c;
-            text-decoration: none;
-        }
-        nav {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        nav a {
-            text-decoration: none;
-            color: #0d1f3c;
-            background: #ffffff;
-            border: 1.5px solid #3b8cff;
-            padding: 7px 13px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 13.5px;
-        }
-        nav a:hover {
-            background: #1f5fd1;
-            color: #ffffff;
-        }
-        main {
-            flex: 1;
-            max-width: 1000px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 28px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .kart {
-            background: #dde8f6;
-            border: 2px solid #3b8cff;
-            border-radius: 12px;
-            padding: 22px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-        }
-        h1, h2 {
-            color: #0d1f3c;
-            margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #b8cfea;
-        }
-        .biyo-metin {
-            line-height: 1.65;
-            white-space: pre-line;
-            color: #1e293b;
-        }
-        .yetenek-satir {
+        .yetenek-izgara {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 20px;
             margin-bottom: 12px;
         }
-        .yetenek-baslik {
+        .yetenek-kutu {
+            background: #ffffff;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1.5px solid #9ab8de;
+        }
+        .yetenek-ust {
             display: flex;
             justify-content: space-between;
             font-weight: bold;
             font-size: 14px;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            color: #0d1f3c;
         }
-        .cubuk-dis {
+        .yetenek-bar {
             width: 100%;
-            height: 12px;
-            background: #ffffff;
-            border: 1px solid #9ab8de;
+            height: 8px;
+            background: #cbd5e1;
             border-radius: 999px;
             overflow: hidden;
         }
-        .cubuk-ic {
+        .yetenek-dolgu {
             height: 100%;
             background: #1f5fd1;
+            border-radius: 999px;
         }
-        .liste-kart {
-            background: #ffffff;
-            border: 1.5px solid #b8cfea;
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 12px;
-        }
-        .liste-kart h3 {
-            font-size: 16px;
-            margin-bottom: 4px;
-        }
-        .meta {
-            font-size: 13px;
-            color: #1f5fd1;
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-        footer {
-            background: #dde8f6;
-            border-top: 2.5px solid #3b8cff;
-            padding: 14px 20px;
-            text-align: center;
-            font-size: 13.5px;
+        @media (max-width: 600px) {
+            .yetenek-izgara {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
+
     <header>
-        <a href="/index.html" class="marka">EMIRHANTOKUSLU.TECH</a>
         <nav>
-            <a href="/index.html">Ana Sayfa</a>
-            <a href="/pages/html/hakkimda.html">Hakkımda</a>
-            <a href="/pages/html/sertifikalar.html">Sertifikalar</a>
-            <a href="/pages/html/iletisim.html">İletişim</a>
-            <a href="/pages/html/cv.html">CV</a>
+            <a href="../../index.html">Ana Sayfa</a>
+            <a href="hakkimda.html" class="aktif">Hakkımda</a>
+            <a href="sertifika.html">Sertifikalarım</a>
+            <a href="iletisim.html">İletişim</a>
         </nav>
     </header>
 
     <main>
-        <section class="kart">
-            <h1><i class="fas fa-user"></i> Hakkımda</h1>
-            <p id="hakkimdaYazi" class="biyo-metin">Yükleniyor...</p>
-        </section>
+        <section class="kart kart-genis">
+            <h1>Hakkımda</h1>
+            <p id="hakkimdaMetni">Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.<br><br>Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</p>
 
-        <section class="kart">
-            <h2><i class="fas fa-chart-bar"></i> Teknik Yetenekler</h2>
-            <div id="yetenekListesi"></div>
-        </section>
+            <h2>Yeteneklerim</h2>
+            <div class="yetenek-izgara" id="yetenekListesiAlani"></div>
 
-        <section class="kart">
-            <h2><i class="fas fa-briefcase"></i> Deneyimler</h2>
-            <div id="deneyimListesi"></div>
-        </section>
+            <h2>Deneyim</h2>
+            <div class="zaman">
+                <div class="olay">
+                    <h3>BT Envanter Yönetimi Stajyeri</h3>
+                    <p>LC Waikiki · Stajyer (İstanbul · Ofiste)</p>
+                    <span class="tarih">Eyl 2025 – Haz 2026</span>
+                </div>
+            </div>
 
-        <section class="kart">
-            <h2><i class="fas fa-hands-helping"></i> Gönüllü Çalışmalar</h2>
-            <div id="gonulluListesi"></div>
+            <h2>Gönüllü Çalışma</h2>
+            <div class="zaman" id="gonulluListesiAlani">
+                <div class="olay">
+                    <h3>Mobile App Beta Tester</h3>
+                    <p>GoDork (Tuncay Erol) · Bilim ve Teknoloji</p>
+                    <span class="tarih">Oca 2026 · 1 ay</span>
+                    <p style="margin-top: 4px;">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</p>
+                </div>
+            </div>
+
+            <h2>Eğitim</h2>
+            <div class="zaman">
+                <div class="olay">
+                    <h3>Mehmet Akif Ersoy Üniversitesi</h3>
+                    <p>Bilgisayar Programcılığı (Computer Programming)</p>
+                    <span class="tarih">Eyl 2026 – Haz 2028</span>
+                </div>
+                <div class="olay">
+                    <h3>Dündar Uçar Mesleki ve Teknik Anadolu Lisesi</h3>
+                    <p>Bilişim Teknolojileri (Information Technologies)</p>
+                    <span class="tarih">Eyl 2022 – Haz 2026</span>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU</span>
-    </footer>
+    <footer id="iletisim" class="site-footer">
+    <div class="footer-ic">
+        <div class="footer-sol"></div>
+        <div class="footer-orta">
+            <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+        </div>
+        <div class="footer-sag">
+            <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
+                <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
+            </a>
+            <ul class="footer-sosyal" id="footerSosyalListe">
+                <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
-        const firebaseConfig = {
+        const app = initializeApp({
             apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
             authDomain: "emirhantokuslu-site.firebaseapp.com",
             projectId: "emirhantokuslu-site",
             storageBucket: "emirhantokuslu-site.firebasestorage.app",
             messagingSenderId: "299389885388",
             appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
-        };
-
-        const APP_CHECK_SITE_KEY = "6LdV9z0uAAAAABVJ7HDrC-gvKbAlyXT-m-fdNm-H";
-
-        const app = initializeApp(firebaseConfig);
-        if (APP_CHECK_SITE_KEY) {
-            try {
-                initializeAppCheck(app, {
-                    provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
-                    isTokenAutoRefreshEnabled: true
-                });
-            } catch (e) {
-                console.warn("App Check başlatılamadı:", e);
-            }
-        }
-
+        });
         const db = getFirestore(app);
 
-        function escapeHtml(text) {
-            return String(text || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
+        const varsayilanYetenekler = [
+            { ad: "HTML", yuzde: 85 },
+            { ad: "CSS", yuzde: 50 },
+            { ad: "Python", yuzde: 20 },
+            { ad: "C#", yuzde: 40 },
+            { ad: "Office Uygulamaları", yuzde: 90 },
+            { ad: "Donanım & Envanter", yuzde: 85 }
+        ];
+
+        function yetenekleriCiz(liste) {
+            document.getElementById("yetenekListesiAlani").innerHTML = liste.map(y => `
+                <div class="yetenek-kutu">
+                    <div class="yetenek-ust">
+                        <span>${y.ad}</span>
+                        <span>%${y.yuzde}</span>
+                    </div>
+                    <div class="yetenek-bar">
+                        <div class="yetenek-dolgu" style="width: ${y.yuzde}%"></div>
+                    </div>
+                </div>
+            `).join("");
         }
 
-        async function hakkimdaSayfaYukle() {
-            try {
-                const snap = await getDoc(doc(db, "ayarlar", "hakkimda"));
-                if (!snap.exists()) {
-                    document.getElementById("hakkimdaYazi").textContent = "Hakkımda içeriği henüz eklenmemiş.";
-                    return;
-                }
+        async function canliHakkimdaGetir() {
+            yetenekleriCiz(varsayilanYetenekler);
+            const snap = await getDoc(doc(db, "ayarlar", "hakkimda"));
+            if (snap.exists()) {
                 const h = snap.data();
-
-                document.getElementById("hakkimdaYazi").textContent = h.yazi || "";
-
-                const yetenekEl = document.getElementById("yetenekListesi");
-                const yetenekler = Array.isArray(h.yetenekler) ? h.yetenekler : [];
-                yetenekEl.innerHTML = yetenekler.map(y => {
-                    const oran = Math.max(0, Math.min(100, Number(y.yuzde) || 0));
-                    return `
-                        <div class="yetenek-satir">
-                            <div class="yetenek-baslik">
-                                <span>${escapeHtml(y.ad)}</span>
-                                <span>%${oran}</span>
-                            </div>
-                            <div class="cubuk-dis">
-                                <div class="cubuk-ic" style="width:${oran}%"></div>
-                            </div>
+                if (h.yazi) {
+                    document.getElementById("hakkimdaMetni").innerHTML = h.yazi.replace(/\n/g, "<br>");
+                }
+                if (h.yetenekler && h.yetenekler.length > 0) {
+                    yetenekleriCiz(h.yetenekler);
+                }
+                if (h.gonullu && h.gonullu.length > 0) {
+                    document.getElementById("gonulluListesiAlani").innerHTML = h.gonullu.map(g => `
+                        <div class="olay">
+                            <h3>${g.rol}</h3>
+                            <p>${g.kurum}</p>
+                            <span class="tarih">${g.tarih}</span>
+                            ${g.aciklama ? `<p style="margin-top: 4px;">${g.aciklama}</p>` : ''}
                         </div>
-                    `;
-                }).join("") || "<p>Yetenek kaydı bulunmuyor.</p>";
-
-                const deneyimEl = document.getElementById("deneyimListesi");
-                const deneyimler = Array.isArray(h.deneyimler) ? h.deneyimler : [];
-                deneyimEl.innerHTML = deneyimler.map(d => `
-                    <div class="liste-kart">
-                        <h3>${escapeHtml(d.pozisyon)}</h3>
-                        <div class="meta">${escapeHtml(d.kurum)} · ${escapeHtml(d.tarih)}</div>
-                        <p>${escapeHtml(d.aciklama)}</p>
-                    </div>
-                `).join("") || "<p>Deneyim kaydı bulunmuyor.</p>";
-
-                const gonulluEl = document.getElementById("gonulluListesi");
-                const gonullu = Array.isArray(h.gonullu) ? h.gonullu : [];
-                gonulluEl.innerHTML = gonullu.map(g => `
-                    <div class="liste-kart">
-                        <h3>${escapeHtml(g.rol)}</h3>
-                        <div class="meta">${escapeHtml(g.kurum)} · ${escapeHtml(g.tarih)}</div>
-                        <p>${escapeHtml(g.aciklama)}</p>
-                    </div>
-                `).join("") || "<p>Gönüllü çalışma kaydı bulunmuyor.</p>";
-            } catch (err) {
-                console.error("Hakkımda verisi yüklenemedi:", err);
-                document.getElementById("hakkimdaYazi").textContent = "Veriler yüklenirken bir hata oluştu.";
+                    `).join("");
+                }
             }
         }
+        canliHakkimdaGetir();
 
-        hakkimdaSayfaYukle();
+        function mikroAnimasyonlariBaslat() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const hedefler = document.querySelectorAll(
+                "main .kart, main .kutu, main .sertifika, main .sertifika-kart, .olay"
+            );
+            if (!hedefler.length) return;
+
+            const ekranYuksekligi = window.innerHeight || 800;
+
+            hedefler.forEach((el) => {
+                if (el.dataset.mikroHazir === "1") return;
+                el.dataset.mikroHazir = "1";
+
+                const rect = el.getBoundingClientRect();
+                if (rect.top < ekranYuksekligi * 0.92) {
+                    el.classList.add("gorunur");
+                } else {
+                    el.classList.add("mikro-gorun");
+                }
+            });
+
+            const gozlemci = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("gorunur");
+                        gozlemci.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".mikro-gorun:not(.gorunur)").forEach((el) => {
+                gozlemci.observe(el);
+            });
+        }
+
+        mikroAnimasyonlariBaslat();
     </script>
 </body>
 </html>
