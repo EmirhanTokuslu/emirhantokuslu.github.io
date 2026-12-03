@@ -203,9 +203,10 @@ footer {
 }
 
 .footer-sosyal a:hover {
-    color: #ffffff;
+    
     background: #1f5fd1;
     border-color: #1f5fd1;
+    color: #3b8cff;
     transform: translateY(-2px);
 }
 
