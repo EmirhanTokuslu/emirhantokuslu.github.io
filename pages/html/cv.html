@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Emirhan Tokuşlu özgeçmiş (CV): Bilgisayar Programcılığı öğrencisi, BT envanter yönetimi ve teknik destek deneyimleri, sertifikalar ve iletişim bilgileri.">
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/cv.html">
-    <title>Özgeçmiş | Emirhan Tokuşlu</title>
+    <title>CV | Emirhan Tokuşlu</title>
     <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -20,216 +20,209 @@
             background-position: center;
             background-attachment: fixed;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            padding: 24px 16px 40px;
             font-family: "Trebuchet MS", Verdana, sans-serif;
             color: #0f172a;
-        }
-
-        header {
-            background: #dde8f6;
-            border-bottom: 2.5px solid #3b8cff;
-            padding: 12px 24px;
-        }
-
-        nav {
-            max-width: 1120px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #0d1f3c;
-            font-weight: bold;
-            font-size: 16px;
-            padding: 6px 12px;
-            border-radius: 8px;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        nav a:hover {
-            background: #1f5fd1;
-            color: #ffffff;
-        }
-
-        main {
-            flex: 1;
-            padding: 28px 16px 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 18px;
         }
 
-        .cv-ust-bar {
+        .ust-aksiyon-bar {
             width: 100%;
-            max-width: 780px;
+            max-width: 900px;
+            background: #ffffff;
+            border: 2px solid #3b8cff;
+            border-radius: 12px;
+            padding: 12px 18px;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .sag-butonlar {
+            display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
         }
 
-        .bar-btn {
+        .aksiyon-btn {
             background: #ffffff;
             color: #0f172a;
-            border: 1.5px solid #cbd5e1;
+            border: 1.5px solid #2563eb;
             border-radius: 8px;
-            padding: 7px 14px;
-            font-size: 13px;
+            padding: 8px 14px;
+            font-size: 13.5px;
             font-weight: bold;
             text-decoration: none;
             cursor: pointer;
             font-family: inherit;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            gap: 7px;
+            transition: all 0.2s;
         }
 
-        .bar-btn:hover {
-            border-color: #2563eb;
+        .aksiyon-btn:hover {
+            background: #eff6ff;
             color: #1d4ed8;
         }
 
-        .bar-btn-pdf {
+        .aksiyon-btn-mavi {
             background: #2563eb;
             color: #ffffff;
             border-color: #2563eb;
         }
 
-        .bar-btn-pdf:hover {
+        .aksiyon-btn-mavi:hover {
             background: #1d4ed8;
             color: #ffffff;
         }
 
         .cv-kagit {
             width: 100%;
-            max-width: 780px;
+            max-width: 900px;
             background: #ffffff;
+            border: 2px solid #3b8cff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.5);
+        }
+
+        .cv-banner {
+            background: linear-gradient(135deg, #071e46 0%, #0d3270 100%);
+            padding: 26px 32px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            color: #ffffff;
+        }
+
+        .profil-foto {
+            width: 112px;
+            height: 126px;
+            object-fit: cover;
             border-radius: 10px;
-            padding: 32px 36px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            background: #1e293b;
+            flex-shrink: 0;
         }
 
-        .cv-kimlik {
-            margin-bottom: 22px;
-        }
-
-        .cv-kimlik h1 {
-            font-size: 26px;
-            color: #0f172a;
+        .kimlik-bilgi h1 {
+            font-size: 30px;
+            font-weight: bold;
+            color: #ffffff;
             margin-bottom: 4px;
         }
 
-        .cv-unvan {
-            font-size: 14px;
-            font-weight: bold;
-            color: #1d4ed8;
-            margin-bottom: 8px;
+        .kimlik-slogan {
+            font-size: 14.5px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
         }
 
-        .cv-iletisim {
+        .iletisim-baglantilar {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
-            font-size: 12.5px;
-            color: #334155;
+            gap: 10px 18px;
+            font-size: 13px;
         }
 
-        .cv-iletisim span {
+        .iletisim-baglantilar a {
+            color: #e2e8f0;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
 
-        .bolum {
-            margin-bottom: 20px;
+        .iletisim-baglantilar a:hover {
+            color: #93c5fd;
+            text-decoration: underline;
         }
 
-        .bolum:last-child {
-            margin-bottom: 0;
+        .cv-govde {
+            padding: 28px 32px 34px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
         .bolum-baslik {
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: bold;
-            color: #1d4ed8;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: #0b2554;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0b2554;
+            margin-bottom: 14px;
         }
 
-        .ozet p {
-            font-size: 13.5px;
+        .hakkimda-metin p {
+            font-size: 14px;
             line-height: 1.65;
             color: #1e293b;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
-        .ozet p:last-child {
+        .hakkimda-metin p:last-child {
             margin-bottom: 0;
         }
 
-        .madde-kart {
-            background: #f8fafc;
-            border-left: 3px solid #2563eb;
-            border-radius: 4px;
-            padding: 11px 14px;
-            margin-bottom: 10px;
+        .iki-sutun {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            align-items: start;
         }
 
-        .madde-kart:last-child {
+        .kayit-blok {
+            margin-bottom: 16px;
+        }
+
+        .kayit-blok:last-child {
             margin-bottom: 0;
         }
 
-        .madde-ust {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
-            flex-wrap: wrap;
+        .kayit-baslik {
+            font-size: 15px;
+            font-weight: bold;
+            color: #0f172a;
             margin-bottom: 3px;
         }
 
-        .madde-baslik {
-            font-size: 14px;
-            font-weight: bold;
-            color: #0f172a;
+        .kayit-kurum {
+            font-size: 13.5px;
+            color: #334155;
+            margin-bottom: 2px;
         }
 
-        .madde-tarih {
-            font-size: 12px;
+        .kayit-tarih {
+            font-size: 13px;
             font-weight: bold;
             color: #1d4ed8;
+            margin-bottom: 5px;
         }
 
-        .madde-kurum {
-            font-size: 12.5px;
-            color: #475569;
-            margin-bottom: 4px;
-        }
-
-        .madde-aciklama {
+        .kayit-aciklama {
             font-size: 13px;
-            color: #1e293b;
+            color: #475569;
             line-height: 1.5;
         }
 
         .yetenek-izgara {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px 24px;
+            gap: 14px 28px;
         }
 
-        .yetenek-hucre {
+        .yetenek-oge {
             display: flex;
             flex-direction: column;
             gap: 5px;
@@ -238,239 +231,361 @@
         .yetenek-ust {
             display: flex;
             justify-content: space-between;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: bold;
             color: #0f172a;
         }
 
-        .bar-dis {
-            height: 6px;
+        .cubuk-arka {
+            width: 100%;
+            height: 7px;
             background: #e2e8f0;
             border-radius: 999px;
             overflow: hidden;
         }
 
-        .bar-ic {
+        .cubuk-dolu {
             height: 100%;
-            background: #1d4ed8;
+            background: #0d3270;
             border-radius: 999px;
         }
 
-        footer {
-            background: #dde8f6;
-            border-top: 2.5px solid #3b8cff;
-            padding: 14px 20px;
-            text-align: center;
-            font-size: 13.5px;
-            color: #0d1f3c;
+        .sertifika-izgara {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 28px;
+        }
+
+        .sertifika-oge {
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sertifika-ad {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .sertifika-kurum {
+            font-size: 12.5px;
+            color: #475569;
         }
 
         @media print {
             body {
                 background: #ffffff !important;
+                padding: 0 !important;
             }
-            header, footer, .cv-ust-bar {
+            .ust-aksiyon-bar {
                 display: none !important;
             }
-            main {
-                padding: 0;
-            }
             .cv-kagit {
-                box-shadow: none;
-                max-width: 100%;
-                padding: 12px;
+                box-shadow: none !important;
+                border: none !important;
+                max-width: 100% !important;
+            }
+            .cv-banner {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .cubuk-dolu {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
         }
 
-        @media (max-width: 640px) {
-            .cv-kagit {
+        @media (max-width: 760px) {
+            .cv-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px 20px;
+            }
+            .iletisim-baglantilar {
+                justify-content: center;
+            }
+            .cv-govde {
                 padding: 22px 18px;
             }
-            .yetenek-izgara {
+            .iki-sutun,
+            .yetenek-izgara,
+            .sertifika-izgara {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <a href="../../index.html">Ana Sayfa</a>
-            <a href="hakkimda.html">Hakkımda</a>
-            <a href="sertifikalar.html">Sertifikalarım</a>
-            <a href="iletisim.html">İletişim</a>
-        </nav>
-    </header>
-
-    <main>
-        <div class="cv-ust-bar">
-            <a href="../../index.html" class="bar-btn"><i class="fas fa-arrow-left"></i> Ana Sayfa</a>
-            <button type="button" id="dilDegistirBtn" class="bar-btn"><i class="fas fa-globe"></i> English (EN)</button>
-            <button type="button" id="pdfIndirBtn" class="bar-btn bar-btn-pdf"><i class="fas fa-download"></i> PDF İndir</button>
+    <div class="ust-aksiyon-bar">
+        <a href="../../index.html" class="aksiyon-btn" id="siteyeDonBtn">
+            <i class="fas fa-arrow-left"></i> <span>Siteye Dön</span>
+        </a>
+        <div class="sag-butonlar">
+            <button type="button" id="dilDegistirBtn" class="aksiyon-btn">
+                <i class="fas fa-language"></i> <span>English (EN)</span>
+            </button>
+            <button type="button" id="pdfIndirBtn" class="aksiyon-btn aksiyon-btn-mavi">
+                <i class="fas fa-download"></i> <span>PDF Olarak İndir / Yazdır</span>
+            </button>
         </div>
+    </div>
 
-        <article class="cv-kagit">
-            <div class="cv-kimlik">
+    <article class="cv-kagit">
+        <header class="cv-banner">
+            <img src="../../images/vesikalik.jpg" alt="Emirhan Tokuşlu" class="profil-foto" onerror="this.src='../../images/logom.jpg'">
+            <div class="kimlik-bilgi">
                 <h1>Emirhan Tokuşlu</h1>
-                <div class="cv-unvan" id="cvUnvan">Bilgisayar Programcılığı Öğrencisi · Web &amp; Yazılım Geliştirme</div>
-                <div class="cv-iletisim">
-                    <span><i class="fas fa-envelope"></i> info@emirhantokuslu.tech</span>
-                    <span><i class="fas fa-globe"></i> emirhantokuslu.tech</span>
-                    <span><i class="fab fa-github"></i> GitHub</span>
-                    <span><i class="fab fa-linkedin"></i> LinkedIn</span>
+                <p class="kimlik-slogan" id="cvSlogan">Öğrenen, Üreten, Keşfeden</p>
+                <div class="iletisim-baglantilar">
+                    <a href="mailto:info@emirhantokuslu.tech"><i class="fas fa-envelope"></i> info@emirhantokuslu.tech</a>
+                    <a href="https://emirhantokuslu.tech" target="_blank" rel="noopener"><i class="fas fa-globe"></i> emirhantokuslu.tech</a>
+                    <a href="https://github.com/EmirhanTokuslu" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/EmirhanTokuslu</a>
+                    <a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> linkedin.com/in/emirhantokuslu/</a>
                 </div>
             </div>
+        </header>
 
-            <section class="bolum">
-                <h2 class="bolum-baslik"><i class="fas fa-user"></i> <span id="baslikOzet">Özet</span></h2>
-                <div class="ozet" id="ozetMetin">
+        <div class="cv-govde">
+            <section>
+                <h2 class="bolum-baslik" id="baslikHakkimda">HAKKIMDA</h2>
+                <div class="hakkimda-metin" id="hakkimdaIcerik">
                     <p>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.</p>
                     <p>Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</p>
                 </div>
             </section>
 
-            <section class="bolum">
-                <h2 class="bolum-baslik"><i class="fas fa-graduation-cap"></i> <span id="baslikEgitim">Eğitim</span></h2>
-                <div class="madde-kart">
-                    <div class="madde-ust">
-                        <span class="madde-baslik" id="egitim1Baslik">Bilgisayar Programcılığı (Ön Lisans)</span>
-                        <span class="madde-tarih" id="egitim1Tarih">2026 - Devam Ediyor</span>
+            <section class="iki-sutun">
+                <div>
+                    <h2 class="bolum-baslik" id="baslikDeneyim">DENEYİM &amp; GÖNÜLLÜ ÇALIŞMA</h2>
+
+                    <div class="kayit-blok">
+                        <div class="kayit-baslik" id="deneyim1Baslik">BT Envanter Yönetimi Stajyeri</div>
+                        <div class="kayit-kurum" id="deneyim1Kurum">LC Waikiki · Stajyer (İstanbul · Ofiste)</div>
+                        <div class="kayit-tarih" id="deneyim1Tarih">Eyl 2025 - Haz 2026</div>
+                        <p class="kayit-aciklama" id="deneyim1Aciklama">Kurumsal BT envanter yönetimi, donanım lojistiği ve mağaza sistem operasyonlarına teknik destek.</p>
                     </div>
-                    <div class="madde-kurum" id="egitim1Kurum">Burdur Mehmet Akif Ersoy Üniversitesi · Ağlasun Meslek Yüksekokulu</div>
-                    <p class="madde-aciklama" id="egitim1Aciklama">Yazılım geliştirme, algoritma tasarımı, veri yapıları ve web tabanlı uygulama geliştirme.</p>
+
+                    <div class="kayit-blok">
+                        <div class="kayit-baslik" id="gonullu1Baslik">Mobile App Beta Tester (Gönüllü Çalışma)</div>
+                        <div class="kayit-kurum" id="gonullu1Kurum">GoDork (Tuncay Erol) · Bilim ve Teknoloji</div>
+                        <div class="kayit-tarih" id="gonullu1Tarih">Oca 2026 · 1 ay</div>
+                        <p class="kayit-aciklama" id="gonullu1Aciklama">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</p>
+                    </div>
                 </div>
 
-                <div class="madde-kart">
-                    <div class="madde-ust">
-                        <span class="madde-baslik" id="egitim2Baslik">Bilişim Teknolojileri Alanı</span>
-                        <span class="madde-tarih" id="egitim2Tarih">2022 - 2026</span>
-                    </div>
-                    <div class="madde-kurum" id="egitim2Kurum">Dündar Uçar Mesleki ve Teknik Anadolu Lisesi</div>
-                    <p class="madde-aciklama" id="egitim2Aciklama">Temel yazılım geliştirme, ağ yapıları, sistem kurulumu ve donanım süreçleri.</p>
-                </div>
-            </section>
+                <div>
+                    <h2 class="bolum-baslik" id="baslikEgitim">EĞİTİM</h2>
 
-            <section class="bolum">
-                <h2 class="bolum-baslik"><i class="fas fa-briefcase"></i> <span id="baslikDeneyim">Deneyim</span></h2>
-                <div class="madde-kart">
-                    <div class="madde-ust">
-                        <span class="madde-baslik" id="deneyim1Baslik">BT Envanter Yönetimi Stajyeri</span>
-                        <span class="madde-tarih" id="deneyim1Tarih">Eyl 2025 - Haz 2026</span>
+                    <div class="kayit-blok">
+                        <div class="kayit-baslik" id="egitim1Kurum">Mehmet Akif Ersoy Üniversitesi</div>
+                        <div class="kayit-kurum" id="egitim1Bolum">Bilgisayar Programcılığı (Computer Programming)</div>
+                        <div class="kayit-tarih" id="egitim1Tarih">Eyl 2026 - Haz 2028</div>
                     </div>
-                    <div class="madde-kurum" id="deneyim1Kurum">LC Waikiki · Stajyer (İstanbul · Ofiste)</div>
-                    <p class="madde-aciklama" id="deneyim1Aciklama">Kurumsal BT envanter yönetimi, donanım lojistiği ve mağaza sistem operasyonlarına teknik destek.</p>
-                </div>
-            </section>
 
-            <section class="bolum">
-                <h2 class="bolum-baslik"><i class="fas fa-hands-helping"></i> <span id="baslikGonullu">Gönüllü Çalışmalar</span></h2>
-                <div class="madde-kart">
-                    <div class="madde-ust">
-                        <span class="madde-baslik" id="gonullu1Baslik">Mobile App Beta Tester</span>
-                        <span class="madde-tarih" id="gonullu1Tarih">Oca 2026 · 1 ay</span>
+                    <div class="kayit-blok">
+                        <div class="kayit-baslik" id="egitim2Kurum">Dündar Uçar Mesleki ve Teknik Anadolu Lisesi</div>
+                        <div class="kayit-kurum" id="egitim2Bolum">Bilişim Teknolojileri (Information Technologies)</div>
+                        <div class="kayit-tarih" id="egitim2Tarih">Eyl 2022 - Haz 2026</div>
                     </div>
-                    <div class="madde-kurum" id="gonullu1Kurum">GoDork (Tuncay Erol) · Bilim ve Teknoloji</div>
-                    <p class="madde-aciklama" id="gonullu1Aciklama">Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.</p>
                 </div>
             </section>
 
-            <section class="bolum">
-                <h2 class="bolum-baslik"><i class="fas fa-code"></i> <span id="baslikYetenek">Yetenekler</span></h2>
+            <section>
+                <h2 class="bolum-baslik" id="baslikYetenek">TEKNİK YETENEKLER</h2>
                 <div class="yetenek-izgara">
-                    <div class="yetenek-hucre">
-                        <div class="yetenek-ust">
-                            <span>HTML</span>
-                            <span>%70</span>
-                        </div>
-                        <div class="bar-dis"><div class="bar-ic" style="width: 70%;"></div></div>
+                    <div class="yetenek-oge">
+                        <div class="yetenek-ust"><span>HTML</span><span>%70</span></div>
+                        <div class="cubuk-arka"><div class="cubuk-dolu" style="width: 70%;"></div></div>
                     </div>
-                    <div class="yetenek-hucre">
-                        <div class="yetenek-ust">
-                            <span>CSS</span>
-                            <span>%50</span>
-                        </div>
-                        <div class="bar-dis"><div class="bar-ic" style="width: 50%;"></div></div>
+                    <div class="yetenek-oge">
+                        <div class="yetenek-ust"><span>CSS</span><span>%50</span></div>
+                        <div class="cubuk-arka"><div class="cubuk-dolu" style="width: 50%;"></div></div>
+                    </div>
+                    <div class="yetenek-oge">
+                        <div class="yetenek-ust"><span>Python</span><span>%25</span></div>
+                        <div class="cubuk-arka"><div class="cubuk-dolu" style="width: 25%;"></div></div>
+                    </div>
+                    <div class="yetenek-oge">
+                        <div class="yetenek-ust"><span id="yetenekCsharp">C#</span><span>%20</span></div>
+                        <div class="cubuk-arka"><div class="cubuk-dolu" style="width: 20%;"></div></div>
+                    </div>
+                    <div class="yetenek-oge">
+                        <div class="yetenek-ust"><span id="yetenekRobotik">Robotik Kodlama</span><span>%40</span></div>
+                        <div class="cubuk-arka"><div class="cubuk-dolu" style="width: 40%;"></div></div>
+                    </div>
+                    <div class="yetenek-oge">
+                        <div class="yetenek-ust"><span id="yetenekOffice">Office Uygulamaları</span><span>%65</span></div>
+                        <div class="cubuk-arka"><div class="cubuk-dolu" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="yetenek-oge">
+                        <div class="yetenek-ust"><span id="yetenekDonanimBilgi">Donanım Bilgisi</span><span>%90</span></div>
+                        <div class="cubuk-arka"><div class="cubuk-dolu" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="yetenek-oge">
+                        <div class="yetenek-ust"><span id="yetenekDonanimDestek">Donanım ve Teknik Destek</span><span>%85</span></div>
+                        <div class="cubuk-arka"><div class="cubuk-dolu" style="width: 85%;"></div></div>
                     </div>
                 </div>
             </section>
-        </article>
-    </main>
 
-    <footer>
-        <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU</span>
-    </footer>
+            <section>
+                <h2 class="bolum-baslik" id="baslikSertifikalar">SERTİFİKALAR VE EĞİTİMLER (18)</h2>
+                <div class="sertifika-izgara">
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Web Development Fundamentals</div>
+                        <div class="sertifika-kurum">IBM · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">GitHub'a Giriş</div>
+                        <div class="sertifika-kurum">Microsoft · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">İlk C# kodunuzu yazma</div>
+                        <div class="sertifika-kurum">Microsoft · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Visual Studio Code kullanarak web geliştirmeyi kullanmaya başlama</div>
+                        <div class="sertifika-kurum">Microsoft · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">İlk HTML web sayfanızı oluşturma</div>
+                        <div class="sertifika-kurum">Microsoft · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Web sayfasında CSS stillerini kullanma</div>
+                        <div class="sertifika-kurum">Microsoft · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Claude Academy: Claude 101</div>
+                        <div class="sertifika-kurum">Claude AI · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Anthropic Claude</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">İkna Becerileri</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Etkili İletişim Stratejileri</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">İletişim ve Ağ Yönetimi</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Kariyer Hedefi Belirleme</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Microsoft 365 Copilot ve Office Uygulamaları</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">LinkedIn'de Etkili Profil Oluşturma</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Bilgi Teknolojilerine Giriş</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Microsoft Word Temelleri</div>
+                        <div class="sertifika-kurum">BTK Akademi · Eki 2026</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Kuran'ı Kerim Tecvidli Okuma</div>
+                        <div class="sertifika-kurum">İstanbul/Bağcılar Halk Eğitim Merkezi · Ağu 2022</div>
+                    </div>
+                    <div class="sertifika-oge">
+                        <div class="sertifika-ad">Kuran'ı Kerim (ElifBa) Okuma</div>
+                        <div class="sertifika-kurum">İstanbul/Bağcılar Halk Eğitim Merkezi · Tem 2022</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </article>
 
     <script>
         document.getElementById("pdfIndirBtn").addEventListener("click", () => {
             window.print();
         });
 
-        let ingilizceMi = false;
+        let enAktif = false;
         const dilBtn = document.getElementById("dilDegistirBtn");
 
         dilBtn.addEventListener("click", () => {
-            ingilizceMi = !ingilizceMi;
+            enAktif = !enAktif;
 
-            document.getElementById("cvUnvan").textContent = ingilizceMi
-                ? "Computer Programming Student · Web & Software Development"
-                : "Bilgisayar Programcılığı Öğrencisi · Web & Yazılım Geliştirme";
+            document.querySelector("#siteyeDonBtn span").textContent = enAktif ? "Back to Site" : "Siteye Dön";
+            document.querySelector("#pdfIndirBtn span").textContent = enAktif ? "Download PDF / Print" : "PDF Olarak İndir / Yazdır";
+            dilBtn.querySelector("span").textContent = enAktif ? "Türkçe (TR)" : "English (EN)";
 
-            document.getElementById("baslikOzet").textContent = ingilizceMi ? "Summary" : "Özet";
-            document.getElementById("baslikEgitim").textContent = ingilizceMi ? "Education" : "Eğitim";
-            document.getElementById("baslikDeneyim").textContent = ingilizceMi ? "Experience" : "Deneyim";
-            document.getElementById("baslikGonullu").textContent = ingilizceMi ? "Volunteering" : "Gönüllü Çalışmalar";
-            document.getElementById("baslikYetenek").textContent = ingilizceMi ? "Skills" : "Yetenekler";
+            document.getElementById("cvSlogan").textContent = enAktif
+                ? "Learning, Building, Exploring"
+                : "Öğrenen, Üreten, Keşfeden";
 
-            document.getElementById("ozetMetin").innerHTML = ingilizceMi
-                ? `<p>I built my passion for information technologies on my education at Dündar Uçar MTAL and carried it into practice through inventory and system management experience in LC Waikiki's IT department. After gaining hands-on experience in corporate processes—especially hardware logistics and store operations—I am now continuing my journey in Computer Programming at Burdur Mehmet Akif Ersoy University.</p>
-                   <p>My main goal is to deepen my expertise in software development and system administration to build innovative, sustainable, and practical technology solutions while continuously learning and expanding my professional network.</p>`
+            document.getElementById("baslikHakkimda").textContent = enAktif ? "ABOUT ME" : "HAKKIMDA";
+            document.getElementById("hakkimdaIcerik").innerHTML = enAktif
+                ? `<p>I built my passion for information technologies on my education at Dündar Uçar MTAL and carried it into practice through inventory and system management experience in LC Waikiki's IT department. After gaining hands-on experience in corporate processes—especially hardware logistics and store operations—I am now continuing my career journey in Computer Programming at Burdur Mehmet Akif Ersoy University.</p>
+                   <p>My main goal is to deepen my expertise in software development and system administration to build innovative, sustainable, and practical technology solutions. I keep learning continuously and expanding my professional network to adapt to the dynamics of the digital world.</p>`
                 : `<p>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.</p>
                    <p>Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</p>`;
 
-            document.getElementById("egitim1Baslik").textContent = ingilizceMi
-                ? "Computer Programming (Associate Degree)"
-                : "Bilgisayar Programcılığı (Ön Lisans)";
-            document.getElementById("egitim1Tarih").textContent = ingilizceMi ? "2026 - Present" : "2026 - Devam Ediyor";
-            document.getElementById("egitim1Kurum").textContent = ingilizceMi
-                ? "Burdur Mehmet Akif Ersoy University · Ağlasun Vocational School"
-                : "Burdur Mehmet Akif Ersoy Üniversitesi · Ağlasun Meslek Yüksekokulu";
-            document.getElementById("egitim1Aciklama").textContent = ingilizceMi
-                ? "Software development, algorithm design, data structures, and web-based application development."
-                : "Yazılım geliştirme, algoritma tasarımı, veri yapıları ve web tabanlı uygulama geliştirme.";
+            document.getElementById("baslikDeneyim").textContent = enAktif
+                ? "EXPERIENCE & VOLUNTEERING"
+                : "DENEYİM & GÖNÜLLÜ ÇALIŞMA";
+            document.getElementById("baslikEgitim").textContent = enAktif ? "EDUCATION" : "EĞİTİM";
+            document.getElementById("baslikYetenek").textContent = enAktif ? "TECHNICAL SKILLS" : "TEKNİK YETENEKLER";
+            document.getElementById("baslikSertifikalar").textContent = enAktif
+                ? "CERTIFICATIONS & TRAININGS (18)"
+                : "SERTİFİKALAR VE EĞİTİMLER (18)";
 
-            document.getElementById("egitim2Baslik").textContent = ingilizceMi
-                ? "Information Technologies Track"
-                : "Bilişim Teknolojileri Alanı";
-            document.getElementById("egitim2Kurum").textContent = ingilizceMi
-                ? "Dündar Uçar Vocational and Technical Anatolian High School"
-                : "Dündar Uçar Mesleki ve Teknik Anadolu Lisesi";
-            document.getElementById("egitim2Aciklama").textContent = ingilizceMi
-                ? "Foundational software development, network structures, system setup, and hardware processes."
-                : "Temel yazılım geliştirme, ağ yapıları, sistem kurulumu ve donanım süreçleri.";
-
-            document.getElementById("deneyim1Baslik").textContent = ingilizceMi
+            document.getElementById("deneyim1Baslik").textContent = enAktif
                 ? "IT Inventory Management Intern"
                 : "BT Envanter Yönetimi Stajyeri";
-            document.getElementById("deneyim1Tarih").textContent = ingilizceMi ? "Sep 2025 - Jun 2026" : "Eyl 2025 - Haz 2026";
-            document.getElementById("deneyim1Kurum").textContent = ingilizceMi
+            document.getElementById("deneyim1Kurum").textContent = enAktif
                 ? "LC Waikiki · Intern (Istanbul · On-site)"
                 : "LC Waikiki · Stajyer (İstanbul · Ofiste)";
-            document.getElementById("deneyim1Aciklama").textContent = ingilizceMi
+            document.getElementById("deneyim1Tarih").textContent = enAktif ? "Sep 2025 - Jun 2026" : "Eyl 2025 - Haz 2026";
+            document.getElementById("deneyim1Aciklama").textContent = enAktif
                 ? "Corporate IT inventory management, hardware logistics, and technical support for store system operations."
                 : "Kurumsal BT envanter yönetimi, donanım lojistiği ve mağaza sistem operasyonlarına teknik destek.";
 
-            document.getElementById("gonullu1Baslik").textContent = "Mobile App Beta Tester";
-            document.getElementById("gonullu1Tarih").textContent = ingilizceMi ? "Jan 2026 · 1 mo" : "Oca 2026 · 1 ay";
-            document.getElementById("gonullu1Kurum").textContent = ingilizceMi
+            document.getElementById("gonullu1Baslik").textContent = enAktif
+                ? "Mobile App Beta Tester (Volunteering)"
+                : "Mobile App Beta Tester (Gönüllü Çalışma)";
+            document.getElementById("gonullu1Kurum").textContent = enAktif
                 ? "GoDork (Tuncay Erol) · Science and Technology"
                 : "GoDork (Tuncay Erol) · Bilim ve Teknoloji";
-            document.getElementById("gonullu1Aciklama").textContent = ingilizceMi
+            document.getElementById("gonullu1Tarih").textContent = enAktif ? "Jan 2026 · 1 mo" : "Oca 2026 · 1 ay";
+            document.getElementById("gonullu1Aciklama").textContent = enAktif
                 ? "Identifying pre-release issues to help make the application more stable and user-friendly."
                 : "Uygulamanın yayın öncesi hatalarını tespit ederek daha kararlı ve kullanıcı dostu hale gelmesine katkı sağlamak.";
 
-            dilBtn.innerHTML = ingilizceMi
-                ? '<i class="fas fa-globe"></i> Türkçe (TR)'
-                : '<i class="fas fa-globe"></i> English (EN)';
+            document.getElementById("egitim1Kurum").textContent = enAktif
+                ? "Mehmet Akif Ersoy University"
+                : "Mehmet Akif Ersoy Üniversitesi";
+            document.getElementById("egitim1Bolum").textContent = enAktif
+                ? "Computer Programming (Associate Degree)"
+                : "Bilgisayar Programcılığı (Computer Programming)";
+            document.getElementById("egitim1Tarih").textContent = enAktif ? "Sep 2026 - Jun 2028" : "Eyl 2026 - Haz 2028";
+
+            document.getElementById("egitim2Kurum").textContent = enAktif
+                ? "Dündar Uçar Vocational and Technical Anatolian High School"
+                : "Dündar Uçar Mesleki ve Teknik Anadolu Lisesi";
+            document.getElementById("egitim2Bolum").textContent = enAktif
+                ? "Information Technologies"
+                : "Bilişim Teknolojileri (Information Technologies)";
+            document.getElementById("egitim2Tarih").textContent = enAktif ? "Sep 2022 - Jun 2026" : "Eyl 2022 - Haz 2026";
+
+            document.getElementById("yetenekRobotik").textContent = enAktif ? "Robotics Coding" : "Robotik Kodlama";
+            document.getElementById("yetenekOffice").textContent = enAktif ? "Office Applications" : "Office Uygulamaları";
+            document.getElementById("yetenekDonanimBilgi").textContent = enAktif ? "Hardware Knowledge" : "Donanım Bilgisi";
+            document.getElementById("yetenekDonanimDestek").textContent = enAktif ? "Hardware & Technical Support" : "Donanım ve Teknik Destek";
         });
     </script>
 </body>
