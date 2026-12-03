@@ -193,7 +193,17 @@ footer {
 }
 
 .footer-sosyal a {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    border-radius: 50%;
+    border: 1.8px solid #0d1f3c;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
     color: #000000;
+    transition: color 0.25s, transform 0.25s;
 }
 
 .footer-sosyal a:hover,
@@ -201,6 +211,7 @@ footer {
     color: #3b8cff;
     transform: translateY(-2px);
 }
+
 
 
 
