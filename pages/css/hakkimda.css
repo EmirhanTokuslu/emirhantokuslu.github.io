@@ -192,7 +192,7 @@ footer {
     padding: 0;
 }
 
-.footer-sosyal a {
+..footer-sosyal a {
     width: 34px;
     height: 34px;
     font-size: 15px;
@@ -203,15 +203,15 @@ footer {
     place-items: center;
     text-decoration: none;
     color: #0d1f3c;
-    transition: color 0.25s, background 0.25s, border-color 0.25s, transform 0.25s;
+    transition: color 0.25s, transform 0.25s;
 }
 
-.footer-sosyal a:hover {
-    color: #ffffff;
-    background: #1f5fd1;
-    border-color: #1f5fd1;
+.footer-sosyal a:hover,
+.footer-sosyal a:hover i {
+    color: #3b8cff;
     transform: translateY(-2px);
 }
+
 
 .mikro-gorun {
     opacity: 0;
