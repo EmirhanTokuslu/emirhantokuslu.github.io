@@ -4,209 +4,462 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anasayfa | Emirhan Tokuşlu</title>
-    <link rel="icon" type="image/jpeg" href="images/logom.jpg">
+    <link rel="stylesheet" href="pages/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/jpeg" href="images/logom.jpg">
+    <meta name="description" content="Emirhan Tokuşlu kişisel web sitesi. Öğrenen, üreten, keşfeden.">
+    <link rel="canonical" href="https://emirhantokuslu.tech/">
+
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: "Trebuchet MS", Verdana, sans-serif;
-            background-color: #071a3a;
-            background-image: url("images/main_bg.jpg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            color: #0d1f3c;
-        }
-        header {
-            background: #dde8f6;
-            border-bottom: 2.5px solid #3b8cff;
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .marka {
-            font-weight: bold;
-            font-size: 16px;
-            color: #0d1f3c;
-            text-decoration: none;
-        }
-        nav {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        nav a {
-            text-decoration: none;
-            color: #0d1f3c;
+        .istatistik-hap {
+            margin: 22px auto 0 auto;
             background: #ffffff;
-            border: 1.5px solid #3b8cff;
-            padding: 7px 13px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 13.5px;
-        }
-        nav a:hover {
-            background: #1f5fd1;
-            color: #ffffff;
-        }
-        main {
-            flex: 1;
-            display: flex;
-            justify-content: center;
+            border: 2px solid #9ab8de;
+            border-radius: 999px;
+            padding: 7px 12px 7px 9px;
+            display: inline-flex;
             align-items: center;
-            padding: 32px 16px;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 6px 18px rgba(13, 31, 60, 0.12);
+            flex-wrap: nowrap;
+            max-width: 100%;
         }
-        .kart {
-            max-width: 720px;
-            width: 100%;
-            background: #dde8f6;
-            border: 2px solid #3b8cff;
-            border-radius: 14px;
-            padding: 28px 24px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-        }
-        h1 {
-            font-size: 28px;
-            margin-bottom: 6px;
+        .ziyaret-sol {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
             color: #0d1f3c;
+            font-weight: 600;
+            white-space: nowrap;
+            min-width: 0;
         }
-        .slogan {
-            font-size: 15px;
-            font-weight: bold;
-            color: #1f5fd1;
-            margin-bottom: 16px;
-        }
-        .biyo {
-            font-size: 15px;
-            line-height: 1.65;
-            color: #1e293b;
-            margin-bottom: 22px;
-            white-space: pre-line;
-        }
-        .sosyal-linkler {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .sosyal-linkler a {
-            text-decoration: none;
+        .goz-ikon-kutu {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
             background: #1f5fd1;
             color: #ffffff;
-            padding: 9px 14px;
-            border-radius: 8px;
-            font-size: 13.5px;
-            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 3px rgba(31, 95, 209, 0.15);
+        }
+        .ziyaret-sayi {
+            color: #1f5fd1;
+            font-weight: 800;
+            font-size: 14px;
+        }
+        .oy-butonlar {
             display: inline-flex;
             align-items: center;
             gap: 7px;
+            flex-shrink: 0;
         }
-        .sosyal-linkler a:hover {
-            background: #1649a8;
-        }
-        footer {
-            background: #dde8f6;
-            border-top: 2.5px solid #3b8cff;
-            padding: 14px 20px;
-            text-align: center;
+        .oy-btn {
+            background: #f1f6fd;
+            border: 1.5px solid #c5d8f1;
+            border-radius: 999px;
+            padding: 5px 12px;
             font-size: 13.5px;
+            font-weight: bold;
+            color: #0d1f3c;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .oy-btn:hover {
+            transform: translateY(-1px);
+            border-color: #1f5fd1;
+            background: #e3eeff;
+        }
+        .oy-btn.secili-like {
+            background: #dcfce7;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        .oy-btn.secili-dislike {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .cv-buton-kutu {
+            margin-top: 18px;
+        }
+        .cv-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #1f5fd1;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.25s;
+            box-shadow: 0 4px 12px rgba(31, 95, 209, 0.25);
+        }
+        .cv-btn:hover {
+            background: #1447a6;
+            transform: translateY(-2px);
+        }
+        .terminal-imlec {
+            display: inline-block;
+            color: #1f5fd1;
+            font-weight: 900;
+            margin-left: 2px;
+            animation: imlecYanSon 0.85s infinite;
+        }
+        @keyframes imlecYanSon {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        @media (max-width: 600px) {
+            .istatistik-hap {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                border-radius: 999px;
+                padding: 6px 10px 6px 8px;
+                gap: 6px;
+            }
+            .ziyaret-sol {
+                font-size: 12px;
+                gap: 6px;
+            }
+            .goz-ikon-kutu {
+                width: 26px;
+                height: 26px;
+                font-size: 12px;
+            }
+            .ziyaret-sayi {
+                font-size: 12.5px;
+            }
+            .oy-butonlar {
+                gap: 5px;
+            }
+            .oy-btn {
+                padding: 5px 9px;
+                font-size: 12px;
+                gap: 4px;
+            }
         }
     </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Emirhan Tokuşlu",
+      "url": "https://emirhantokuslu.tech/",
+      "image": "https://emirhantokuslu.tech/images/logom.jpg",
+      "jobTitle": "Bilgisayar Programcılığı Öğrencisi",
+      "email": "mailto:info@emirhantokuslu.tech",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Burdur Mehmet Akif Ersoy Üniversitesi"
+      },
+      "sameAs": [
+        "https://github.com/EmirhanTokuslu",
+        "https://www.linkedin.com/in/emirhantokuslu/",
+        "https://www.youtube.com/@EmirTekno",
+        "https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==",
+        "https://x.com/emirhann1881"
+      ]
+    }
+    </script>
 </head>
 <body>
+
     <header>
-        <a href="/index.html" class="marka">EMIRHANTOKUSLU.TECH</a>
         <nav>
-            <a href="/index.html">Ana Sayfa</a>
-            <a href="/pages/html/hakkimda.html">Hakkımda</a>
-            <a href="/pages/html/sertifikalar.html">Sertifikalar</a>
-            <a href="/pages/html/iletisim.html">İletişim</a>
-            <a href="/pages/html/cv.html">CV</a>
+            <a href="index.html" class="aktif">Ana Sayfa</a>
+            <a href="pages/html/hakkimda.html">Hakkımda</a>
+            <a href="pages/html/sertifika.html">Sertifikalarım</a>
+            <a href="pages/html/iletisim.html">İletişim</a>
         </nav>
     </header>
 
-    <main>
+    <main id="hakkimda">
         <section class="kart">
-            <h1 id="profilAd">Emirhan Tokuşlu</h1>
-            <div class="slogan" id="profilSlogan">Öğrenen, Üreten, Keşfeden</div>
-            <p class="biyo" id="profilBiyo">
-                Kod yazarak öğrenmeye, araştırmaya ve dijital dünyada yeni şeyler üretmeye devam ediyorum. Hakkımda, sertifikalarım ve iletişim sekmeleri üzerinden benimle ilgili her türlü detaya ulaşabilirsin.
-            </p>
-            <div class="sosyal-linkler" id="sosyalBaglantilar">
-                <a id="linkGithub" href="https://github.com/EmirhanTokuslu" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                <a id="linkLinkedin" href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a id="linkYoutube" href="https://www.youtube.com/@EmirTekno" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>
-                <a id="linkInstagram" href="https://www.instagram.com/emirhann1881" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
-                <a id="linkTwitter" href="https://x.com/emirhann1881" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> X</a>
-                <a id="linkEmail" href="mailto:info@emirhantokuslu.tech"><i class="fas fa-envelope"></i> E-Posta</a>
+            <img class="foto" src="images/vesikalik.jpg" alt="Emirhan">
+            <h1>Emirhan Tokuşlu</h1>
+            <p class="slogan">Öğrenen, Üreten, Keşfeden</p>
+            <p>Kod yazarak öğrenmeye, araştırmaya ve dijital dünyada yeni şeyler üretmeye devam ediyorum. Hakkımda, sertifikalarım ve iletişim sekmeleri üzerinden benimle ilgili her türlü detaya ulaşabilirsin.</p>
+
+            <ul class="sosyal">
+                <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
+            </ul>
+
+            <div class="cv-buton-kutu">
+                <a href="pages/html/cv.html" class="cv-btn"><i class="fas fa-file-pdf"></i> Otomatik CV Görüntüle / İndir</a>
+            </div>
+
+            <div class="istatistik-hap">
+                <div class="ziyaret-sol">
+                    <span class="goz-ikon-kutu"><i class="fas fa-eye"></i></span>
+                    <span>Bu siteyi <span id="ziyaretSayisiEl" class="ziyaret-sayi">1</span> kişi ziyaret etti</span>
+                </div>
+                <div class="oy-butonlar">
+                    <button type="button" id="likeBtn" class="oy-btn" title="Beğen">👍 <span id="likeSayisiEl">0</span></button>
+                    <button type="button" id="dislikeBtn" class="oy-btn" title="Beğenme">👎 <span id="dislikeSayisiEl">0</span></button>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU</span>
+    <footer id="iletisim" class="site-footer">
+        <div class="footer-ic">
+            <div class="footer-sol"></div>
+            <div class="footer-orta">
+                <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+            </div>
+            <div class="footer-sag">
+                <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
+                    <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
+                </a>
+                <ul class="footer-sosyal" id="footerSosyalListe">
+                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                    <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
+                </ul>
+            </div>
+        </div>
     </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        const firebaseConfig = {
+        const app = initializeApp({
             apiKey: "AIzaSyDY_soZQse8ith1FsnYiNacIw8-ZZR8d9M",
             authDomain: "emirhantokuslu-site.firebaseapp.com",
             projectId: "emirhantokuslu-site",
             storageBucket: "emirhantokuslu-site.firebasestorage.app",
             messagingSenderId: "299389885388",
             appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
-        };
-
-        const APP_CHECK_SITE_KEY = "6LdV9z0uAAAAABVJ7HDrC-gvKbAlyXT-m-fdNm-H";
-
-        const app = initializeApp(firebaseConfig);
-        if (APP_CHECK_SITE_KEY) {
-            try {
-                initializeAppCheck(app, {
-                    provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
-                    isTokenAutoRefreshEnabled: true
-                });
-            } catch (e) {
-                console.warn("App Check başlatılamadı:", e);
-            }
-        }
-
+        });
         const db = getFirestore(app);
 
-        async function anaSayfaProfilYukle() {
+        // Gizli Admin Girişi (Alt telif yazısına 3 kez tıklama)
+        let tiklamaSayaci = 0;
+        const telifTetikEl = document.getElementById("telifGizliTetik") || document.querySelector("footer span");
+        telifTetikEl?.addEventListener("click", () => {
+            tiklamaSayaci++;
+            if (tiklamaSayaci === 3) {
+                window.location.href = "pages/html/admin/index.html";
+            }
+            setTimeout(() => { tiklamaSayaci = 0; }, 1500);
+        });
+
+        // Siber Terminal Daktilo Efekti
+        let daktiloZamanlayici = null;
+        function daktiloYaz(hedefMetin) {
+            const sloganEl = document.querySelector(".kart .slogan");
+            if (!sloganEl) return;
+            clearInterval(daktiloZamanlayici);
+
+            let i = 0;
+            sloganEl.innerHTML = `<span class="terminal-imlec">|</span>`;
+            daktiloZamanlayici = setInterval(() => {
+                if (i <= hedefMetin.length) {
+                    sloganEl.innerHTML = `${hedefMetin.slice(0, i)}<span class="terminal-imlec">|</span>`;
+                    i++;
+                } else {
+                    clearInterval(daktiloZamanlayici);
+                }
+            }, 65);
+        }
+
+        const baslangicSlogan = document.querySelector(".kart .slogan")?.textContent?.trim();
+        if (baslangicSlogan) daktiloYaz(baslangicSlogan);
+
+        // Veritabanından Canlı Profil Bilgilerini Çekme
+        async function canliProfilGetir() {
             try {
                 const snap = await getDoc(doc(db, "ayarlar", "profil"));
                 if (!snap.exists()) return;
                 const p = snap.data();
+                if (p.ad) document.querySelector(".kart h1").textContent = p.ad;
+                if (p.slogan) daktiloYaz(p.slogan);
+                if (p.biyo) document.querySelectorAll(".kart p")[1].textContent = p.biyo;
 
-                if (p.ad) {
-                    document.getElementById("profilAd").textContent = p.ad;
-                    document.title = p.ad;
+                if (p.email) {
+                    const mailTextEl = document.getElementById("footerMailText");
+                    const mailLinkEl = document.getElementById("footerMailLink");
+                    if (mailTextEl) mailTextEl.textContent = p.email;
+                    if (mailLinkEl) mailLinkEl.href = `mailto:${p.email}`;
                 }
-                if (p.slogan) document.getElementById("profilSlogan").textContent = p.slogan;
-                if (p.biyo) document.getElementById("profilBiyo").textContent = p.biyo;
 
-                if (p.github) document.getElementById("linkGithub").href = p.github;
-                if (p.linkedin) document.getElementById("linkLinkedin").href = p.linkedin;
-                if (p.youtube) document.getElementById("linkYoutube").href = p.youtube;
-                if (p.instagram) document.getElementById("linkInstagram").href = p.instagram;
-                if (p.twitter) document.getElementById("linkTwitter").href = p.twitter;
-                if (p.email) document.getElementById("linkEmail").href = `mailto:${p.email}`;
+                const sosyalGruplari = [
+                    document.querySelectorAll(".sosyal a"),
+                    document.querySelectorAll("#footerSosyalListe a")
+                ];
+                const sosyalSirasi = [p.github, p.linkedin, p.youtube, p.instagram, p.twitter];
+
+                sosyalGruplari.forEach(liste => {
+                    sosyalSirasi.forEach((url, idx) => {
+                        if (url && liste[idx]) liste[idx].href = url;
+                    });
+                });
             } catch (err) {
-                console.error("Profil verisi yüklenemedi:", err);
+                console.error("Profil bilgileri alınamadı:", err);
+            }
+        }
+        canliProfilGetir();
+
+        // Ziyaretçi Sayacı ve Beğeni/Beğenmeme Sistemi (Anında Önbellek + Firestore)
+        const istatistikRef = doc(db, "ayarlar", "istatistik");
+        const onbellekAnahtari = "emirhan_istatistik_onbellek";
+        const ziyaretEl = document.getElementById("ziyaretSayisiEl");
+        const likeEl = document.getElementById("likeSayisiEl");
+        const dislikeEl = document.getElementById("dislikeSayisiEl");
+        const likeBtn = document.getElementById("likeBtn");
+        const dislikeBtn = document.getElementById("dislikeBtn");
+
+        function istatistikEkraniGuncelle(ziyaret, like, dislike) {
+            const z = Math.max(0, Number(ziyaret) || 0);
+            const l = Math.max(0, Number(like) || 0);
+            const d = Math.max(0, Number(dislike) || 0);
+
+            if (ziyaretEl) ziyaretEl.textContent = z.toLocaleString("tr-TR");
+            if (likeEl) likeEl.textContent = l.toLocaleString("tr-TR");
+            if (dislikeEl) dislikeEl.textContent = d.toLocaleString("tr-TR");
+
+            localStorage.setItem(onbellekAnahtari, JSON.stringify({ ziyaret: z, like: l, dislike: d }));
+        }
+
+        function oyGorunumunuGuncelle() {
+            const mevcutOy = localStorage.getItem("emirhan_site_oy");
+            likeBtn.classList.toggle("secili-like", mevcutOy === "like");
+            dislikeBtn.classList.toggle("secili-dislike", mevcutOy === "dislike");
+        }
+
+        // İlk açılışta '...' yerine kayıtlı sayıyı hemen göster
+        try {
+            const kayitli = JSON.parse(localStorage.getItem(onbellekAnahtari) || "null");
+            if (kayitli && typeof kayitli.ziyaret === "number") {
+                if (ziyaretEl) ziyaretEl.textContent = Math.max(0, kayitli.ziyaret).toLocaleString("tr-TR");
+                if (likeEl) likeEl.textContent = Math.max(0, kayitli.like || 0).toLocaleString("tr-TR");
+                if (dislikeEl) dislikeEl.textContent = Math.max(0, kayitli.dislike || 0).toLocaleString("tr-TR");
+            }
+        } catch (_) {}
+        oyGorunumunuGuncelle();
+
+        async function istatistikleriBaslat() {
+            try {
+                const snap = await getDoc(istatistikRef);
+                if (!snap.exists()) {
+                    await setDoc(istatistikRef, { ziyaret: 1, like: 0, dislike: 0 });
+                    sessionStorage.setItem("emirhan_ziyaret_sayildi", "1");
+                    istatistikEkraniGuncelle(1, 0, 0);
+                    return;
+                }
+
+                const veri = snap.data();
+                let guncelZiyaret = veri.ziyaret || 0;
+
+                if (!sessionStorage.getItem("emirhan_ziyaret_sayildi")) {
+                    await updateDoc(istatistikRef, { ziyaret: increment(1) });
+                    sessionStorage.setItem("emirhan_ziyaret_sayildi", "1");
+                    guncelZiyaret += 1;
+                }
+
+                istatistikEkraniGuncelle(guncelZiyaret, veri.like || 0, veri.dislike || 0);
+                oyGorunumunuGuncelle();
+            } catch (err) {
+                console.error("İstatistikler yüklenemedi:", err);
             }
         }
 
-        anaSayfaProfilYukle();
+        async function oyVer(tur) {
+            const oncekiOy = localStorage.getItem("emirhan_site_oy");
+            if (oncekiOy === tur) return;
+
+            const guncelleme = {};
+            if (tur === "like") {
+                guncelleme.like = increment(1);
+                if (oncekiOy === "dislike") guncelleme.dislike = increment(-1);
+            } else {
+                guncelleme.dislike = increment(1);
+                if (oncekiOy === "like") guncelleme.like = increment(-1);
+            }
+
+            try {
+                await updateDoc(istatistikRef, guncelleme);
+                localStorage.setItem("emirhan_site_oy", tur);
+                oyGorunumunuGuncelle();
+
+                const guncelSnap = await getDoc(istatistikRef);
+                if (guncelSnap.exists()) {
+                    const v = guncelSnap.data();
+                    istatistikEkraniGuncelle(v.ziyaret || 0, v.like || 0, v.dislike || 0);
+                }
+            } catch (err) {
+                console.error("Oy güncellenemedi:", err);
+            }
+        }
+
+        likeBtn.addEventListener("click", () => oyVer("like"));
+        dislikeBtn.addEventListener("click", () => oyVer("dislike"));
+
+        istatistikleriBaslat();
+
+        function mikroAnimasyonlariBaslat() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const hedefler = document.querySelectorAll(
+                "main .kart, main .kutu, main .sertifika, main .sertifika-kart, .olay"
+            );
+            if (!hedefler.length) return;
+
+            const ekranYuksekligi = window.innerHeight || 800;
+
+            hedefler.forEach((el) => {
+                if (el.dataset.mikroHazir === "1") return;
+                el.dataset.mikroHazir = "1";
+
+                const rect = el.getBoundingClientRect();
+                if (rect.top < ekranYuksekligi * 0.92) {
+                    el.classList.add("gorunur");
+                } else {
+                    el.classList.add("mikro-gorun");
+                }
+            });
+
+            const gozlemci = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("gorunur");
+                        gozlemci.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".mikro-gorun:not(.gorunur)").forEach((el) => {
+                gozlemci.observe(el);
+            });
+        }
+
+        mikroAnimasyonlariBaslat();
     </script>
 </body>
 </html>
