@@ -199,14 +199,47 @@ footer {
     place-items: center;
     text-decoration: none;
     color: #0d1f3c;
-    transition: color 0.25s, background 0.25s, border-color 0.25s, transform 0.25s;
+    transition: color 0.25s, background-color 0.25s, border-color 0.25s, transform 0.25s;
 }
 
 .footer-sosyal a:hover {
-    
-   
-    color: #3b8cff;
     transform: translateY(-2px);
+}
+
+/* Sadece footer sosyal ikonlarının hover renkleri */
+.footer-sosyal a[aria-label="GitHub"]:hover,
+.footer-sosyal a[aria-label="GitHub"]:hover i {
+    color: #ffffff;
+    background-color: #181717;
+    border-color: #181717;
+}
+
+.footer-sosyal a[aria-label="LinkedIn"]:hover,
+.footer-sosyal a[aria-label="LinkedIn"]:hover i {
+    color: #ffffff;
+    background-color: #0a66c2;
+    border-color: #0a66c2;
+}
+
+.footer-sosyal a[aria-label="YouTube"]:hover,
+.footer-sosyal a[aria-label="YouTube"]:hover i {
+    color: #ffffff;
+    background-color: #ff0000;
+    border-color: #ff0000;
+}
+
+.footer-sosyal a[aria-label="Instagram"]:hover,
+.footer-sosyal a[aria-label="Instagram"]:hover i {
+    color: #ffffff;
+    background-color: #e4405f;
+    border-color: #e4405f;
+}
+
+.footer-sosyal a[aria-label="X"]:hover,
+.footer-sosyal a[aria-label="X"]:hover i {
+    color: #ffffff;
+    background-color: #000000;
+    border-color: #000000;
 }
 
 .mikro-gorun {
@@ -268,48 +301,6 @@ footer {
         transition: none !important;
     }
 }
-
-/* Sadece footer sosyal ikonlarının hover renkleri */
-.footer-sosyal a,
-.footer-sosyal a i {
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.footer-sosyal a[aria-label="GitHub"]:hover,
-.footer-sosyal a[aria-label="GitHub"]:hover i {
-    color: #ffffff;
-    background-color: #181717;
-    border-color: #181717;
-}
-
-.footer-sosyal a[aria-label="LinkedIn"]:hover,
-.footer-sosyal a[aria-label="LinkedIn"]:hover i {
-    color: #ffffff;
-    background-color: #0a66c2;
-    border-color: #0a66c2;
-}
-
-.footer-sosyal a[aria-label="YouTube"]:hover,
-.footer-sosyal a[aria-label="YouTube"]:hover i {
-    color: #ffffff;
-    background-color: #ff0000;
-    border-color: #ff0000;
-}
-
-.footer-sosyal a[aria-label="Instagram"]:hover,
-.footer-sosyal a[aria-label="Instagram"]:hover i {
-    color: #ffffff;
-    background-color: #e4405f;
-    border-color: #e4405f;
-}
-
-.footer-sosyal a[aria-label="X"]:hover,
-.footer-sosyal a[aria-label="X"]:hover i {
-    color: #ffffff;
-    background-color: #000000;
-    border-color: #000000;
-}
-
 
 @media (max-width: 780px) {
     .footer-ic {
@@ -377,4 +368,3 @@ footer {
         font-size: 20px;
     }
 }
-```[cite: 11]
