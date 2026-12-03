@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anasayfa | Emirhan Tokuşlu</title>
+    <title>Emirhan Tokuşlu | Bilgisayar Programcılığı Öğrencisi</title>
     <link rel="stylesheet" href="pages/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/jpeg" href="images/logom.jpg">
@@ -164,7 +164,7 @@
       "@type": "Person",
       "name": "Emirhan Tokuşlu",
       "url": "https://emirhantokuslu.tech/",
-      "image": "https://emirhantokuslu.tech/images/logom.jpg",
+      "image": "https://emirhantokuslu.tech/images/vesikalik.jpg",
       "jobTitle": "Bilgisayar Programcılığı Öğrencisi",
       "email": "mailto:info@emirhantokuslu.tech",
       "alumniOf": {
@@ -194,7 +194,7 @@
 
     <main id="hakkimda">
         <section class="kart">
-            <img class="foto" src="images/vesikalik.jpg" alt="Emirhan">
+            <img class="foto" src="images/vesikalik.jpg" alt="Emirhan Tokuşlu">
             <h1>Emirhan Tokuşlu</h1>
             <p class="slogan">Öğrenen, Üreten, Keşfeden</p>
             <p>Kod yazarak öğrenmeye, araştırmaya ve dijital dünyada yeni şeyler üretmeye devam ediyorum. Hakkımda, sertifikalarım ve iletişim sekmeleri üzerinden benimle ilgili her türlü detaya ulaşabilirsin.</p>
@@ -353,13 +353,14 @@
             dislikeBtn.classList.toggle("secili-dislike", mevcutOy === "dislike");
         }
 
-        // İlk açılışta '...' yerine kayıtlı sayıyı hemen göster
+        // İlk açılışta kayıtlı sayıyı hemen göster
+        let onbellekVerisi = null;
         try {
-            const kayitli = JSON.parse(localStorage.getItem(onbellekAnahtari) || "null");
-            if (kayitli && typeof kayitli.ziyaret === "number") {
-                if (ziyaretEl) ziyaretEl.textContent = Math.max(0, kayitli.ziyaret).toLocaleString("tr-TR");
-                if (likeEl) likeEl.textContent = Math.max(0, kayitli.like || 0).toLocaleString("tr-TR");
-                if (dislikeEl) dislikeEl.textContent = Math.max(0, kayitli.dislike || 0).toLocaleString("tr-TR");
+            onbellekVerisi = JSON.parse(localStorage.getItem(onbellekAnahtari) || "null");
+            if (onbellekVerisi && typeof onbellekVerisi.ziyaret === "number") {
+                if (ziyaretEl) ziyaretEl.textContent = Math.max(0, onbellekVerisi.ziyaret).toLocaleString("tr-TR");
+                if (likeEl) likeEl.textContent = Math.max(0, onbellekVerisi.like || 0).toLocaleString("tr-TR");
+                if (dislikeEl) dislikeEl.textContent = Math.max(0, onbellekVerisi.dislike || 0).toLocaleString("tr-TR");
             }
         } catch (_) {}
         oyGorunumunuGuncelle();
@@ -375,7 +376,7 @@
                 }
 
                 const veri = snap.data();
-                let guncelZiyaret = veri.ziyaret || 0;
+                let guncelZiyaret = Number(veri.ziyaret) || 0;
 
                 if (!sessionStorage.getItem("emirhan_ziyaret_sayildi")) {
                     await updateDoc(istatistikRef, { ziyaret: increment(1) });
@@ -386,7 +387,10 @@
                 istatistikEkraniGuncelle(guncelZiyaret, veri.like || 0, veri.dislike || 0);
                 oyGorunumunuGuncelle();
             } catch (err) {
-                console.error("İstatistikler yüklenemedi:", err);
+                console.error("İstatistikler yüklenemedi (Firestore kurallarını kontrol et):", err);
+                if (onbellekVerisi && typeof onbellekVerisi.ziyaret === "number") {
+                    istatistikEkraniGuncelle(onbellekVerisi.ziyaret, onbellekVerisi.like || 0, onbellekVerisi.dislike || 0);
+                }
             }
         }
 
