@@ -683,7 +683,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
         import {
             initializeAppCheck,
-            ReCaptchaV3Provider
+            ReCaptchaEnterpriseProvider
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 
         const firebaseConfig = {
@@ -695,8 +695,8 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
             appId: "1:299389885388:web:a1bdeda87a9f013fd55b69"
         };
 
-        // Firebase App Check reCAPTCHA v3 site anahtarını tanımlarsanız otomatik etkinleşir
-        const APP_CHECK_SITE_KEY = "";
+        // Google Cloud Fraud Defense (reCAPTCHA Enterprise) Site Key[cite: 4]
+        const APP_CHECK_SITE_KEY = "6LdV9z0uAAAAABVJ7HDrC-gvKbAlyXT-m-fdNm-H";
 
         const girisEkrani = document.getElementById("girisEkrani");
         const yonetimAlani = document.getElementById("yonetimAlani");
@@ -738,7 +738,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         }
         function hataliGirisKaydet() {
             const mevcut = Number(sessionStorage.getItem("emirhan_hatali_giris") || 0) + 1;
-            sessionStorage.setItem("emirhan_hatali_giris", String(meviet = mevcut));
+            sessionStorage.setItem("emirhan_hatali_giris", String(mevcut));
             if (mevcut >= MAX_HATALI_GIRIS) {
                 sessionStorage.setItem("emirhan_giris_kilit_bitis", String(Date.now() + KİLİT_SURESI_MS));
                 sessionStorage.setItem("emirhan_hatali_giris", "0");
@@ -762,7 +762,7 @@ Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşere
         if (APP_CHECK_SITE_KEY) {
             try {
                 initializeAppCheck(app, {
-                    provider: new ReCaptchaV3Provider(APP_CHECK_SITE_KEY),
+                    provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
                     isTokenAutoRefreshEnabled: true
                 });
             } catch (e) {
