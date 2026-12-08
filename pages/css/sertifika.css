@@ -1,187 +1,309 @@
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-::selection{
-    background: #3b8cff;
-    color: white;
-    }
+/* sertifika.html sayfasindan tasinan stiller */
+.sertifika-alani {
+            max-width: 1020px;
+            margin: 26px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
 
+        .filtre-kart {
+            background: #dde8f6;
+            border: 2px solid #3b8cff;
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+            color: #0d1f3c;
+            width: 100%;
+        }
 
-body {
-    background-image: url("../../images/main_bg.jpg");
-    background-size: 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-attachment: fixed;
-    background-color: #071a3a;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    font-family: "Trebuchet MS", Verdana, sans-serif;
-}
+        .filtre-ust {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
 
+        .filtre-ust h1 {
+            font-size: 20px;
+            color: #0d1f3c;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-header{
-    height: 55px;
-    display: flex;
-    justify-content: space-around;
-    background: #dde8f6;
-    align-items: center;
-    border-bottom: 2.5px solid #3b8cff;
-}
+        .sertifika-adet {
+            background: #1f5fd1;
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: bold;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
 
+        .filtre-satir {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
 
-nav{
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-}
+        .arama-input {
+            flex: 1;
+            min-width: 210px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #9ab8de;
+            background: #ffffff;
+            color: #0d1f3c;
+            font-family: inherit;
+            font-size: 13.5px;
+        }
 
+        .arama-input:focus {
+            outline: none;
+            border-color: #1f5fd1;
+        }
 
-nav a{
-    padding: 18px 24px;
-    color: #0d1f3c;
-    text-decoration: none;
-    font-weight: bold;
-    transition: color 0.3s, transform 0.3s;
-    font-size: 20px;
-}
+        .kurum-butonlar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
 
+        .kurum-btn {
+            background: #ffffff;
+            color: #0d1f3c;
+            border: 1.5px solid #9ab8de;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
 
-nav a:hover{
-    color: #3b8cff;
-    transform: translateY(-3px);
-}
+        .kurum-btn:hover,
+        .kurum-btn.aktif,
+        .kurum-btn[aria-pressed="true"] {
+            background: #1f5fd1;
+            border-color: #1f5fd1;
+            color: #ffffff;
+        }
 
+        .sertifika-kart:focus-visible {
+            outline: 3px solid #f59e0b;
+            outline-offset: 3px;
+        }
 
-nav a.aktif{
-    color: #1f5fd1;
-}
+        .sertifika-kart:focus {
+            transform: translateY(-3px);
+        }
 
+        .sertifika-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+            align-items: stretch;
+        }
 
-main{
-    flex: 1;
-    padding: 40px 16px;
-    display: flex;
-    justify-content: center;
-}
+        .sertifika-kart {
+            background: #dde8f6;
+            border: 2px solid #3b8cff;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
 
+        .sertifika-kart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(7, 26, 58, 0.22);
+        }
 
-footer{
-    height: 55px;
-    background: #dde8f6;
-    padding: 16px 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-top: 2.5px solid #3b8cff;
-}
+        .belge-cerceve {
+            width: 100%;
+            height: 185px;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1.5px solid #b8cfea;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
 
+        .belge-cerceve img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
 
-#iletisim { font-size: 18px;}
+        .sertifika-kart:hover .belge-cerceve img {
+            transform: scale(1.03);
+        }
 
+        .sertifika-metin {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            color: #0d1f3c;
+        }
 
-/* SERTİFİKA MAİN */
+        .sertifika-metin h2 {
+            font-size: 14.5px;
+            line-height: 1.35;
+            color: #0d1f3c;
+            overflow-wrap: anywhere;
+        }
 
-.sertifikalar{
-    width: 100%;
-    max-width: 1000px;
-}
+        .sertifika-metin p {
+            font-size: 12.5px;
+            color: #1f5fd1;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
 
+        /* Mikro Scroll Görünme */
+        .mikro-gorun {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+        }
 
-.sertifikalar h1{
-    margin-bottom: 20px;
-    font-size: 35px;
-    color: #dde8f6;
-    text-align: center;
-}
+        .mikro-gorun.gorunur {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
+        /* Skeleton Yükleme */
+        .skeleton-kart {
+            background: #dde8f6;
+            border: 2px solid #9ab8de;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
 
-.izgara{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
-    gap: 20px;
-}
+        .skeleton-parca {
+            background: linear-gradient(90deg, #e2ecf8 25%, #f4f8fe 50%, #e2ecf8 75%);
+            background-size: 200% 100%;
+            animation: skeletonAkis 1.3s infinite linear;
+            border-radius: 8px;
+        }
 
+        .skeleton-resim {
+            width: 100%;
+            height: 185px;
+        }
 
-.sertifika{
-    background: #dde8f6;
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
+        .skeleton-satir {
+            height: 14px;
+        }
 
+        .skeleton-satir.yarim {
+            width: 60%;
+        }
 
-.sertifika:hover{
-    transform: translateY(-5px);
-    box-shadow: 0 0 18px #3b8cff;
-}
+        @keyframes skeletonAkis {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
 
+        /* Büyütme Modalı */
+        .modal-arka {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 13, 28, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 9999;
+        }
 
-.sertifika img{
-    display: block;
-    width: 100%;
-    height: 220px;
-    object-position: center;
-    object-fit: cover;
-    background: #b9cdea;
-    border-radius: 8px;
-}
+        .modal-arka.acik {
+            display: flex;
+        }
 
+        .modal-ic {
+            background: #dde8f6;
+            border: 2px solid #3b8cff;
+            border-radius: 12px;
+            max-width: 780px;
+            width: 100%;
+            padding: 16px;
+            text-align: center;
+        }
 
-.sertifika h2{
-    font-size: 15px;
-    line-height: 1.3;
-    color: #0d1f3c;
-}
+        .modal-ic img {
+            max-width: 100%;
+            max-height: 74vh;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 8px;
+        }
 
+        .modal-alt {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            text-align: left;
+        }
 
-.sertifika p{
-    margin-top: auto;
-    font-size: 13px;
-    color: #3a4f73;
-}
+        .modal-kapat {
+            background: #1f5fd1;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
+        @media (max-width: 900px) {
+            .sertifika-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
+        @media (max-width: 600px) {
+            .sertifika-grid {
+                grid-template-columns: 1fr;
+            }
+            .belge-cerceve {
+                height: 170px;
+            }
+        }
 
-/* MOBİL | AI */
-
-
-
-@media (max-width: 600px) {
-
-        body {
-        background-size: cover;
-        background-attachment: scroll;
-    }
-
-    nav {
-        flex-wrap: wrap;
-    }
-
-    nav a {
-        padding: 12px 14px;
-        font-size: 14px;
-    }
-
-    header {
-        height: auto;
-        min-height: 55px;
-    }
-
-    footer {
-        height: auto;
-        min-height: 55px;
-        text-align: center;
-    }
-
-    .sertifikalar h1 {
-        font-size: 26px;
-    }
-
-}
+        @media (prefers-reduced-motion: reduce) {
+            .mikro-gorun,
+            .mikro-gorun.gorunur,
+            .sertifika-kart,
+            .belge-cerceve img {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }

@@ -1,0 +1,105 @@
+rules_version = '2';
+
+// DEPLOY SIRASI (Firebase Console / CLI):
+// 1) Firestore > admins koleksiyonunda kendi UID'nizle bir belge olusturun
+//    (veya Auth custom claim: admin=true). Bunu yapmadan kurallari deploy ETMEYIN; admin paneli yazamaz.
+// 2) firebase login && firebase deploy --only firestore:rules
+// 3) App Check enforcement acmadan once reCAPTCHA Enterprise anahtar domain listesine
+//    emirhantokuslu.tech yanina localhost ve 127.0.0.1 (yerel test icin) ekleyin.
+
+service cloud.firestore {
+    match /databases/{database}/documents {
+
+        // Admin: bu koleksiyonda UID'nizi belge kimligi olarak kaydedin
+        // veya Firebase Auth custom claim ile `admin == true` verin.
+        function isAdmin() {
+            return request.auth != null &&
+                (request.auth.token.admin == true ||
+                 exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+        }
+
+        match /admins/{uid} {
+            allow read, write: if false; // Firebase Console / Admin SDK ile yonetilir
+        }
+
+        match /ayarlar/istatistik {
+            allow read: if true;
+
+            allow create: if request.resource.data.keys().hasOnly(['ziyaret', 'like', 'dislike'])
+                && request.resource.data.keys().hasAll(['ziyaret', 'like', 'dislike'])
+                && request.resource.data.ziyaret is int
+                && request.resource.data.like is int
+                && request.resource.data.dislike is int
+                && request.resource.data.ziyaret >= 0
+                && request.resource.data.ziyaret <= 1000000
+                && request.resource.data.like >= 0
+                && request.resource.data.dislike >= 0
+                && request.resource.data.like <= 1000000
+                && request.resource.data.dislike <= 1000000
+                && (request.resource.data.ziyaret == 0 || request.resource.data.ziyaret == 1)
+                && request.resource.data.like == 0
+                && request.resource.data.dislike == 0;
+
+            // Her alan en fazla +/-1 degisebilir: dogrudan REST ile sayac sisirilemez.
+            allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ziyaret', 'like', 'dislike'])
+                && request.resource.data.ziyaret is int
+                && request.resource.data.like is int
+                && request.resource.data.dislike is int
+                && request.resource.data.ziyaret >= 0
+                && request.resource.data.ziyaret <= 1000000
+                && request.resource.data.like >= 0
+                && request.resource.data.dislike >= 0
+                && request.resource.data.like <= 1000000
+                && request.resource.data.dislike <= 1000000
+                && request.resource.data.ziyaret >= resource.data.ziyaret
+                && request.resource.data.ziyaret <= resource.data.ziyaret + 1
+                && request.resource.data.like >= resource.data.like - 1
+                && request.resource.data.like <= resource.data.like + 1
+                && request.resource.data.dislike >= resource.data.dislike - 1
+                && request.resource.data.dislike <= resource.data.dislike + 1;
+
+            allow delete: if false;
+        }
+
+        match /ayarlar/{ayarId} {
+            allow read: if true;
+            allow write: if isAdmin() && ayarId != 'istatistik';
+        }
+
+        match /sertifikalar/{sertifikaId} {
+            allow read: if true;
+            allow write: if isAdmin();
+        }
+
+        match /mesajlar/{mesajId} {
+            allow read: if isAdmin();
+            allow update: if isAdmin();
+            allow delete: if isAdmin();
+
+            allow create: if request.resource.data.keys().hasOnly([
+                    'konu', 'ad', 'email', 'mesaj', 'tarih', 'zaman', 'okundu'
+                ])
+                && request.resource.data.keys().hasAll([
+                    'konu', 'ad', 'email', 'mesaj', 'tarih', 'zaman', 'okundu'
+                ])
+                && request.resource.data.konu is string
+                && request.resource.data.konu.size() <= 100
+                && request.resource.data.ad is string
+                && request.resource.data.ad.size() >= 2
+                && request.resource.data.ad.size() <= 80
+                && request.resource.data.email is string
+                && request.resource.data.email.size() <= 254
+                && request.resource.data.mesaj is string
+                && request.resource.data.mesaj.size() >= 10
+                && request.resource.data.mesaj.size() <= 1000
+                && request.resource.data.tarih is string
+                && request.resource.data.tarih.size() <= 50
+                && request.resource.data.zaman is int
+                && request.resource.data.okundu == false;
+        }
+
+        match /{document=**} {
+            allow read, write: if false;
+        }
+    }
+}

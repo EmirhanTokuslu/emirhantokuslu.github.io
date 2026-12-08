@@ -1,0 +1,13 @@
+# Python derleme artıkları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Yerel araçlar / işletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör / IDE klasörleri
+.vscode/
+.idea/

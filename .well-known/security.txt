@@ -1,0 +1,4 @@
+Contact: mailto:info@emirhantokuslu.tech
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://emirhantokuslu.tech/.well-known/security.txt

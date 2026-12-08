@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://www.recaptcha.net https://apis.google.com; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; media-src 'self' data:; connect-src 'self' https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://www.googleapis.com https://www.google.com https://www.recaptcha.net; frame-src https://www.recaptcha.net https://www.google.com https://*.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+    <meta name="description" content="Emirhan Tokuşlu kişisel web sitesi yönetim paneli. Bu sayfa yalnızca site sahibinin kullanımı içindir.">
+    <title>Yönetim Paneli | Emirhan Tokuşlu</title>
+    <meta name="theme-color" content="#071a3a">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../images/apple-touch-icon.png">
+    <link rel="manifest" href="../../../manifest.json">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous">
+<link rel="stylesheet" href="../../css/admin.css?v=20261208-4">
+</head>
+<body>
+
+    <header>
+        <div class="panel-baslik" id="panelBaslikTetik" title="Gizli panel kısayolu">
+            <span class="durum-nokta"></span>
+            <span>EMIRHANTOKUSLU.TECH // YÖNETİM PANELİ</span>
+        </div>
+        <div class="ust-butonlar">
+            <a href="../cv.html" target="_blank" rel="noopener noreferrer" class="btn btn-ikincil"><i class="fas fa-file-lines"></i> CV Önizle</a>
+            <a href="../../../index.html" id="siteyeDonLink" class="btn btn-ikincil"><i class="fas fa-arrow-left"></i> Siteye Dön</a>
+            <button type="button" id="cikisBtn" class="btn btn-tehlike" style="display:none;"><i class="fas fa-sign-out-alt"></i> Oturumu Kapat</button>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="sr-only">Yönetim Paneli</h1>
+
+        <section id="cokluSekmeUyarisi" class="kart giris-karti" style="display:none; border-color: #dc2626;">
+            <h2 style="color: #dc2626; justify-content: center;"><i class="fas fa-exclamation-triangle"></i> Aktif Oturum Algılandı</h2>
+            <p style="margin-bottom: 20px; font-size: 15px; color: #1e293b; line-height: 1.5;">
+                Yönetim paneli şu anda bu tarayıcıda <strong>başka bir sekmede</strong> açık ve aktif olarak kullanılıyor. Veri çakışmasını önlemek için ikinci sekme engellendi.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="../../../index.html" class="btn btn-birincil"><i class="fas fa-home"></i> Ana Sayfaya Dön</a>
+                <button type="button" id="oturumuDevralBtn" class="btn btn-ikincil"><i class="fas fa-exchange-alt"></i> Diğer Sekmeyi Kapat ve Buradan Devam Et</button>
+            </div>
+        </section>
+
+        <section id="girisEkrani" class="kart giris-karti" style="display:block;">
+            <h2><i class="fas fa-shield-alt"></i> Yönetici Girişi</h2>
+            <p style="margin-bottom: 20px; font-size: 14px; color: #334155;">Devam etmek için yönetici kimlik bilgilerinizi doğrulayın.</p>
+            <div id="girisHata" class="bildirim hata" role="alert" aria-live="assertive"></div>
+            <form id="girisFormu">
+                <div class="form-grup">
+                    <label for="emailInput">E-Posta Adresi</label>
+                    <input type="email" id="emailInput" name="email" autocomplete="username" placeholder="ornek@emirhantokuslu.tech" required>
+                </div>
+                <div class="form-grup">
+                    <label for="sifreInput">Şifre</label>
+                    <input type="password" id="sifreInput" name="sifre" autocomplete="current-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" id="girisSubmitBtn" class="btn btn-birincil"><i class="fas fa-sign-in-alt"></i> Sisteme Giriş Yap</button>
+            </form>
+
+            <form id="mfaDogrulamaFormu" style="display:none; margin-top: 16px; padding-top: 16px; border-top: 1.5px solid #b8cfea;">
+                <div class="form-grup">
+                    <label for="mfaKodInput"><i class="fas fa-key"></i> 2FA Doğrulama Kodu</label>
+                    <input type="text" id="mfaKodInput" name="mfaKodu" autocomplete="one-time-code" inputmode="numeric" maxlength="8" placeholder="6 haneli kod" required>
+                </div>
+                <button type="submit" class="btn btn-birincil"><i class="fas fa-check-double"></i> 2FA Kodunu Doğrula</button>
+            </form>
+        </section>
+
+        <div id="yonetimAlani" class="yonetim-alani">
+            <div id="genelBildirim" class="bildirim" role="status" aria-live="polite"></div>
+
+            <div class="sekmeler">
+                <button type="button" class="sekme-btn aktif" data-sekme="sertifikalarSekmesi"><i class="fas fa-certificate"></i> <span>Sertifikalar (<span id="sertifikaSayisi">0</span>)</span></button>
+                <button type="button" class="sekme-btn" data-sekme="profilSekmesi"><i class="fas fa-user-edit"></i> <span>Profil & İletişim</span></button>
+                <button type="button" class="sekme-btn" data-sekme="hakkimdaSekmesi"><i class="fas fa-code"></i> <span>Hakkımda & Yetenekler</span></button>
+                <button type="button" class="sekme-btn" data-sekme="mesajlarSekmesi"><i class="fas fa-envelope"></i> <span>Gelen Mesajlar (<span id="mesajSayisi">0</span>)</span></button>
+            </div>
+
+            <section id="sertifikalarSekmesi" class="iki-sutun">
+                <div class="kart">
+                    <h2 id="formBaslik"><i class="fas fa-plus-circle"></i> Yeni Sertifika Ekle</h2>
+                    <form id="sertifikaFormu">
+                        <input type="hidden" id="duzenleId">
+                        <div class="form-grup">
+                            <label for="sertifikaAdi">Sertifika Adı *</label>
+                            <input type="text" id="sertifikaAdi" placeholder="Örn: Siber Güvenliğe Giriş" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="verenKurum">Veren Kurum ve Tarih *</label>
+                            <input type="text" id="verenKurum" placeholder="Örn: BTK Akademi · Kas 2026" required>
+                        </div>
+                        <div class="form-grup">
+                            <label for="gorselYolu">Görsel Yolu veya URL *</label>
+                            <input type="text" id="gorselYolu" value="images/sertifikalar/" required>
+                            <small style="color:#475569; font-size:12px;">Klasördeki dosya adını veya tam linki yazın.</small>
+                        </div>
+                        <button type="submit" id="kaydetBtn" class="btn btn-birincil"><i class="fas fa-save"></i> Sertifikayı Kaydet</button>
+                        <button type="button" id="iptalBtn" class="btn btn-ikincil" style="width:100%; margin-top:8px; display:none;">Düzenlemeyi İptal Et</button>
+                    </form>
+                </div>
+
+                <div class="kart">
+                    <h2><i class="fas fa-list"></i> Kayıtlı Sertifikalar</h2>
+                    <button type="button" id="topluAktarBtn" class="btn btn-aktar" style="display:none;">
+                        <i class="fas fa-magic"></i> Mevcut 18 Sertifikamı Tek Tıkla Veritabanına Aktar
+                    </button>
+                    <div class="form-grup">
+                        <label class="sr-only" for="aramaInput">Sertifika ara</label>
+                        <input type="search" id="aramaInput" placeholder="Sertifika veya kurum ara..." aria-label="Sertifika ara">
+                    </div>
+                    <div id="sertifikaListesi" class="sertifika-listesi">
+                        <p>Yükleniyor...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profilSekmesi" class="kart" style="display:none;">
+                <h2><i class="fas fa-id-card"></i> Profil & Kimlik Bilgilerini Güncelle</h2>
+                <form id="profilFormu" class="profil-izgara">
+                    <div class="form-grup">
+                        <label for="profilAd">Ad Soyad</label>
+                        <input type="text" id="profilAd" value="Emirhan Tokuşlu" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="profilSlogan">Slogan</label>
+                        <input type="text" id="profilSlogan" value="Öğrenen, Üreten, Keşfeden" required>
+                    </div>
+                    <div class="form-grup tam-genislik">
+                        <label for="profilBiyo">Ana Sayfa Biyografi Metni</label>
+                        <textarea id="profilBiyo" rows="4" required>Kod yazarak öğrenmeye, araştırmaya ve dijital dünyada yeni şeyler üretmeye devam ediyorum. Hakkımda, sertifikalarım ve iletişim sekmeleri üzerinden benimle ilgili her türlü detaya ulaşabilirsin.</textarea>
+                    </div>
+                    <div class="form-grup">
+                        <label for="profilGithub">GitHub URL</label>
+                        <input type="url" id="profilGithub" value="https://github.com/EmirhanTokuslu">
+                    </div>
+                    <div class="form-grup">
+                        <label for="profilLinkedin">LinkedIn URL</label>
+                        <input type="url" id="profilLinkedin" value="https://www.linkedin.com/in/emirhantokuslu/">
+                    </div>
+                    <div class="form-grup">
+                        <label for="profilYoutube">YouTube URL</label>
+                        <input type="url" id="profilYoutube" value="https://www.youtube.com/@EmirTekno">
+                    </div>
+                    <div class="form-grup">
+                        <label for="profilInstagram">Instagram URL</label>
+                        <input type="url" id="profilInstagram" value="https://www.instagram.com/emirhann1881">
+                    </div>
+                    <div class="form-grup">
+                        <label for="profilTwitter">X (Twitter) URL</label>
+                        <input type="url" id="profilTwitter" value="https://x.com/emirhann1881">
+                    </div>
+                    <div class="form-grup">
+                        <label for="profilEmail">İletişim E-Posta</label>
+                        <input type="email" id="profilEmail" value="info@emirhantokuslu.tech">
+                    </div>
+                    <div class="tam-genislik">
+                        <button type="submit" class="btn btn-birincil"><i class="fas fa-check-circle"></i> Profil Bilgilerini Güncelle</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="hakkimdaSekmesi" style="display:none;">
+                <form id="hakkimdaFormu">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; align-items: start; margin-bottom: 20px;">
+                        <div style="display: flex; flex-direction: column; gap: 22px;">
+                            <div class="kart">
+                                <h2><i class="fas fa-user-alt"></i> Hakkımda Yazısı</h2>
+                                <div class="form-grup" style="margin-bottom: 0;">
+                                    <label for="hakkimdaYaziInput">Biyografi Metni (Hakkımda sayfasında görünür)</label>
+                                    <textarea id="hakkimdaYaziInput" rows="8" required>Bilişim teknolojilerine olan tutkumu, Dündar Uçar MTAL'deki eğitimimle temellendirip LC Waikiki BT departmanındaki envanter ve sistem yönetimi tecrübemle sahaya taşıdım. Kurumsal süreçlerde, özellikle donanım lojistiği ve mağaza operasyonları konularında edindiğim bu pratik deneyimin ardından, şimdi kariyer yolculuğuma Burdur Mehmet Akif Ersoy Üniversitesi Bilgisayar Programcılığı bölümünde devam ediyorum.
+
+Ana hedefim; yazılım geliştirme ve sistem yönetimi alanlarında derinleşerek yenilikçi, sürdürülebilir ve pratik teknolojik çözümler üretmek. Dijital dünyanın dinamiklerine uyum sağlamak için sürekli öğreniyor ve profesyonel ağımı genişletiyorum.</textarea>
+                                </div>
+                            </div>
+
+                            <div class="kart">
+                                <h2><i class="fas fa-chart-bar"></i> Teknik Yetenekler ve Yüzdeleri</h2>
+                                <div id="yetenekDuzenleListesi"></div>
+                                <button type="button" id="yetenekEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Yetenek Ekle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 22px;">
+                            <div class="kart">
+                                <h2><i class="fas fa-briefcase"></i> Deneyimlerim (İş / Staj)</h2>
+                                <div id="deneyimDuzenleListesi"></div>
+                                <button type="button" id="deneyimEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Deneyim Ekle
+                                </button>
+                            </div>
+
+                            <div class="kart">
+                                <h2><i class="fas fa-hands-helping"></i> Gönüllü Çalışmalar</h2>
+                                <div id="gonulluDuzenleListesi"></div>
+                                <button type="button" id="gonulluEkleBtn" class="btn btn-ikincil" style="width: 100%; margin-top: 6px;">
+                                    <i class="fas fa-plus"></i> Yeni Gönüllü Çalışma Ekle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-birincil" style="padding: 14px; font-size: 16px;">
+                        <i class="fas fa-save"></i> Tüm Hakkımda, Yetenek, Deneyim ve Gönüllü Bilgilerini Kaydet
+                    </button>
+                </form>
+            </section>
+
+            <section id="mesajlarSekmesi" class="kart" style="display:none;">
+                <h2><i class="fas fa-inbox"></i> İletişim Formundan Gelen Mesajlar</h2>
+                <div id="gelenMesajListesi" class="mesaj-listesi">
+                    <p>Mesajlar yükleniyor...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="silmeModal" class="modal-arka">
+        <div class="modal-kutu">
+            <h3 id="silModalBaslik">Kaydı Sil</h3>
+            <p id="silModalMetin">Bu kaydı silmek istediğine emin misin?</p>
+            <div class="modal-butonlar">
+                <button type="button" id="silVazgecBtn" class="btn btn-ikincil">Vazgeç</button>
+                <button type="button" id="silOnaylaBtn" class="btn btn-tehlike">Evet, Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="adminFooterTetik">
+        <span>© Tüm Hakları Saklıdır. | Emirhan TOKUŞLU — Admin CMS</span>
+    </footer>
+
+<script src="../../js/admin.js?v=20261208-4"></script>
+</body>
+</html>

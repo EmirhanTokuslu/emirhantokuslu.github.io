@@ -1,0 +1,54 @@
+/* 404.html sayfasindan tasinan stiller */
+.hata-kart {
+            max-width: 560px;
+            padding: 40px 32px;
+        }
+        .hata-kod {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1;
+            color: #1f5fd1;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .hata-kart h1 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .hata-kart p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #1e293b;
+            margin-bottom: 22px;
+        }
+        .hata-butonlar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .hata-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: #1f5fd1;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .hata-btn:hover {
+            background: #1447a6;
+            transform: translateY(-2px);
+        }
+        .hata-btn.ikincil {
+            background: #ffffff;
+            color: #1f5fd1;
+            border: 1.5px solid #1f5fd1;
+        }
+        .hata-btn.ikincil:hover {
+            background: #eef5ff;
+        }

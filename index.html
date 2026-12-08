@@ -1,53 +1,150 @@
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anasayfa | Emirhan Tokuşlu</title>
-    <link rel="stylesheet" href="pages/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
-    <link rel="icon" type="image/jpeg" href="images/logom.jpg">
-    <meta name="description" content="Emirhan Tokuşlu kişisel web sitesi. Öğrenen, üreten, keşfeden.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://www.recaptcha.net https://apis.google.com; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; media-src 'self' data:; connect-src 'self' https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://www.googleapis.com https://www.google.com https://www.recaptcha.net; frame-src https://www.recaptcha.net https://www.google.com https://*.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Emirhan Tokuşlu | Bilgisayar Programcılığı Öğrencisi</title>
+    <meta name="description" content="Emirhan Tokuşlu kişisel web sitesi: hakkımda, sertifikalar, özgeçmiş ve iletişim. Öğrenen, üreten, keşfeden.">
+    <meta name="author" content="Emirhan Tokuşlu">
     <link rel="canonical" href="https://emirhantokuslu.tech/">
+    <meta name="theme-color" content="#071a3a">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://firestore.googleapis.com">
+    <link rel="stylesheet" href="pages/css/style.css?v=20261208-4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Emirhan Tokuşlu">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Emirhan Tokuşlu | Bilgisayar Programcılığı Öğrencisi">
+    <meta property="og:description" content="Emirhan Tokuşlu kişisel web sitesi: hakkımda, sertifikalar, özgeçmiş ve iletişim. Öğrenen, üreten, keşfeden.">
+    <meta property="og:url" content="https://emirhantokuslu.tech/">
+    <meta property="og:image" content="https://emirhantokuslu.tech/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Emirhan Tokuşlu - Bilgisayar Programcılığı Öğrencisi">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Emirhan Tokuşlu | Bilgisayar Programcılığı Öğrencisi">
+    <meta name="twitter:description" content="Emirhan Tokuşlu kişisel web sitesi: hakkımda, sertifikalar, özgeçmiş ve iletişim.">
+    <meta name="twitter:image" content="https://emirhantokuslu.tech/images/og-image.jpg">
+
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Emirhan Tokuşlu",
+      "url": "https://emirhantokuslu.tech/",
+      "image": "https://emirhantokuslu.tech/images/vesikalik.jpg",
+      "jobTitle": "Bilgisayar Programcılığı Öğrencisi",
+      "email": "mailto:info@emirhantokuslu.tech",
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Burdur Mehmet Akif Ersoy Üniversitesi"
+      },
+      "sameAs": [
+        "https://github.com/EmirhanTokuslu",
+        "https://www.linkedin.com/in/emirhantokuslu/",
+        "https://www.youtube.com/@EmirTekno",
+        "https://www.instagram.com/emirhann1881",
+        "https://x.com/emirhann1881"
+      ]
+    }
+    </script>
 </head>
 <body>
 
+    <a class="skip-link" href="#hakkimda">İçeriğe geç</a>
 
     <header>
-        <nav>
-            <a href="index.html" class="aktif" >Ana Sayfa</a>
+        <nav aria-label="Ana menü">
+            <a href="index.html" class="aktif" aria-current="page">Ana Sayfa</a>
             <a href="pages/html/hakkimda.html">Hakkımda</a>
-            <a href="pages/html/sertifika.html" >Sertifikalarım</a>
+            <a href="pages/html/sertifika.html">Sertifikalarım</a>
             <a href="pages/html/iletisim.html">İletişim</a>
         </nav>
     </header>
 
-
-    <main id="hakkimda">
+    <main id="hakkimda" tabindex="-1">
         <section class="kart">
-            <img class="foto" src="images/vesikalik.jpg" alt="Emirhan">
+            <img class="foto" src="images/vesikalik.jpg" alt="Emirhan Tokuşlu" width="190" height="230">
             <h1>Emirhan Tokuşlu</h1>
             <p class="slogan">Öğrenen, Üreten, Keşfeden</p>
             <p>Kod yazarak öğrenmeye, araştırmaya ve dijital dünyada yeni şeyler üretmeye devam ediyorum. Hakkımda, sertifikalarım ve iletişim sekmeleri üzerinden benimle ilgili her türlü detaya ulaşabilirsin.</p>
 
             <ul class="sosyal">
-                <li><a href="https://github.com/EmirhanTokuslu" target="_blank"><i class="fab fa-github"></i></a></li>
-                <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank"><i class="fab fa-linkedin"></i></a></li>
-                <li><a href="https://www.youtube.com/@EmirTekno" target="_blank"><i class="fab fa-youtube"></i></a></li>
-                <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank"><i class="fab fa-instagram"></i></a></li>      
-                <li><a href="https://x.com/emirhann1881" target="_blank"><i class="fab fa-twitter"></i></a></li>
-                
+                <li><a href="https://github.com/EmirhanTokuslu" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                <li><a href="https://www.instagram.com/emirhann1881" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="https://x.com/emirhann1881" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-twitter"></i></a></li>
             </ul>
+
+            <div class="cv-buton-kutu">
+                <a href="pages/html/cv.html" class="cv-btn"><i class="fas fa-file-lines"></i> Özgeçmişi Görüntüle</a>
+            </div>
+
+            <div class="istatistik-hap">
+                <div class="ziyaret-sol">
+                    <span class="goz-ikon-kutu"><i class="fas fa-eye"></i></span>
+                    <span>Bu site <span id="ziyaretSayisiEl" class="ziyaret-sayi">—</span> kez ziyaret edildi</span>
+                </div>
+                <div class="oy-butonlar">
+                    <button type="button" id="likeBtn" class="oy-btn" title="Beğen" aria-pressed="false">👍 <span id="likeSayisiEl">0</span><span class="sr-only"> Siteyi beğen</span></button>
+                    <button type="button" id="dislikeBtn" class="oy-btn" title="Beğenme" aria-pressed="false">👎 <span id="dislikeSayisiEl">0</span><span class="sr-only"> Siteyi beğenme</span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="hizli-erisim" aria-labelledby="hizliErisimBaslik">
+            <h2 id="hizliErisimBaslik">Hızlı Erişim</h2>
+            <div class="hizli-izgara">
+                <a class="hizli-kart" href="pages/html/hakkimda.html">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                    <span class="hizli-baslik">Hakkımda</span>
+                    <span class="hizli-aciklama">Eğitimim, deneyimim ve teknik yeteneklerim.</span>
+                </a>
+                <a class="hizli-kart" href="pages/html/sertifika.html">
+                    <i class="fas fa-certificate" aria-hidden="true"></i>
+                    <span class="hizli-baslik">Sertifikalarım</span>
+                    <span class="hizli-aciklama">IBM, Microsoft, BTK Akademi ve daha fazlası.</span>
+                </a>
+                <a class="hizli-kart" href="pages/html/iletisim.html">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <span class="hizli-baslik">İletişim</span>
+                    <span class="hizli-aciklama">Staj, proje ve iş birlikleri için bana yaz.</span>
+                </a>
+            </div>
         </section>
     </main>
-    
 
-    <footer id="iletisim">
-        <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span> 
-        
+    <footer id="iletisim" class="site-footer">
+        <div class="footer-ic">
+            <div class="footer-sol"></div>
+            <div class="footer-orta">
+                <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+            </div>
+            <div class="footer-sag">
+                <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
+                    <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
+                </a>
+                <ul class="footer-sosyal" id="footerSosyalListe">
+                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                    <li><a href="https://www.instagram.com/emirhann1881" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="https://x.com/emirhann1881" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-twitter"></i></a></li>
+                </ul>
+            </div>
+        </div>
     </footer>
 
-
-
-    
+<script src="pages/js/index.js?v=20261208-4"></script>
+    <script src="pages/js/sw-register.js?v=20261208-4" defer></script>
 </body>
 </html>

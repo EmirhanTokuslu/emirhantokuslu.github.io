@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+# Yonetim paneli (arama motorlarina kapali)
+Disallow: /pages/html/admin/
+
+# 404 sayfasi kimlik/noindex etiketi gorulebilsin; dizine eklenmesin diye kimlik eklemesi kaldirildi.
+# Root 404 ve pages/html/404.html icinde noindex, nofollow, noarchive kullanilir.
+
 Sitemap: https://emirhantokuslu.tech/sitemap.xml

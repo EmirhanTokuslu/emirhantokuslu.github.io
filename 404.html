@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ssWRswxNgCLgcwXRW7cZxl8gqLMANvYWLOUM0lLPYfw=' https://www.gstatic.com https://www.google.com https://www.recaptcha.net https://apis.google.com; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; media-src 'self' data:; connect-src 'self' https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://www.googleapis.com https://www.google.com https://www.recaptcha.net; frame-src https://www.recaptcha.net https://www.google.com https://*.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <!--
+        Bu sayfa GitHub Pages tarafindan HER derinlikte servis edilebilir (orn. /a/b/c).
+        HTTP(S) altinda asagidaki kucuk betik <base href="/"> ekler; boylece tum goreli
+        yollar site kokune cozunur ve stil/menu/butonlar her derinlikte calisir.
+        Sayfa dogrudan diskten (file://) acildiginda betik calismaz; bu durumda goreli
+        yollar dosya konumuna gore cozunur, yani butonlar ve menu yerelde de calisir.
+    -->
+    <script>
+        (function () {
+            if (location.protocol !== "file:") {
+                var b = document.createElement("base");
+                b.setAttribute("href", "/");
+                document.head.appendChild(b);
+                document.addEventListener("DOMContentLoaded", function () {
+                    var s = document.querySelector(".skip-link");
+                    if (s) s.setAttribute("href", location.pathname + location.search + "#ana-icerik");
+                });
+            }
+        })();
+    </script>
+    <title>Sayfa Bulunamadı (404) | Emirhan Tokuşlu</title>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+    <meta name="description" content="Aradığınız sayfa bulunamadı. Emirhan Tokuşlu kişisel web sitesine dönebilirsiniz.">
+    <meta name="theme-color" content="#071a3a">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="pages/css/style.css?v=20261208-4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous">
+    <link rel="stylesheet" href="pages/css/404.css?v=20261208-4">
+</head>
+<body>
+    <!-- Senkron notu: Bu 404 sayfasinin kopyasi /pages/html/404.html adresindedir; birinde degisiklik yapilirsa digeri de guncellenmelidir. -->
+
+    <a class="skip-link" href="#ana-icerik">İçeriğe geç</a>
+
+    <header>
+        <nav aria-label="Ana menü">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="pages/html/hakkimda.html">Hakkımda</a>
+            <a href="pages/html/sertifika.html">Sertifikalarım</a>
+            <a href="pages/html/iletisim.html">İletişim</a>
+        </nav>
+    </header>
+
+    <main id="ana-icerik" tabindex="-1">
+        <section class="kart hata-kart">
+            <div class="hata-kod">404</div>
+            <h1>Sayfa Bulunamadı</h1>
+            <p>Aradığınız adres taşınmış, silinmiş ya da hiç var olmamış olabilir. Aşağıdaki bağlantılardan devam edebilirsiniz.</p>
+            <div class="hata-butonlar">
+                <a class="hata-btn" href="index.html"><i class="fas fa-house"></i> Ana Sayfa</a>
+                <a class="hata-btn ikincil" href="pages/html/iletisim.html"><i class="fas fa-envelope"></i> İletişim</a>
+            </div>
+        </section>
+    </main>
+
+    <footer id="iletisim" class="site-footer">
+        <div class="footer-ic">
+            <div class="footer-sol"></div>
+            <div class="footer-orta">
+                <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+            </div>
+            <div class="footer-sag">
+                <a href="mailto:info@emirhantokuslu.tech" class="footer-mail">
+                    <i class="fas fa-envelope"></i> <span>info@emirhantokuslu.tech</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

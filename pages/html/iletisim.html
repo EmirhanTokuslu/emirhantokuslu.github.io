@@ -1,63 +1,267 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://www.recaptcha.net https://apis.google.com; style-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; media-src 'self' data:; connect-src 'self' https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com https://firestore.googleapis.com https://www.googleapis.com https://www.google.com https://www.recaptcha.net; frame-src https://www.recaptcha.net https://www.google.com https://*.firebaseapp.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>İletişim | Emirhan Tokuşlu</title>
-    <link rel="stylesheet" href="../css/iletisim.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
-    <link rel="icon" type="image/jpeg" href="../../images/logom.jpg">
+    <meta name="description" content="Emirhan Tokuşlu ile iletişime geçin: staj, iş birliği, proje teklifleri ve teknik sorular için mesaj gönderin.">
+    <meta name="author" content="Emirhan Tokuşlu">
     <link rel="canonical" href="https://emirhantokuslu.tech/pages/html/iletisim.html">
-    <meta name="description" content="Emirhan Tokuşlu ile iletişime geç.">
+    <meta name="theme-color" content="#071a3a">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/apple-touch-icon.png">
+    <link rel="manifest" href="../../manifest.json">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://firestore.googleapis.com">
+    <link rel="stylesheet" href="../css/style.css?v=20261208-4">
+    <link rel="stylesheet" href="../css/iletisim.css?v=20261208-4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Emirhan Tokuşlu">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="İletişim | Emirhan Tokuşlu">
+    <meta property="og:description" content="Staj, iş birliği, proje teklifleri ve teknik sorular için Emirhan Tokuşlu ile iletişime geçin.">
+    <meta property="og:url" content="https://emirhantokuslu.tech/pages/html/iletisim.html">
+    <meta property="og:image" content="https://emirhantokuslu.tech/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Emirhan Tokuşlu - İletişim">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="İletişim | Emirhan Tokuşlu">
+    <meta name="twitter:description" content="Staj, iş birliği, proje teklifleri ve teknik sorular için Emirhan Tokuşlu ile iletişime geçin.">
+    <meta name="twitter:image" content="https://emirhantokuslu.tech/images/og-image.jpg">
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "İletişim | Emirhan Tokuşlu",
+      "url": "https://emirhantokuslu.tech/pages/html/iletisim.html",
+      "about": {
+        "@type": "Person",
+        "name": "Emirhan Tokuşlu",
+        "email": "mailto:info@emirhantokuslu.tech",
+        "url": "https://emirhantokuslu.tech/"
+      }
+    }
+    </script>
 </head>
 <body>
 
+    <a class="skip-link" href="#ana-icerik">İçeriğe geç</a>
+
     <header>
-        <nav>
-            <a href="../../index.html" >Ana Sayfa</a>
-            <a href="hakkimda.html" >Hakkımda</a>
+        <nav aria-label="Ana menü">
+            <a href="../../index.html">Ana Sayfa</a>
+            <a href="hakkimda.html">Hakkımda</a>
             <a href="sertifika.html">Sertifikalarım</a>
-            <a href="iletisim.html" class="aktif">İletişim</a>
-            
+            <a href="iletisim.html" class="aktif" aria-current="page">İletişim</a>
         </nav>
     </header>
 
+    <main id="ana-icerik" tabindex="-1">
+        <h1 class="sayfa-baslik"><i class="fas fa-envelope-open-text" aria-hidden="true"></i> İletişim</h1>
 
-    <main>
-        <div class="iletisim">
+        <div class="iletisim-kapsayici">
+            <aside class="bilgi-karti">
+                <h2><i class="fas fa-address-card" aria-hidden="true"></i> İletişim Bilgileri</h2>
 
-            <section class="bilgi kutu">
-                <h1 style="text-align: center;">İletişim</h1>
-                <p>Bir sorun ya da fikrin varsa yaz, en kısa sürede dönerim.</p>
-                <a class="eposta" href="mailto:info@emirhantokuslu.tech">info@emirhantokuslu.tech</a>
-                <a class="eposta" href="mailto:bilisimlab@outlook.com.tr"> bilisimlab@outlook.com.tr</a>
+                <div class="durum-kutusu">
+                    <div class="durum-baslik"><i class="fas fa-circle-check" aria-hidden="true"></i> Projeler ve İletişime Açık</div>
+                    <p>Mesajlara genellikle <strong>24–48 saat</strong> içinde dönüş yapıyorum. Yazılım, staj, proje veya teknik konularda doğrudan yazabilirsin.</p>
+                </div>
 
-                <ul class="sosyal">
-                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
-                    <li><a href="https://www.instagram.com/emirhann1881?obrf=MXAwa3hoa253djAydA==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                    <li><a href="https://x.com/emirhann1881" target="_blank" aria-label="X"><i class="fab fa-twitter"></i></a></li>
+                <div class="eposta-kutu">
+                    <a id="iletisimEmailMetin" class="eposta-adres" href="mailto:info@emirhantokuslu.tech">info@emirhantokuslu.tech</a>
+                    <button type="button" id="kopyalaBtn" class="kopyala-btn">
+                        <i class="fas fa-copy" aria-hidden="true"></i> <span id="kopyalaYazi">Kopyala</span>
+                    </button>
+                </div>
+
+                <ul class="hizli-sosyal" aria-label="Sosyal medya bağlantıları">
+                    <li><a id="linkGithub" href="https://github.com/EmirhanTokuslu" target="_blank" rel="noopener noreferrer" class="hizli-link" aria-label="GitHub">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a></li>
+                    <li><a id="linkLinkedin" href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" rel="noopener noreferrer" class="hizli-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    </a></li>
+                    <li><a id="linkYoutube" href="https://www.youtube.com/@EmirTekno" target="_blank" rel="noopener noreferrer" class="hizli-link" aria-label="YouTube">
+                        <i class="fab fa-youtube" aria-hidden="true"></i>
+                    </a></li>
+                    <li><a id="linkInstagram" href="https://www.instagram.com/emirhann1881" target="_blank" rel="noopener noreferrer" class="hizli-link" aria-label="Instagram">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                    </a></li>
+                    <li><a id="linkTwitter" href="https://x.com/emirhann1881" target="_blank" rel="noopener noreferrer" class="hizli-link" aria-label="X">
+                        <i class="fab fa-twitter" aria-hidden="true"></i>
+                    </a></li>
                 </ul>
+            </aside>
+
+            <section class="form-karti" aria-labelledby="formBaslik">
+                <h2 id="formBaslik"><i class="fas fa-paper-plane" aria-hidden="true"></i> Mesaj Gönder</h2>
+
+                <form id="iletisimFormu">
+                    <input type="text" id="webSiteGizli" name="website" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                    <fieldset class="form-grup konu-grubu">
+                        <legend>İletişim Türü *</legend>
+                        <div class="konu-secenekleri">
+                            <label class="konu-etiket">
+                                <input type="radio" name="konu" value="İş / Staj / Proje Teklifi" checked>
+                                <span><i class="fas fa-briefcase" aria-hidden="true"></i> İş / Staj / Proje</span>
+                            </label>
+                            <label class="konu-etiket">
+                                <input type="radio" name="konu" value="Teknik Destek / Soru">
+                                <span><i class="fas fa-code" aria-hidden="true"></i> Teknik / Soru</span>
+                            </label>
+                            <label class="konu-etiket">
+                                <input type="radio" name="konu" value="İş Birliği / Gönüllü">
+                                <span><i class="fas fa-handshake" aria-hidden="true"></i> İş Birliği</span>
+                            </label>
+                            <label class="konu-etiket">
+                                <input type="radio" name="konu" value="Genel Görüş & Öneri">
+                                <span><i class="fas fa-comment-dots" aria-hidden="true"></i> Görüş & Öneri</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-grup">
+                        <label for="gonderenAd">Ad Soyad *</label>
+                        <input type="text" id="gonderenAd" name="ad" placeholder="Adınız ve soyadınız" required minlength="2" maxlength="80" autocomplete="name">
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="gonderenEmail">E-Posta Adresiniz *</label>
+                        <input type="email" id="gonderenEmail" name="email" placeholder="ornek@mail.com" required maxlength="254" autocomplete="email">
+                    </div>
+
+                    <div class="form-grup">
+                        <label for="gonderenMesaj">Mesajınız *</label>
+                        <textarea id="gonderenMesaj" name="mesaj" rows="5" placeholder="Mesajınızı buraya yazın..." required minlength="10" maxlength="1000" aria-describedby="karakterSayaci"></textarea>
+                        <div class="sayac-satiri">
+                            <span>En az 10 karakter</span>
+                            <span id="karakterSayaci">0 / 1000</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="gonderBtn" class="gonder-btn">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i> Mesajı Gönder
+                    </button>
+
+                    <p class="kvkk-notu"><i class="fas fa-shield-alt" aria-hidden="true"></i> Mesajınız yalnızca iletişim amacıyla saklanır ve üçüncü kişilerle paylaşılmaz.</p>
+
+                    <div id="formDurum" class="durum-mesaji" role="status" aria-live="polite"></div>
+                </form>
             </section>
-
-           <form class="form kutu">
-            <input type="text" name="ad" placeholder="Adın" aria-label="Adın">
-            <input type="email" name="email" placeholder="E-posta adresin" aria-label="E-posta adresin">
-            <textarea name="message" placeholder="Mesajın" aria-label="Mesajın"></textarea>
-            <button type="button">Gönder</button>
-            <p class="uyari">Mesaj formu şu anda devre dışı. Bana e-posta ya da sosyal medya hesaplarım üzerinden ulaşabilirsin.</p>
-</form>
-
         </div>
+
+        <section class="sss-kapsayici" aria-label="Sıkça Sorulan Sorular">
+            <div class="sss-karti">
+                <div class="sss-baslik-alani">
+                    <h2><i class="fas fa-circle-question"></i> Sıkça Sorulan Sorular</h2>
+                    <p>Yazılım projeleri, staj fırsatları ve iletişim süreciyle ilgili merak edilenler.</p>
+                </div>
+
+                <div class="sss-liste">
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" id="sssSoru1" aria-expanded="false" aria-controls="sssCevap1">
+                            <span>Hangi konularda seninle iletişime geçebilirim?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici" id="sssCevap1" role="region" aria-labelledby="sssSoru1" aria-hidden="true">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Yazılım geliştirme projeleri, staj veya iş fırsatları, web arayüzü çalışmaları, donanım/teknik destek soruları, iş birlikleri ve genel görüş/öneriler için iletişime geçebilirsin.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" id="sssSoru2" aria-expanded="false" aria-controls="sssCevap2">
+                            <span>Mesajlara ne kadar sürede dönüş yapıyorsun?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici" id="sssCevap2" role="region" aria-labelledby="sssSoru2" aria-hidden="true">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Gelen mesajlara genellikle <strong>24–48 saat</strong> içinde dönüş yapıyorum. Ders ve proje yoğunluğuna göre nadiren biraz uzayabilse de okunmayan hiçbir mesajı cevapsız bırakmamaya özen gösteriyorum.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" id="sssSoru3" aria-expanded="false" aria-controls="sssCevap3">
+                            <span>Şu an yeni projelere, staj veya iş birliklerine açık mısın?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici" id="sssCevap3" role="region" aria-labelledby="sssSoru3" aria-hidden="true">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Evet; özellikle yazılım geliştirme, web teknolojileri, teknik destek ve öğrenme/üretme odaklı projelerde yeni fırsatlara ve iş birliklerine açığım.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" id="sssSoru4" aria-expanded="false" aria-controls="sssCevap4">
+                            <span>CV'ni, eğitim geçmişini ve sertifikalarını nereden inceleyebilirim?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici" id="sssCevap4" role="region" aria-labelledby="sssSoru4" aria-hidden="true">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Eğitim ve deneyim detaylarına <strong>CV</strong> ve <strong>Hakkımda</strong> sayfalarından, aldığım eğitimlere ait belgelere ise <strong>Sertifikalarım</strong> sekmesinden doğrudan ulaşabilirsin.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sss-oge">
+                        <button type="button" class="sss-soru-btn" id="sssSoru5" aria-expanded="false" aria-controls="sssCevap5">
+                            <span>Emirhan Tokuşlu kimdir?</span>
+                            <span class="sss-ikon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="sss-cevap-kapsayici" id="sssCevap5" role="region" aria-labelledby="sssSoru5" aria-hidden="true">
+                            <div class="sss-cevap-ic">
+                                <div class="sss-cevap-metin">
+                                    Bilgisayar Programcılığı öğrencisi; web geliştirme, BT envanter ve teknik destek deneyimiyle projeler üreten yazılım meraklısıdır.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
-
-    <footer id="iletisim">
-        <span>© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+    <footer id="iletisim" class="site-footer">
+        <div class="footer-ic">
+            <div class="footer-sol"></div>
+            <div class="footer-orta">
+                <span id="telifGizliTetik">© Tüm Hakları Saklıdır.   |   Emirhan TOKUŞLU</span>
+            </div>
+            <div class="footer-sag">
+                <a href="mailto:info@emirhantokuslu.tech" class="footer-mail" id="footerMailLink">
+                    <i class="fas fa-envelope"></i> <span id="footerMailText">info@emirhantokuslu.tech</span>
+                </a>
+                <ul class="footer-sosyal" id="footerSosyalListe">
+                    <li><a href="https://github.com/EmirhanTokuslu" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/emirhantokuslu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                    <li><a href="https://www.youtube.com/@EmirTekno" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                    <li><a href="https://www.instagram.com/emirhann1881" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                    <li><a href="https://x.com/emirhann1881" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fab fa-twitter"></i></a></li>
+                </ul>
+            </div>
+        </div>
     </footer>
 
-    
+<script src="../js/iletisim.js?v=20261208-4"></script>
+    <script src="../js/sw-register.js?v=20261208-4" defer></script>
 </body>
 </html>
