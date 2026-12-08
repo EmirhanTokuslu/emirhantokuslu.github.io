@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /pages/html/admin/
+Disallow: /pages/html/admin.html
 
 # Yonetim paneli (arama motorlarina kapali)
 Disallow: /pages/html/admin/
