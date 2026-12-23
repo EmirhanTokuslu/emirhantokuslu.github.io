@@ -307,3 +307,17 @@
                 transition: none !important;
             }
         }
+
+/* Açılan destek butonu */
+.destek { position: fixed; left: 16px; top: 50%; translate: 0 -50%; z-index: 50; display: flex; align-items: center; gap: 12px;
+  width: 58px; height: 58px; padding: 5px; overflow: hidden; white-space: nowrap; background: #dde8f6; border: 2px solid #3b8cff;
+  border-radius: 999px; box-shadow: 0 0 22px rgba(59,140,255,.55); transition: width .4s ease; color: #0d1f3c; }
+.destek:hover, .destek:focus-within { width: 290px; }
+.destek-ikon { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #1f5fd1; display: grid; place-items: center; font-size: 22px; cursor: pointer; animation: destekAt 2s infinite; }
+.destek-metin { font-size: 13px; font-weight: bold; margin: 0; }
+.destek a.destek-btn { padding: 9px 16px; border-radius: 999px; background: #1f5fd1; color: #fff; font-weight: bold; font-size: 14px; text-decoration: none; }
+.destek a.destek-btn:hover { background: #1447a6; }
+@keyframes destekAt { 10%, 30% { scale: 1.12; } 20% { scale: 1; } }
+@media (max-width: 1000px) { .destek { top: auto; bottom: 14px; left: 12px; translate: none; } body { padding-bottom: 72px; } }
+@media print { .destek { display: none; } }
+@media (prefers-reduced-motion: reduce) { .destek { transition: none; } .destek-ikon { animation: none; } }
